@@ -33,6 +33,17 @@ def test_variants_with_standin_and_choice():
             res[v] = promptcheck.measures(df)
         ch = promptcheck.choose(res)
         assert set(ch["checks"]) == set(config.VARIANTS) and ch["chosen"] in config.VARIANTS + (None,)
+        ch2 = promptcheck.choose(res, order=("v4/explicit",))
+        assert set(ch2["checks"]) == {"v4/explicit"}
+
+
+def test_use_model():
+    old = config.MAIN_MODEL
+    try:
+        config.use_model(config.CANDIDATE_MODEL)
+        assert config.MAIN_MODEL == "qwen14b_awq" and "14B" in config.MODELS[config.MAIN_MODEL]["model"]
+    finally:
+        config.use_model(old)
 
 
 def test_explicit_wording_keeps_the_rules():

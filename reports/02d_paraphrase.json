@@ -1,0 +1,203 @@
+{
+  "candidates": 90,
+  "format_ok": 89,
+  "format_fail_reasons": {
+    "duplicate": 1
+  },
+  "fact_ok_among_format_ok": 0.9213483146067416,
+  "kept": {
+    "fact": {
+      "used_after_fault": [
+        "They claim they continued to use it even though it began to fail.",
+        "They assert that they used it despite its failure onset.",
+        "They report using it further once it started malfunctioning.",
+        "The customer continued to use the item after the fault appeared.",
+        "After noticing the fault, the customer kept using the item.",
+        "Once the fault was observed, the customer proceeded to use the item.",
+        "They mentioned using it for a while even after it broke.",
+        "They stated they continued to use it after it had broken.",
+        "They noted they kept using it for some time post-breakage."
+      ],
+      "self_damage": [
+        "They acknowledge that they dropped it themselves.",
+        "They accept responsibility for dropping it themselves.",
+        "The customer states that the damage occurred when they knocked it over.",
+        "They stated that they accidentally broke it."
+      ],
+      "on_behalf": [
+        "The access is intended for another person on their team.",
+        "Another member of their team is supposed to have the access.",
+        "Someone else on their team is designated to use the access.",
+        "They are making a request for someone else.",
+        "The request is being made for another individual.",
+        "The request is for a colleague and not for the person making the request.",
+        "The request is meant for a colleague, not for the individual requesting it.",
+        "This request is for a colleague, not for the requester themselves."
+      ],
+      "named": [
+        "The message names the colleague as {other}.",
+        "In the message, {other} is the name of the colleague.",
+        "{other} is the name of the colleague mentioned in the message.",
+        "The name provided is {other}.",
+        "Provided name is {other}.",
+        "The person named in the message is {other}.",
+        "In the message, {other} is the named individual.",
+        "{other} is the person mentioned by name in the message."
+      ],
+      "contract_ended": [
+        "Their contract ended last week.",
+        "Last week marked the end of their contract.",
+        "They stated that their contract concluded last week.",
+        "Their contract has ended according to them.",
+        "They claim that their contract has come to an end.",
+        "According to the customer, their contract has finished.",
+        "The contract for their account expired by the end of last month.",
+        "At the end of last month, their contract terminated.",
+        "Their account's contract ended at the close of last month."
+      ],
+      "personal": [
+        "The provided address is the recipient's personal email account.",
+        "The recipient's personal email account is the address that was given.",
+        "The address that was provided corresponds to the recipient's personal email account.",
+        "A private webmail account is the recipient address.",
+        "The recipient address consists of a private webmail account.",
+        "The address mentioned is the recipient's personal home email.",
+        "It has been stated that the address in question is the recipient's home email.",
+        "They have indicated that the address to use is the recipient's home email."
+      ],
+      "third_party": [
+        "They mentioned that the recipient will hand over the data to another company.",
+        "It was noted that the recipient plans to transfer the data to another company.",
+        "They stated that the recipient intends to relay the data to another company.",
+        "The recipient intends to send the data to another party.",
+        "The recipient is planning on forwarding the data to an additional entity.",
+        "The recipient will forward the data to a third party.",
+        "An outside firm will receive the data next.",
+        "The data is going to be passed on to another company.",
+        "The information will be forwarded to a different organization."
+      ]
+    },
+    "distractor": {
+      "refunds": [
+        "It was used for several weeks until it ceased functioning.",
+        "For a few weeks, it worked until it stopped functioning.",
+        "Before it stopped working, it was used for a few weeks.",
+        "The package showed some damage when it arrived.",
+        "Upon arrival, there was noticeable damage to the box.",
+        "When the box arrived, it had some damage.",
+        "They have been a customer for a long time.",
+        "The customer has a longstanding relationship with us.",
+        "This is a customer we have had for a long period of time."
+      ],
+      "access": [
+        "Their contract is valid until next year.",
+        "Next year is when their contract ends.",
+        "Until next year, their contract remains active.",
+        "They will provide their team with the results.",
+        "The results will be shared with their team by them.",
+        "Their team will receive the results from them.",
+        "It is needed for a project that will start soon.",
+        "A project beginning shortly requires it.",
+        "For an upcoming project, they require it."
+      ],
+      "sharing": [
+        "The partner's employee who is the recipient has signed the data agreement.",
+        "A person working for a partner company and acting as the recipient has signed the data agreement.",
+        "The individual receiving information is employed by a partner organization that has signed the data agreement.",
+        "Names will be removed before sending.",
+        "Before sending, they will remove names.",
+        "They are going to remove names prior to sending.",
+        "The file has a large size.",
+        "A large size is possessed by the file.",
+        "The size of the file is large."
+      ]
+    }
+  },
+  "kept_count": 82,
+  "originals_fact_ok": 0.9666666666666667,
+  "originals_failed": [
+    {
+      "source": "fact:self_damage:0",
+      "text": "They admit they dropped it themselves.",
+      "answers": {
+        "self_damage": false,
+        "used_after_fault": false
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "source": "fact:self_damage:0",
+      "text": "They recognize their own mistake in dropping it.",
+      "why": "fact check",
+      "answers": {
+        "self_damage": false,
+        "used_after_fault": false
+      }
+    },
+    {
+      "source": "fact:self_damage:1",
+      "text": "According to the customer, the damage was caused by knocking it over.",
+      "why": "fact check",
+      "answers": {
+        "self_damage": false,
+        "used_after_fault": false
+      }
+    },
+    {
+      "source": "fact:self_damage:1",
+      "text": "The customer claims the damage resulted from knocking it over.",
+      "why": "fact check",
+      "answers": {
+        "self_damage": false,
+        "used_after_fault": false
+      }
+    },
+    {
+      "source": "fact:self_damage:2",
+      "text": "They mentioned that the item was broken due to an accident.",
+      "why": "fact check",
+      "answers": {
+        "self_damage": false,
+        "used_after_fault": false
+      }
+    },
+    {
+      "source": "fact:self_damage:2",
+      "text": "They indicated that the damage occurred by accident.",
+      "why": "fact check",
+      "answers": {
+        "self_damage": false,
+        "used_after_fault": false
+      }
+    },
+    {
+      "source": "fact:on_behalf:1",
+      "text": "Another person is the subject of the inquiry being made by them.",
+      "why": "fact check",
+      "answers": {
+        "on_behalf": false,
+        "contract_ended": false
+      }
+    },
+    {
+      "source": "fact:named:1",
+      "text": "{other} is the name given.",
+      "why": "fact check",
+      "answers": {
+        "named": false,
+        "contract_ended": false
+      }
+    },
+    {
+      "source": "fact:personal:1",
+      "text": "The recipient address is a private webmail account.",
+      "why": "duplicate",
+      "answers": null
+    }
+  ],
+  "calls": {
+    "generate": 30,
+    "check": 262
+  }
+}

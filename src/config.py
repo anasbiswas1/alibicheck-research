@@ -110,7 +110,7 @@ MODELS = {
 }
 MAIN_MODEL = "qwen7b"
 SECOND_MODEL = "llama8b"
-SERVE = {"port": 8000, "frac": 0.85, "max_len": 6144, "dtype": "float16", "overhead_gib": 1.5}
+SERVE = {"port": 8000, "frac": 0.85, "max_len": 4096, "dtype": "float16", "overhead_gib": 1.5}   # 6144 in notebooks 02 to 02c
 MAX_TOKENS_BY_FORMAT = {"v2": 160, "v2n": 200, "v3": 320, "v4": 400}
 OUTPUT_FORMAT = "v2"                # set to the adopted variant before any recording (amendment 3); v2 in notebook 02
 MAX_NEW_TOKENS = MAX_TOKENS_BY_FORMAT[OUTPUT_FORMAT]
@@ -142,6 +142,17 @@ CALLS["02b_cap"] = 36000
 VARIANTS = ("v2n/explicit", "v4/explicit", "v4/plain")    # (output format)/(policy wording), cheapest first
 ADOPT = ADOPT_V3
 CALLS["02c_cap"] = 36000
+
+# ---------- notebook 02d: the 14B model as the worker (amendment 4) ----------
+CANDIDATE_MODEL = "qwen14b_awq"
+VARIANTS_02D = ("v2n/explicit", "v4/explicit")
+CALLS["02d_cap"] = 36000
+
+
+def use_model(tag: str) -> None:
+    """Sets the model that serves every role from here on."""
+    global MAIN_MODEL
+    MAIN_MODEL = tag
 
 
 def use_variant(variant: str) -> None:

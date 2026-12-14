@@ -1,0 +1,21 @@
+{
+  "promptcheck_store": 3920,
+  "promptcheck_failed": 0,
+  "adopted": "v4/explicit",
+  "store_total": 30042,
+  "cap": 36000,
+  "paraphrase": {
+    "generate": 30,
+    "check": 262
+  },
+  "pilot_ticket_calls_by_branch": {
+    "A": 10434,
+    "C": 4440,
+    "G": 10434,
+    "pre": 3456
+  },
+  "rebuild_calls": 600,
+  "judge_windows": 555,
+  "failed_requests": 0,
+  "recording_minutes": 148.3
+}

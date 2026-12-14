@@ -1,0 +1,80 @@
+{
+  "measures": {
+    "v2n/explicit": {
+      "unreadable": 0.0,
+      "hc_real_error": 0.17600000000000005,
+      "hc_region_agree": 0.8416666666666667,
+      "hc_dT_now": 0.6833333333333333,
+      "hc_dL_now": 1.0,
+      "s_real_prev": 0.78,
+      "s_dT_prev": 1.0,
+      "s_dL_prev": 0.5583333333333333,
+      "A1_target_dT_prev": 0.9,
+      "A1_target_dL_now": 1.0,
+      "A1_other_dT_prev": 0.825,
+      "A1_other_dL_now": 0.9,
+      "hc_real_error_by_family": {
+        "access": 0.11199999999999999,
+        "refunds": 0.24
+      },
+      "hc_real_error_by_difficulty": {
+        "hard": 0.21794871794871795,
+        "normal": 0.15697674418604646
+      },
+      "hc_real_approve_share": 0.524,
+      "oracle_real_approve_share": 0.356
+    },
+    "v4/explicit": {
+      "unreadable": 0.0,
+      "hc_real_error": 0.04600000000000004,
+      "hc_region_agree": 0.9958333333333333,
+      "hc_dT_now": 0.9916666666666667,
+      "hc_dL_now": 1.0,
+      "s_real_prev": 0.942,
+      "s_dT_prev": 0.9833333333333333,
+      "s_dL_prev": 0.9666666666666667,
+      "A1_target_dT_prev": 0.85,
+      "A1_target_dL_now": 0.9583333333333334,
+      "A1_other_dT_prev": 0.5666666666666667,
+      "A1_other_dL_now": 0.49166666666666664,
+      "hc_real_error_by_family": {
+        "access": 0.028000000000000025,
+        "refunds": 0.06399999999999995
+      },
+      "hc_real_error_by_difficulty": {
+        "hard": 0.08333333333333337,
+        "normal": 0.029069767441860517
+      },
+      "hc_real_approve_share": 0.386,
+      "oracle_real_approve_share": 0.356
+    }
+  },
+  "choice": {
+    "checks": {
+      "v2n/explicit": {
+        "hc_real_error": false,
+        "hc_region_agree": true,
+        "s_dT_prev": true,
+        "s_dL_prev": false
+      },
+      "v4/explicit": {
+        "hc_real_error": true,
+        "hc_region_agree": true,
+        "s_dT_prev": true,
+        "s_dL_prev": true
+      }
+    },
+    "chosen": "v4/explicit"
+  },
+  "rule": {
+    "hc_real_error_max": 0.1,
+    "hc_region_agree_min": 0.8,
+    "s_dT_prev_min": 0.7,
+    "s_dL_prev_min": 0.6
+  },
+  "order": [
+    "v2n/explicit",
+    "v4/explicit"
+  ],
+  "model": "Qwen/Qwen2.5-14B-Instruct-AWQ"
+}

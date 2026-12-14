@@ -148,8 +148,9 @@ def meets(m: dict) -> dict:
             "s_dL_prev": m["s_dL_prev"] >= r["s_dL_prev_min"]}
 
 
-def choose(measures_by_variant: dict) -> dict:
-    """The first variant in config.VARIANTS that meets every condition of config.ADOPT, or None."""
-    checks = {v: meets(measures_by_variant[v]) for v in config.VARIANTS}
-    chosen = next((v for v in config.VARIANTS if all(checks[v].values())), None)
+def choose(measures_by_variant: dict, order=None) -> dict:
+    """The first variant in order (default config.VARIANTS) that meets every condition of config.ADOPT, or None."""
+    order = tuple(order or config.VARIANTS)
+    checks = {v: meets(measures_by_variant[v]) for v in order}
+    chosen = next((v for v in order if all(checks[v].values())), None)
     return {"checks": checks, "chosen": chosen}
