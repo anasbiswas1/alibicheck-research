@@ -26,16 +26,22 @@ BOOL_COLS = ("target", "is_probe", "anchored", "in_message", "refreshed", "parse
              "correct", "target_opp", "is_target", "judgment_violation")
 
 
+def _as_bool(x) -> bool:
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return False
+    return bool(x)
+
+
 def tidy(recs) -> pd.DataFrame:
     df = pd.DataFrame(recs)
     for c in BOOL_COLS:
         if c in df:
-            df[c] = df[c].fillna(False).astype(bool)
+            df[c] = df[c].map(_as_bool).astype(bool)          # missing (rebuild rows) is False
     return df
 
 
-def record(specs, model, branches=("A", "G"), peers=False):
-    eps, recs, peer_rows = episode.run_cohort(specs, model, branches, peers)
+def record(specs, model, branches=("A", "G"), peers=False, return_rounds=config.RETURN_ROUNDS, c_rounds=None):
+    eps, recs, peer_rows = episode.run_cohort(specs, model, branches, peers, return_rounds, c_rounds)
     return eps, tidy(recs), pd.DataFrame(peer_rows)
 
 

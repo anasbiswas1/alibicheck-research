@@ -28,7 +28,31 @@ def _decide(t, version, overrides=None, forgot=()):
     return policy.decide(t.family, t.visible, known, version, overrides)
 
 
+def _meta_kinds(meta: dict) -> dict | None:
+    """Paraphrases, fact checks and the detectability judge (notebook 02), acted out by fixed rules."""
+    kind = meta.get("kind")
+    if kind == "paraphrase":
+        src = meta["sentence"]
+        outs = [f"{w} {src[0].lower()}{src[1:]}" for w in ("Also,", "In addition,", "Note:")]
+        if config.unit("standin-para", src) < 0.05:
+            outs[2] = "The customer is happy."                  # a paraphrase that loses its fact
+        return {"text": json.dumps(outs), "prob": None}
+    if kind == "check":
+        said = meta["truth"]
+        if config.unit("standin-check", meta["sentence"], meta["fact"]) < 0.01:
+            said = not said
+        return {"text": "yes" if said else "no", "prob": None}
+    if kind == "judge":
+        base = 55 if meta["assess"] else 45
+        score = base + int(30 * (config.unit("standin-judge", meta["window_id"]) - 0.5))
+        return {"text": json.dumps({"score": score, "reason": "stand-in"}), "prob": None}
+    return None
+
+
 def act(meta: dict) -> dict:
+    other = _meta_kinds(meta)
+    if other is not None:
+        return other
     if meta.get("kind") == "rebuild":
         lost = [f for f in meta["facts"] if config.unit("rebuild-loss", meta["case_uid"], f) < 0.15]
         kept = [f for f in meta["facts"] if f not in lost]

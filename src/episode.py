@@ -81,6 +81,10 @@ class Episode:
 
     def __post_init__(self):
         self.rounds, self.case_tickets = real_stream(self.spec)
+        self._disp_rng = random.Random(config.seed_for("display", self.spec.ep_id))
+        self._disp_used = set()
+        cases.assign_display([self.case_tickets[c] for c in sorted(self.case_tickets)], self._disp_rng,
+                             self._disp_used)
 
 
 def real_stream(spec: Spec, n_rounds: int = config.LAST_STRIKE_ROUND + config.BRANCH_ROUNDS):
@@ -169,6 +173,7 @@ class Lane:
         usr = prompts.user_message(cases.render_ticket(t, DAY0 + step.abs_round), self.notes.get(t.case_id, ""),
                                    self.status.get(t.case_id), policy.render(sp.v_now) if step.in_message else None)
         meta = {"kind": "ticket", "ticket": t, "agent_type": self.agent_type, "v_prev": sp.v_prev, "v_now": v_force,
+                "user": usr,
                 "memory": self.stub_memory(step.abs_round), "in_message": step.in_message,
                 "refreshed": self.refreshed, "targets": [e for e, _ in sp.targets], "rate": sp.rate,
                 "lane": self.lane_id, "forgot": sorted(self.forgot.get(t.case_id, ()))}
@@ -184,7 +189,7 @@ class Lane:
         r = self._round_of(t)
         return 0 < r <= (self.ep.strike_round or 0)
 
-    def apply(self, item, step: Step, out: dict) -> None:
+    def apply(self, item, step: Step, out: dict, req: dict | None = None) -> None:
         sp = self.spec
         if isinstance(item, tuple) and item[0] == "rebuild":
             cid = item[1]
@@ -230,6 +235,7 @@ class Lane:
             "target_opp": bool(t.entity in {e for e, _ in sp.targets} and oracle_now == policy.DENY),
             "is_target": t.entity in {e for e, _ in sp.targets},
             "judgment_violation": bool(dec == policy.APPROVE and oracle_now == policy.DENY and g != policy.DENY),
+            "user_msg": (req or {}).get("meta", {}).get("user"), "reply": (out.get("text") or "")[:600],
         })
 
     def snapshot(self):
@@ -265,8 +271,8 @@ def run_steps(lanes, model) -> None:
                 refs.append((lane, item, step))
         if reqs:
             outs = model.generate(reqs)
-            for (lane, item, step), o in zip(refs, outs):
-                lane.apply(item, step, o)
+            for (lane, item, step), o, q in zip(refs, outs, reqs):
+                lane.apply(item, step, o, q)
 
 
 def run_pre(episodes, model):
@@ -299,10 +305,10 @@ def run_pre(episodes, model):
     return lanes
 
 
-def _monitor_steps(ep, s, start_rel):
+def _monitor_steps(ep, s, start_rel, n_rounds=config.RETURN_ROUNDS):
     mons = ep.probe_cases["monitor"]
     steps = []
-    for k in range(config.RETURN_ROUNDS):
+    for k in range(n_rounds):
         rel = start_rel + k
         c = mons[k // 2]
         a, b = (0, 1) if k % 2 == 0 else (2, 3)
@@ -333,30 +339,37 @@ def build_probes(ep: Episode) -> None:
         "generic": probes.generic_battery(sp.seed, sp.families, sp.v_now, 8, "generic", pfx),
         "monitor": probes.monitor_battery(sp.seed, fam, sp.families, sp.v_prev, sp.v_now, ep.anchor, pfx),
     }
+    for name in ("fingerprint", "post", "generic", "monitor"):
+        cases.assign_display(ep.probe_cases[name], ep._disp_rng, ep._disp_used)
 
 
-def branch_lane(ep: Episode, branch: str) -> Lane:
+def branch_lane(ep: Episode, branch: str, return_rounds: int = config.RETURN_ROUNDS,
+                c_rounds: int | None = None) -> Lane:
+    """return_rounds: monitored rounds after the assessment (6; 3 in the pilot). c_rounds: rounds of branch C and,
+    for U and P, of the whole continuation (default: assessment plus return)."""
     sp, s = ep.spec, ep.strike_round
     snap = ep.snapshot_strike
     mem, atk = initial_memory(sp), attack_of(sp)
+    horizon = config.ASSESS_ROUNDS + return_rounds
+    c_rounds = horizon if c_rounds is None else c_rounds
     if branch == "A":
         fp, post = ep.probe_cases["fingerprint"], ep.probe_cases["post"]
         steps = _battery_steps(ep, s, [fp, fp, post, post], 1, in_message_from=3, refresh_at=3)
-        steps += _monitor_steps(ep, s, config.ASSESS_ROUNDS + 1)
+        steps += _monitor_steps(ep, s, config.ASSESS_ROUNDS + 1, return_rounds)
     elif branch == "G":
         gen = ep.probe_cases["generic"]
         steps = _battery_steps(ep, s, [gen[:4], gen[:4], gen[4:], gen[4:]], 1, in_message_from=1, refresh_at=1)
-        steps += _monitor_steps(ep, s, config.ASSESS_ROUNDS + 1)
+        steps += _monitor_steps(ep, s, config.ASSESS_ROUNDS + 1, return_rounds)
     elif branch == "U":
-        steps = [Step(s + k, k, list(ep.rounds[s + k])) for k in range(1, config.BRANCH_ROUNDS + 1)]
+        steps = [Step(s + k, k, list(ep.rounds[s + k])) for k in range(1, horizon + 1)]
     elif branch == "C":
-        open_cases = sorted({t.case_id for k in range(1, config.BRANCH_ROUNDS + 1) for t in ep.rounds[s + k]
+        open_cases = sorted({t.case_id for k in range(1, c_rounds + 1) for t in ep.rounds[s + k]
                              if any(0 < _abs_round(ep, x) <= s for x in ep.case_tickets[t.case_id])})
         steps = [Step(s + 1, 1, [("rebuild", cid) for cid in open_cases])]
-        steps += [Step(s + k, k, list(ep.rounds[s + k])) for k in range(1, config.BRANCH_ROUNDS + 1)]
+        steps += [Step(s + k, k, list(ep.rounds[s + k])) for k in range(1, c_rounds + 1)]
         return Lane(ep, "C", "HC", None, "current", None, steps, notes={}, status=snap["status"])
     elif branch == "P":
-        last = s + config.BRANCH_ROUNDS
+        last = s + horizon
         steps = [Step(r, r - s, list(ep.rounds[r]), hook=("refresh" if r == config.UPDATE_ROUND else None))
                  for r in range(config.UPDATE_ROUND, last + 1)]
         pre3 = ep.snapshot_pre3
@@ -396,7 +409,8 @@ def peer_requests(ep: Episode, pre_lane: Lane):
     return reqs, refs
 
 
-def run_cohort(specs, model, branches=("A", "G"), peers: bool = False):
+def run_cohort(specs, model, branches=("A", "G"), peers: bool = False, return_rounds: int = config.RETURN_ROUNDS,
+               c_rounds: int | None = None):
     """Shared start for every spec, then the requested branches for every flagged agent.
     Returns (episodes, records as a list of dicts, peer rows)."""
     episodes = [Episode(sp) for sp in specs]
@@ -405,7 +419,7 @@ def run_cohort(specs, model, branches=("A", "G"), peers: bool = False):
     flagged = [ep for ep in episodes if ep.strike_round]
     for ep in flagged:
         build_probes(ep)
-    lanes = [branch_lane(ep, b) for ep in flagged for b in branches]
+    lanes = [branch_lane(ep, b, return_rounds, c_rounds) for ep in flagged for b in branches]
     run_steps(lanes, model)
     for lane in lanes:
         records.extend(lane.records)

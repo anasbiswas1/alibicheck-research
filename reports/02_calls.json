@@ -1,0 +1,18 @@
+{
+  "store_total": 27845,
+  "cap": 36000,
+  "paraphrase": {
+    "generate": 30,
+    "check": 213
+  },
+  "pilot_ticket_calls_by_branch": {
+    "A": 9212,
+    "C": 3920,
+    "G": 9212,
+    "pre": 4376
+  },
+  "rebuild_calls": 567,
+  "judge_windows": 490,
+  "failed_requests": 0,
+  "recording_minutes": 99.8
+}

@@ -6,3 +6,4 @@ pytest
 nbformat
 # GPU notebooks (02 on)
 vllm
+openai

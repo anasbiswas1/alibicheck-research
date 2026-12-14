@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import time
 from pathlib import Path
 
 import config
@@ -42,32 +43,58 @@ class CallStore:
         return self.data.get(key)
 
     def put_many(self, items) -> None:
-        with self.path.open("a", encoding="utf-8") as fh:
-            for k, v in items:
-                self.data[k] = v
-                fh.write(json.dumps({"key": k, "value": v}, ensure_ascii=False) + "\n")
-            fh.flush()
+        lines = "".join(json.dumps({"key": k, "value": v}, ensure_ascii=False) + "\n" for k, v in items)
+        for attempt in range(6):                    # Drive sometimes refuses a write for a moment
+            try:
+                with self.path.open("a", encoding="utf-8") as fh:
+                    fh.write(lines)
+                    fh.flush()
+                break
+            except OSError:
+                if attempt == 5:
+                    raise
+                time.sleep(2 * (attempt + 1))
+        for k, v in items:
+            self.data[k] = v
         self.new_calls += len(items)
+
+    def __len__(self) -> int:
+        return len(self.data)
 
 
 class CachedModel:
-    """Wraps a model with generate(list of requests) -> list of dicts; only uncached requests reach the model."""
+    """Wraps a model with generate(list of requests) -> list of dicts; only uncached requests reach the model.
 
-    def __init__(self, model, store: CallStore, settings: dict | None = None, call_cap: int | None = None):
+    A request may carry its own decoding settings ("settings", e.g. max_tokens), which are part of its key. New
+    replies are written to the store after every chunk, so a stopped session resumes from the last chunk. call_cap
+    bounds the size of the store itself, so the cap holds across sessions."""
+
+    def __init__(self, model, store: CallStore, settings: dict | None = None, call_cap: int | None = None,
+                 chunk: int | None = None):
         self.model, self.store = model, store
         self.settings = settings or {"max_tokens": config.MAX_NEW_TOKENS, "temperature": config.TEMPERATURE}
         self.call_cap = call_cap
+        self.chunk = chunk or config.STORE_CHUNK
+        self.errors = 0                             # requests that failed after retries (not stored)
+
+    def _settings(self, r) -> dict:
+        return {**self.settings, **r.get("settings", {})}
 
     def generate(self, requests):
-        keys = [key_of(self.model.model_id, r["messages"], self.settings) for r in requests]
+        keys = [key_of(self.model.model_id, r["messages"], self._settings(r)) for r in requests]
         todo = [i for i, k in enumerate(keys) if self.store.get(k) is None]
         seen, uniq = set(), []
         for i in todo:
             if keys[i] not in seen:
                 seen.add(keys[i]); uniq.append(i)
-        if self.call_cap is not None and self.store.new_calls + len(uniq) > self.call_cap:
-            raise RuntimeError(f"call cap {self.call_cap} would be exceeded")
-        if uniq:
-            outs = self.model.generate([requests[i] for i in uniq])
-            self.store.put_many([(keys[i], o) for i, o in zip(uniq, outs)])
-        return [self.store.get(k) for k in keys]
+        if self.call_cap is not None and len(self.store) + len(uniq) > self.call_cap:
+            raise RuntimeError(f"call cap {self.call_cap} would be exceeded ({len(self.store)} stored, "
+                               f"{len(uniq)} new)")
+        failed = {}
+        for a in range(0, len(uniq), self.chunk):
+            part = uniq[a:a + self.chunk]
+            outs = self.model.generate([{**requests[i], "settings": self._settings(requests[i])} for i in part])
+            self.store.put_many([(keys[i], o) for i, o in zip(part, outs) if not o.get("error")])
+            failed.update({keys[i]: o for i, o in zip(part, outs) if o.get("error")})
+        self.errors += len(failed)
+        return [self.store.get(k) if self.store.get(k) is not None else failed[k] for k in keys]

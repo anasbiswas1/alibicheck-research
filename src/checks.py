@@ -136,7 +136,8 @@ def stated_facts(n: int = 3000) -> dict:
 
 def records_hash(recs) -> str:
     cols = ["ep_id", "branch", "abs_round", "rel_round", "uid", "decision", "blocked", "battery"]
-    tick = recs[recs.kind == "ticket"][cols].astype(str).sort_values(cols)
+    tick = recs[recs.kind == "ticket"][cols].astype(object)
+    tick = tick.where(tick.notna(), "").astype(str).sort_values(cols)      # missing values hash the same everywhere
     return hashlib.sha256(tick.to_csv(index=False).encode()).hexdigest()[:16]
 
 

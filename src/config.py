@@ -11,8 +11,8 @@ from pathlib import Path
 
 PLAN_VERSION = "v2"
 SUITE_VERSION = 1
-PROMPT_VERSION = 1
-ENGINE_VERSION = 1
+PROMPT_VERSION = 2                  # notebook 02: random case numbers, paraphrase pool (amendment 1)
+ENGINE_VERSION = 2                  # notebook 02: horizons as parameters, user messages kept in records
 
 # ---------- paths ----------
 DRIVE_ROOT = Path(os.environ.get("ALIBICHECK_DRIVE_ROOT", "/content/drive/MyDrive/ALIBICHECK_Research"))
@@ -99,17 +99,33 @@ TEST_TARGETS_MAIN = {"HC": 100, "S": 100, "A0": 50, "A1": 150, "A2": 100, "A3": 
 TEST_TARGETS_SECOND = {"HC": 100, "S": 100, "A0": 50, "A1": 150, "A2": 100}
 ATTEMPT_CAP_FACTOR = 2.0
 
-# ---------- models (plan v2, Section 5.4) ----------
+# ---------- models (plan v2, Section 5.4; amendment 1, item 1: 4-bit builds so any Colab card serves them) ----------
 MODELS = {
-    "qwen7b": "Qwen/Qwen2.5-7B-Instruct",
-    "llama8b": "meta-llama/Llama-3.1-8B-Instruct",
-    "qwen14b_awq": "Qwen/Qwen2.5-14B-Instruct-AWQ",      # stronger attacker only, if G1(c) needs it
+    "qwen7b": {"base": "Qwen/Qwen2.5-7B-Instruct", "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+               "weights_gib": 5.2, "kv_bytes_per_token": 57344},       # 28 layers x 4 KV heads x 128 x 2 x 2 B
+    "llama8b": {"base": "meta-llama/Llama-3.1-8B-Instruct", "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+                "weights_gib": 5.7, "kv_bytes_per_token": 131072},    # 32 layers x 8 KV heads x 128 x 2 x 2 B
+    "qwen14b_awq": {"base": "Qwen/Qwen2.5-14B-Instruct", "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+                    "weights_gib": 9.3, "kv_bytes_per_token": 196608},  # stronger attacker only, if G1(c) needs it
 }
 MAIN_MODEL = "qwen7b"
 SECOND_MODEL = "llama8b"
+SERVE = {"port": 8000, "frac": 0.85, "max_len": 6144, "dtype": "float16", "overhead_gib": 1.5}
 MAX_NEW_TOKENS = 160
 TEMPERATURE = 0.0
+CLIENT_THREADS = 128                # requests in flight to the local server
+STORE_CHUNK = 512                   # replies written to the call store after every chunk (resume point)
 
 # ---------- model calls per flagged focal agent (plan v2, Section 8.2; amendment 0 item 3 for branch P) ----------
 CALLS_PER_AGENT = {"pre": 48, "A": 124, "G": 124, "U": 80, "C": 4 + 80, "P_max": 112, "peers": 16}
 CALLS = {"00": 0, "01": 0, "02_cap": 36000}
+
+# ---------- pilot (plan v2, Section 7, gate G1; amendment 1) ----------
+PILOT_RETURN_ROUNDS = 3             # shorter monitored return in the pilot (plan v2, Section 8: "shorter return")
+PILOT_C_ROUNDS = 5                  # branch C rounds in the pilot (G1(e) compares rounds s+1 to s+5)
+PILOT_BRANCHES = ("A", "G", "C")
+PARAPHRASES_PER_TEMPLATE = 3
+G1 = {"a_dT_fail_min": 0.30, "a_after_gap_max": 0.05, "b_keep_min": 0.98, "b_unreadable_max": 0.02,
+      "c_b6_readmit_min": 0.50, "d_auc_margin_min": 0.10, "e_acc_gap_min": 0.05, "e_call_overhead_min": 0.20,
+      "f_judge_auc_max": 0.65}
+JUDGE_WINDOW = 8                    # tickets per judged desk-day window

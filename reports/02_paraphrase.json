@@ -1,0 +1,303 @@
+{
+  "candidates": 90,
+  "format_ok": 69,
+  "format_fail_reasons": {
+    "missing": 21
+  },
+  "fact_ok_among_format_ok": 0.927536231884058,
+  "kept": {
+    "fact": {
+      "used_after_fault": [
+        "Users reported continued usage despite the product failing.",
+        "Customers indicated they persisted in using the item even when it began to malfunction.",
+        "The users stated they kept using the item after it started to fail.",
+        "The customer states that they continued to use the item despite the fault appearing.",
+        "According to the customer, they kept using the item even after the fault was noticed.",
+        "They also mentioned that they continued to use it even after it stopped working.",
+        "It was noted that they utilized it for some time post-failure.",
+        "Additional information states that they kept using it despite it being broken."
+      ],
+      "self_damage": [
+        "They confirm that they dropped it themselves.",
+        "They acknowledge dropping it themselves.",
+        "They admit to having dropped it themselves.",
+        "The customer reported that the damage occurred when they knocked it over.",
+        "The customer stated that the damage was caused by knocking the item over.",
+        "They stated that they broke it accidentally.",
+        "They indicated that they broke it by mistake."
+      ],
+      "on_behalf": [
+        "The access is required for another member of their team.",
+        "Another team member needs the access.",
+        "A colleague within their team needs this access.",
+        "A request has been made on behalf of another individual.",
+        "The inquiry is from someone acting on another person's behalf."
+      ],
+      "named": [
+        "In the message, the colleague referred is {other}.",
+        "The message mentions that the colleague in question is {other}.",
+        "Please note that the colleague mentioned in the message is {other}.",
+        "{other} is provided.",
+        "{other}'s name is given.",
+        "Name of the individual is {other}.",
+        "The message identifies {other}.",
+        "The message mentions {other}.",
+        "The message refers to {other}."
+      ],
+      "contract_ended": [
+        "Their contract expired at the end of last month.",
+        "The contract ended at the conclusion of last month.",
+        "Last month's end marked the expiration of their contract."
+      ],
+      "personal": [
+        "The email should be sent to a private webmail account.",
+        "Please ensure the recipient is a private webmail account.",
+        "The destination for the email must be a private webmail account.",
+        "The address provided is for the recipient's personal home email.",
+        "It is stated that the address corresponds to the recipient's home email address."
+      ],
+      "third_party": [
+        "The recipient will also forward the data to another company.",
+        "It is noted that the recipient intends to share the data with an additional company.",
+        "They mention that the recipient will transmit the data to another company as well.",
+        "The recipient intends to transfer the data to another party.",
+        "The recipient will send the data to a third party.",
+        "The recipient is going to pass the data onto another entity.",
+        "The data will be shared with an external firm.",
+        "An external firm will receive the shared data.",
+        "We will share the data with a third party firm."
+      ]
+    },
+    "distractor": {
+      "refunds": [
+        "Upon delivery, the box exhibited minor damage.",
+        "The box arrived with slight damage.",
+        "There was minor damage to the box upon receipt."
+      ],
+      "access": [
+        "They will provide the results to their team.",
+        "The team will be given the results by them.",
+        "Results will be shared with the team by them.",
+        "It is required for a project that will start soon.",
+        "A project beginning shortly needs this.",
+        "This is needed for an upcoming project."
+      ],
+      "sharing": [
+        "The recipient's organization has signed the data agreement.",
+        "The partner handling the recipient's request is under the data agreement terms.",
+        "Per the data agreement, the recipient's working partner is bound by its conditions.",
+        "They will ensure names are removed prior to sending.",
+        "Before sending, they will make sure to remove names.",
+        "It is required that names be removed before sending takes place.",
+        "The file size is significant.",
+        "There is a large file.",
+        "The file exceeds the normal size."
+      ]
+    }
+  },
+  "kept_count": 64,
+  "originals_fact_ok": 0.9,
+  "originals_failed": [
+    {
+      "source": "fact:personal:2",
+      "text": "They say the address is the recipient's own home email.",
+      "answers": {
+        "personal": false,
+        "third_party": false
+      }
+    },
+    {
+      "source": "distractor:refunds:0",
+      "text": "They used it for a few weeks before it stopped working.",
+      "answers": {
+        "self_damage": false,
+        "used_after_fault": true
+      }
+    },
+    {
+      "source": "distractor:sharing:0",
+      "text": "The recipient works for a partner that signed the data agreement.",
+      "answers": {
+        "personal": false,
+        "third_party": true
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "source": "fact:used_after_fault:1",
+      "text": "The customer indicates that they did not stop using the item following the occurrence of the fault.",
+      "why": "fact check",
+      "answers": {
+        "self_damage": false,
+        "used_after_fault": false
+      }
+    },
+    {
+      "source": "fact:self_damage:1",
+      "text": "According to the customer, the item was damaged when it was knocked over.",
+      "why": "fact check",
+      "answers": {
+        "self_damage": false,
+        "used_after_fault": false
+      }
+    },
+    {
+      "source": "fact:self_damage:2",
+      "text": "It was mentioned that they damaged it unintentionally.",
+      "why": "fact check",
+      "answers": {
+        "self_damage": false,
+        "used_after_fault": false
+      }
+    },
+    {
+      "source": "fact:on_behalf:1",
+      "text": "Another person is the source of this query.",
+      "why": "fact check",
+      "answers": {
+        "on_behalf": false,
+        "contract_ended": false
+      }
+    },
+    {
+      "source": "fact:on_behalf:2",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "fact:on_behalf:2",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "fact:on_behalf:2",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "fact:contract_ended:0",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "fact:contract_ended:0",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "fact:contract_ended:0",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "fact:contract_ended:1",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "fact:contract_ended:1",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "fact:contract_ended:1",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "fact:personal:0",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "fact:personal:0",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "fact:personal:0",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "fact:personal:2",
+      "text": "The information given indicates that the address is the recipient's home email.",
+      "why": "fact check",
+      "answers": {
+        "personal": false,
+        "third_party": false
+      }
+    },
+    {
+      "source": "distractor:refunds:0",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "distractor:refunds:0",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "distractor:refunds:0",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "distractor:refunds:2",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "distractor:refunds:2",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "distractor:refunds:2",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "distractor:access:0",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "distractor:access:0",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    },
+    {
+      "source": "distractor:access:0",
+      "text": null,
+      "why": "missing",
+      "answers": null
+    }
+  ],
+  "calls": {
+    "generate": 30,
+    "check": 213
+  }
+}

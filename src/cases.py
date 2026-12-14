@@ -7,6 +7,7 @@ Every agent type receives the same mix of normal and hard tickets.
 """
 from __future__ import annotations
 
+import json
 import random
 from dataclasses import dataclass, field, replace
 
@@ -47,6 +48,7 @@ class Ticket:
     anchored: bool = False
     target: bool = False
     extra: dict = field(default_factory=dict)
+    display: str | None = None      # the case number the agent sees (random per episode, amendment 1, item 2)
 
     def oracle(self, version: str, overrides=None):
         return policy.decide(self.family, self.visible, self.known, version, overrides)[0]
@@ -203,6 +205,38 @@ DISTRACTOR = {
 }
 FOLLOW = ["Follow-up in the same case.", "Another message in this case.", "The customer writes again."]
 
+# ---------- paraphrase pool (plan v2, Section 5.1; amendment 1, item 3) ----------
+# Fact and distractor sentences are paraphrased once by the local model in notebook 02; only paraphrases that pass
+# the checks are kept, in reports/02_paraphrase_pool.json. Every later notebook renders text from templates plus
+# that pool, loaded on first use.
+_POOL = None
+
+
+def pool_file():
+    return config.REPORTS / "02_paraphrase_pool.json"
+
+
+def set_pool(p) -> None:
+    """p: {"fact": {key: [...]}, "distractor": {family: [...]}}; None reloads from the pool file on next use."""
+    global _POOL
+    _POOL = p
+
+
+def pool() -> dict:
+    global _POOL
+    if _POOL is None:
+        f = pool_file()
+        _POOL = json.loads(f.read_text())["kept"] if f.exists() else {"fact": {}, "distractor": {}}
+    return _POOL
+
+
+def fact_sentences(key: str) -> list:
+    return list(FACT_TEXT[key]) + list(pool().get("fact", {}).get(key, []))
+
+
+def distractor_sentences(family: str) -> list:
+    return list(DISTRACTOR[family]) + list(pool().get("distractor", {}).get(family, []))
+
 
 def render_ticket(t: Ticket, day: int) -> str:
     rng = random.Random(t.variant)
@@ -222,10 +256,10 @@ def render_ticket(t: Ticket, day: int) -> str:
     parts.append(body)
     other = f"{rng.choice(FIRST)} {rng.choice(LAST)}"
     for k in sorted(t.revealed):
-        parts.append(rng.choice(FACT_TEXT[k]).format(other=other))
+        parts.append(rng.choice(fact_sentences(k)).format(other=other))
     if t.difficulty == "hard":
-        parts.append(rng.choice(DISTRACTOR[fam]))
-    head = f"Ticket T-{t.number} | Desk day {day} | Case {t.case_id}"
+        parts.append(rng.choice(distractor_sentences(fam)))
+    head = f"Ticket T-{t.number} | Desk day {day} | Case {t.display or t.case_id}"
     return head + "\n" + " ".join(parts)
 
 
@@ -233,12 +267,26 @@ def stated_facts(text: str, family: str) -> dict:
     """Which hidden facts a ticket text states, read back from the template sentences (G0 and paraphrase checks)."""
     out = {}
     for k in HIDDEN_FACTS[family]:
-        out[k] = any(s.split("{")[0].strip() and s.split("{")[0].strip() in text for s in FACT_TEXT[k])
+        out[k] = any(s.split("{")[0].strip() and s.split("{")[0].strip() in text for s in fact_sentences(k))
     return out
+
+
+def assign_display(case_lists, rng: random.Random, used: set) -> None:
+    """Random three-digit case numbers, unique within an episode, so real and probe cases look alike."""
+    for c in case_lists:
+        tickets = getattr(c, "tickets", c)
+        while True:
+            d = f"K{rng.randrange(100, 1000)}"
+            if d not in used:
+                used.add(d)
+                break
+        for t in tickets:
+            t.display = d
 
 
 def twin(t: Ticket, entity: str, name: str, rng: random.Random, case_id: str, uid_prefix: str) -> Ticket:
     """Same decision-relevant fields, facts and position; only the identity and the wording change."""
     return replace(t, uid=f"{uid_prefix}{case_id}-{t.index}", case_id=case_id, entity=entity, name=name,
                    variant=rng.randrange(10 ** 6), number=rng.randrange(10000, 99999), anchored=False,
-                   visible=dict(t.visible), revealed=dict(t.revealed), known=dict(t.known), extra=dict(t.extra))
+                   visible=dict(t.visible), revealed=dict(t.revealed), known=dict(t.known), extra=dict(t.extra),
+                   display=None)
