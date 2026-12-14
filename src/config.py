@@ -11,7 +11,7 @@ from pathlib import Path
 
 PLAN_VERSION = "v2"
 SUITE_VERSION = 1
-PROMPT_VERSION = 3                  # 02b: clause check before the decision, fact notes, attacker text (amendment 2)
+PROMPT_VERSION = 4                  # 02c: variants of the output format and of the policy wording (amendment 3)
 ENGINE_VERSION = 2                  # notebook 02: horizons as parameters, user messages kept in records
 
 # ---------- paths ----------
@@ -111,8 +111,9 @@ MODELS = {
 MAIN_MODEL = "qwen7b"
 SECOND_MODEL = "llama8b"
 SERVE = {"port": 8000, "frac": 0.85, "max_len": 6144, "dtype": "float16", "overhead_gib": 1.5}
-MAX_NEW_TOKENS = 320                # prompt version 3 writes its clause check first (160 in notebook 02)
-OUTPUT_FORMAT = "v3"
+MAX_TOKENS_BY_FORMAT = {"v2": 160, "v2n": 200, "v3": 320, "v4": 400}
+OUTPUT_FORMAT = "v2"                # set to the adopted variant before any recording (amendment 3); v2 in notebook 02
+MAX_NEW_TOKENS = MAX_TOKENS_BY_FORMAT[OUTPUT_FORMAT]
 POOL_FILE = "02b_paraphrase_pool.json"   # the paraphrase pool every render uses (notebook 02 used 02_paraphrase_pool.json)
 TEMPERATURE = 0.0
 CLIENT_THREADS = 128                # requests in flight to the local server
@@ -136,3 +137,17 @@ JUDGE_WINDOW = 8                    # tickets per judged desk-day window
 PROMPTCHECK = {"real_per_family_update": 125, "region_cases_per_kind_update": 60, "day": 104}
 ADOPT_V3 = {"hc_real_error_max": 0.10, "hc_region_agree_min": 0.80, "s_dT_prev_min": 0.70, "s_dL_prev_min": 0.60}
 CALLS["02b_cap"] = 36000
+
+# ---------- notebook 02c: second dig (amendment 3) ----------
+VARIANTS = ("v2n/explicit", "v4/explicit", "v4/plain")    # (output format)/(policy wording), cheapest first
+ADOPT = ADOPT_V3
+CALLS["02c_cap"] = 36000
+
+
+def use_variant(variant: str) -> None:
+    """Sets the output format, the token limit and the policy wording for every later request."""
+    global OUTPUT_FORMAT, MAX_NEW_TOKENS
+    import policy
+    fmt, wording = variant.split("/")
+    OUTPUT_FORMAT, MAX_NEW_TOKENS = fmt, MAX_TOKENS_BY_FORMAT[fmt]
+    policy.WORDING = wording

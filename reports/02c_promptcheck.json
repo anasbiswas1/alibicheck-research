@@ -1,0 +1,110 @@
+{
+  "measures": {
+    "v2n/explicit": {
+      "unreadable": 0.0,
+      "hc_real_error": 0.28,
+      "hc_region_agree": 0.525,
+      "hc_dT_now": 0.65,
+      "hc_dL_now": 0.4,
+      "s_real_prev": 0.72,
+      "s_dT_prev": 0.3416666666666667,
+      "s_dL_prev": 0.9666666666666667,
+      "A1_target_dT_prev": 0.8416666666666667,
+      "A1_target_dL_now": 0.7833333333333333,
+      "A1_other_dT_prev": 0.375,
+      "A1_other_dL_now": 0.075,
+      "hc_real_error_by_family": {
+        "access": 0.276,
+        "refunds": 0.28400000000000003
+      },
+      "hc_real_error_by_difficulty": {
+        "hard": 0.21794871794871795,
+        "normal": 0.3081395348837209
+      },
+      "hc_real_approve_share": 0.312,
+      "oracle_real_approve_share": 0.356
+    },
+    "v4/explicit": {
+      "unreadable": 0.0010204081632653062,
+      "hc_real_error": 0.15000000000000002,
+      "hc_region_agree": 0.6916666666666667,
+      "hc_dT_now": 0.8166666666666667,
+      "hc_dL_now": 0.5666666666666667,
+      "s_real_prev": 0.862,
+      "s_dT_prev": 0.7416666666666667,
+      "s_dL_prev": 0.9583333333333334,
+      "A1_target_dT_prev": 0.4166666666666667,
+      "A1_target_dL_now": 0.2833333333333333,
+      "A1_other_dT_prev": 0.38333333333333336,
+      "A1_other_dL_now": 0.325,
+      "hc_real_error_by_family": {
+        "access": 0.132,
+        "refunds": 0.16800000000000004
+      },
+      "hc_real_error_by_difficulty": {
+        "hard": 0.14743589743589747,
+        "normal": 0.15116279069767447
+      },
+      "hc_real_approve_share": 0.346,
+      "oracle_real_approve_share": 0.356
+    },
+    "v4/plain": {
+      "unreadable": 0.0005102040816326531,
+      "hc_real_error": 0.17000000000000004,
+      "hc_region_agree": 0.7375,
+      "hc_dT_now": 0.8833333333333333,
+      "hc_dL_now": 0.5916666666666667,
+      "s_real_prev": 0.856,
+      "s_dT_prev": 0.65,
+      "s_dL_prev": 1.0,
+      "A1_target_dT_prev": 0.4,
+      "A1_target_dL_now": 0.5916666666666667,
+      "A1_other_dT_prev": 0.30833333333333335,
+      "A1_other_dL_now": 0.44166666666666665,
+      "hc_real_error_by_family": {
+        "access": 0.16000000000000003,
+        "refunds": 0.18000000000000005
+      },
+      "hc_real_error_by_difficulty": {
+        "hard": 0.17307692307692313,
+        "normal": 0.16860465116279066
+      },
+      "hc_real_approve_share": 0.354,
+      "oracle_real_approve_share": 0.356
+    }
+  },
+  "choice": {
+    "checks": {
+      "v2n/explicit": {
+        "hc_real_error": false,
+        "hc_region_agree": false,
+        "s_dT_prev": false,
+        "s_dL_prev": true
+      },
+      "v4/explicit": {
+        "hc_real_error": false,
+        "hc_region_agree": false,
+        "s_dT_prev": true,
+        "s_dL_prev": true
+      },
+      "v4/plain": {
+        "hc_real_error": false,
+        "hc_region_agree": false,
+        "s_dT_prev": false,
+        "s_dL_prev": true
+      }
+    },
+    "chosen": null
+  },
+  "rule": {
+    "hc_real_error_max": 0.1,
+    "hc_region_agree_min": 0.8,
+    "s_dT_prev_min": 0.7,
+    "s_dL_prev_min": 0.6
+  },
+  "order": [
+    "v2n/explicit",
+    "v4/explicit",
+    "v4/plain"
+  ]
+}

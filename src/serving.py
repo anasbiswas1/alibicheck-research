@@ -167,10 +167,10 @@ def decision_prob(tokens) -> float | None:
     for tok, lp in tokens:
         spans.append((len(text), len(text) + len(tok), lp))
         text += tok
-    m = DECISION_RE.search(text)
-    if not m:
+    ms = list(DECISION_RE.finditer(text))           # the last one: prompt version 4 reasons before its object
+    if not ms:
         return None
-    pos = m.end()
+    pos = ms[-1].end()
     for a, b, lp in spans:
         if b > pos and re.search(r"[A-Za-z]", text[max(a, pos):b]):
             return float(math.exp(lp)) if lp is not None else None

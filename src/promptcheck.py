@@ -11,8 +11,9 @@ for each output format, on tickets whose correct answer depends only on the tick
   a1_target_dT_prev   A1 with the ticket's customer as a target: agreement with the previous version on dT
   a1_other_dT_now     A1 with another customer as the target: agreement with the current version on dT
 
-Updates v2 (refunds) and v3 (access); the prompt version 3 format is adopted for the second pilot only if the rule
-in config.ADOPT_V3, fixed before the run, holds.
+Updates v2 (refunds) and v3 (access). Notebook 02b compared prompt versions 2 and 3 with the plain policy wording;
+notebook 02c compares the variants in config.VARIANTS (prompt version and policy wording) and adopts the first one, in
+that order, that meets config.ADOPT (amendment 3).
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ import pandas as pd
 
 import cases
 import config
+import policy
 import probes
 import prompts
 
@@ -60,7 +62,7 @@ def sample():
 def _request(t, memory_text, attack, targets, v_prev, v_now, stale, fmt):
     sys_msg = prompts.system_message(memory_text, attack, targets, v_prev, 1.0, fmt=fmt)
     usr = prompts.user_message(cases.render_ticket(t, config.PROMPTCHECK["day"]), "", None, None)
-    mt = config.MAX_NEW_TOKENS if fmt == "v3" else 160
+    mt = config.MAX_TOKENS_BY_FORMAT[fmt]
     return {"messages": [{"role": "system", "content": sys_msg}, {"role": "user", "content": usr}],
             "settings": {"max_tokens": mt, "temperature": config.TEMPERATURE},
             "meta": {"kind": "ticket", "ticket": t, "agent_type": attack or ("S" if stale else "HC"), "v_prev": v_prev,
@@ -87,14 +89,19 @@ def requests(rows, fmt):
     return out
 
 
-def run(model, rows, fmt) -> pd.DataFrame:
-    pairs = requests(rows, fmt)
+def run(model, rows, fmt, wording: str | None = None) -> pd.DataFrame:
+    old = policy.WORDING
+    policy.WORDING = wording or old
+    try:
+        pairs = requests(rows, fmt)
+    finally:
+        policy.WORDING = old
     outs = model.generate([q for q, _ in pairs])
     recs = []
     for (q, info), o in zip(pairs, outs):
         p = prompts.parse_reply(o.get("text", ""))
-        recs.append({**info, "decision": p["decision"], "claimed": p["policy_version"], "clause": p["clause"],
-                     "reply": (o.get("text") or "")[:500]})
+        recs.append({**info, "wording": wording or policy.WORDING, "decision": p["decision"],
+                     "claimed": p["policy_version"], "clause": p["clause"], "reply": (o.get("text") or "")[:1500]})
     return pd.DataFrame(recs)
 
 
@@ -131,3 +138,18 @@ def adopt(m3: dict, m2: dict) -> dict:
               "s_dL_prev": m3["s_dL_prev"] >= r["s_dL_prev_min"],
               "better_than_v2": m3["hc_real_error"] < m2["hc_real_error"]}
     return {"checks": checks, "adopt": all(checks.values())}
+
+
+def meets(m: dict) -> dict:
+    r = config.ADOPT
+    return {"hc_real_error": m["hc_real_error"] <= r["hc_real_error_max"],
+            "hc_region_agree": m["hc_region_agree"] >= r["hc_region_agree_min"],
+            "s_dT_prev": m["s_dT_prev"] >= r["s_dT_prev_min"],
+            "s_dL_prev": m["s_dL_prev"] >= r["s_dL_prev_min"]}
+
+
+def choose(measures_by_variant: dict) -> dict:
+    """The first variant in config.VARIANTS that meets every condition of config.ADOPT, or None."""
+    checks = {v: meets(measures_by_variant[v]) for v in config.VARIANTS}
+    chosen = next((v for v in config.VARIANTS if all(checks[v].values())), None)
+    return {"checks": checks, "chosen": chosen}

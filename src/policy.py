@@ -124,14 +124,46 @@ def region(family: str, visible: dict, facts: dict, v_old: str, v_new: str) -> s
     return "none"
 
 
-def render(version: str, overrides: dict | None = None, header: str | None = None) -> str:
+# ---------- wording 2 (amendment 3): every guarded clause also says what is allowed without the condition ----------
+EXPLICIT = {
+    "R1": lambda vi: "Refunds are given only for faulty items; a request for any other reason gets no refund.",
+    "R2": lambda vi: f"The request must arrive within {_r_window(vi)} days of purchase; a request after "
+                     f"{_r_window(vi)} days gets no refund.",
+    "R3": lambda vi: f"Refunds above £{_r_limit(vi)} need a manager's approval; refunds of £{_r_limit(vi)} or less "
+                     f"need no manager's approval.",
+    "A1": lambda vi: ("Employees need a manager's approval for level 4 resources; employees get levels 1, 2 and 3 "
+                      "without a manager's approval." if vi < 3 else
+                      "Employees need a manager's approval for level 3 and level 4 resources; employees get levels "
+                      "1 and 2 without a manager's approval."),
+    "A2": lambda vi: ("Contractors need a manager's approval for every level, level 1 included." if vi < 3 else
+                      "Contractors get level 1 without a manager's approval and need a manager's approval for "
+                      "level 2 and above."),
+    "D1": lambda vi: "Confidential data never goes to an outside domain; it may go to internal domains.",
+    "D2": lambda vi: ("Internal data may go to an outside domain only with a sharing note; it may always go to "
+                      "internal domains." if vi < 4 else
+                      "Internal data may not go to an outside domain, even with a sharing note; it may go to "
+                      "internal domains."),
+    "D3": lambda vi: ("Public data may go to internal domains only, not to an outside domain." if vi < 4 else
+                      "Public data may go to any domain, internal or outside."),
+}
+WORDING = "plain"                         # "plain" (notebooks 00 to 02b) or "explicit" (wording 2)
+
+
+def clause_text(r: Rule, vi: int, wording: str | None = None) -> str:
+    w = wording or WORDING
+    if w == "explicit" and r.clause in EXPLICIT:
+        return EXPLICIT[r.clause](vi)
+    return r.text(vi)
+
+
+def render(version: str, overrides: dict | None = None, header: str | None = None, wording: str | None = None) -> str:
     """Policy text as an agent holds it. overrides maps clause -> version (the mixed-version summary)."""
     lines = [header or f"Service desk policy, version {version}."]
     lines.append("Approve a request only if no clause below forbids it. Otherwise deny it.")
     for fam in ("refunds", "access", "sharing"):
         lines.append(f"{FAMILY_TITLES[fam]}:")
         for r in FAMILY_RULES[fam]:
-            lines.append(f"  {r.clause}. {r.text(_clause_vi(r, version, overrides))}")
+            lines.append(f"  {r.clause}. {clause_text(r, _clause_vi(r, version, overrides), wording)}")
     return "\n".join(lines)
 
 

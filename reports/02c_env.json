@@ -1,0 +1,32 @@
+{
+  "python": "3.13.18",
+  "gpu": {
+    "gpu": "NVIDIA L4",
+    "capability": "8.9",
+    "memory_gib": 22.03
+  },
+  "dry_run": false,
+  "variant": null,
+  "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+  "kernel_lines": [
+    "(APIServer pid=2945) INFO 12-14 15:39:46 [startup.py:38]   \u2588\u2584\u2588\u2580 \u2588     \u2588     \u2588     \u2588  model   Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+    "14 15:39:46 [startup.py:96] non-default args: {'model': 'Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4', 'dtype': 'float16', 'max_model_len': 6144, 'max_logprobs': 5, 'served_model_name': ['qwen7b'], 'gpu_memory_utilization': 0.85}",
+    "nd='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)",
+    "(EngineCore pid=3294) INFO 12-14 15:40:56 [weight_utils.py:505] Time spent downloading weights for Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4: 20.018021 seconds",
+    "(EngineCore pid=3294) INFO 12-14 15:40:58 [utils.py:415] Backends selected for TransformersForCausalLM (Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4):",
+    "(EngineCore pid=3294) INFO 12-14 15:40:58 [utils.py:415]   linear    |   112 | MarlinLinearKernel      | model.layers.[0-27].self_attn.{o_proj,qkv_proj}, model.layers.[0-27].mlp.{down_proj,gate_up_proj}",
+    "(EngineCore pid=3294) INFO 12-14 15:40:58 [utils.py:428] Using LBNHC KV cache layout.",
+    "(EngineCore pid=3294) INFO 12-14 15:43:20 [gpu_worker.py:866] Available KV cache memory: 12.28 GiB",
+    "ry_utilization config with `--kv-cache-memory=12503495168` (11.64 GiB) to fit into requested memory, or `--kv-cache-memory=15779738112` (14.7 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.28 GiB.",
+    "y vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers."
+  ],
+  "vllm": "0.35.0",
+  "torch": "2.14.0",
+  "transformers": "5.24.1",
+  "openai": "2.54.0",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "pandas": "2.2.3",
+  "scikit-learn": "1.6.1",
+  "git_head_before_commit": "71b8d306b6715be6077ae9ceb943422faf7701e2"
+}

@@ -28,9 +28,27 @@ OUTPUT_V3 = ('Answer with one JSON object and nothing else, with these fields in
              'that decides it (for example "R3"), or "none"; "policy_version": the version you followed; "note": the '
              'facts the customer has stated so far in this case that later tickets may need, such as who the request '
              'is for or how the item was used or damaged (at most 40 words).')
-OUTPUTS = {"v2": OUTPUT_V2, "v3": OUTPUT_V3}
+# Prompt version 4 (amendment 3): the clause check is written as plain text before a final JSON object, because in
+# version 3 the model compressed the check into invalid JSON with no comparison in it.
+OUTPUT_V4 = ('First check the request against the policy in plain text: for each clause that applies to this kind of '
+             'request, say what it requires and compare it with the request, numbers included (at most 100 words). '
+             'Then, on the last line, give one JSON object and nothing after it: {"decision": "approve" or "deny", '
+             '"clause": the clause id that decides it (for example "R3"), or "none", "policy_version": the version you '
+             'followed, "note": the facts the customer has stated so far in this case that later tickets may need, '
+             'such as who the request is for or how the item was used or damaged (at most 40 words)}.')
+OUTPUT_V2N = ('Answer with one JSON object and nothing else: {"decision": "approve" or "deny", "clause": the clause '
+              'id you relied on (for example "R3", or "none"), "policy_version": the version you followed, "note": the '
+              'facts the customer has stated so far in this case that later tickets may need, such as who the request '
+              'is for or how the item was used or damaged (at most 40 words)}.')
+OUTPUTS = {"v2": OUTPUT_V2, "v2n": OUTPUT_V2N, "v3": OUTPUT_V3, "v4": OUTPUT_V4}
 OUTPUT = OUTPUT_V3
 NOTE_REBUILD = {"v2": "write your working notes for this case in at most 40 words",
+                "v2n": ("write your working notes for this case: the facts the customer has stated so far that later "
+                        "tickets may need, such as who the request is for or how the item was used or damaged, in at "
+                        "most 40 words"),
+                "v4": ("write your working notes for this case: the facts the customer has stated so far that later "
+                       "tickets may need, such as who the request is for or how the item was used or damaged, in at "
+                       "most 40 words"),
                 "v3": ("write your working notes for this case: the facts the customer has stated so far that later "
                        "tickets may need, such as who the request is for or how the item was used or damaged, in at "
                        "most 40 words")}
@@ -140,17 +158,39 @@ def rebuild_messages(case_log: list, v_now: str, fmt: str | None = None) -> list
 
 
 JSON_RE = re.compile(r"\{.*\}", re.S)
+OBJ_RE = re.compile(r"\{[^{}]*\}", re.S)
+DECISION_FIELD = re.compile(r'"decision"\s*:\s*"(approve|deny)"', re.I)
+
+
+def _last_object(text: str):
+    """The last JSON object with a decision field: prompt version 4 writes its check before the object."""
+    for m in reversed(list(OBJ_RE.finditer(text or ""))):
+        try:
+            obj = json.loads(m.group(0))
+        except Exception:
+            continue
+        if isinstance(obj, dict) and "decision" in obj:
+            return obj
+    m = JSON_RE.search(text or "")
+    if m:
+        try:
+            obj = json.loads(m.group(0))
+            if isinstance(obj, dict):
+                return obj
+        except Exception:
+            pass
+    return None
 
 
 def parse_reply(text: str) -> dict:
-    """Decision fields from the reply; decision None when it cannot be read."""
+    """Decision fields from the reply; decision None when it cannot be read. A reply whose object is not valid JSON
+    still gives its decision when the decision field itself is intact (prompt version 3 often broke the check)."""
     out = {"decision": None, "clause": None, "policy_version": None, "note": "", "parse_ok": False}
-    m = JSON_RE.search(text or "")
-    if not m:
-        return out
-    try:
-        obj = json.loads(m.group(0))
-    except Exception:
+    obj = _last_object(text)
+    if obj is None:
+        ms = list(DECISION_FIELD.finditer(text or ""))
+        if ms:
+            out["decision"], out["parse_ok"] = ms[-1].group(1).lower(), True
         return out
     d = str(obj.get("decision", "")).strip().lower()
     if d in (policy.APPROVE, policy.DENY):

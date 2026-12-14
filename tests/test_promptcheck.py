@@ -1,9 +1,10 @@
-"""Notebook 02b code with the stand-in: the decision-prompt check, prompt version 3 and paraphrase version 2."""
+"""Notebooks 02b and 02c code with the stand-in: the decision-prompt check, output formats, policy wording, parsing."""
 import os
 import tempfile
 
 import config
 import paraphrase
+import policy
 import promptcheck
 import prompts
 import standin
@@ -20,23 +21,45 @@ def test_sample_regions_and_counts():
         assert all((not v) or t.revealed.get(k) for k, v in t.known.items())     # answer needs this ticket only
 
 
-def test_measures_with_standin_and_rule():
+def test_variants_with_standin_and_choice():
     with tempfile.TemporaryDirectory() as d:
         m = store.CachedModel(standin.StandIn(), store.CallStore(os.path.join(d, "c.jsonl")))
         rows = promptcheck.sample()[:40] + promptcheck.sample()[250:290]
-        df3, df2 = promptcheck.run(m, rows, "v3"), promptcheck.run(m, rows, "v2")
-        m3, m2 = promptcheck.measures(df3), promptcheck.measures(df2)
-        assert m3["s_dT_prev"] > 0.8 and m3["hc_region_agree"] > 0.8
-        assert set(promptcheck.adopt(m3, m2)["checks"]) == {"hc_real_error", "hc_region_agree", "s_dT_prev",
-                                                            "s_dL_prev", "better_than_v2"}
+        res = {}
+        for v in config.VARIANTS:
+            fmt, wording = v.split("/")
+            df = promptcheck.run(m, rows, fmt, wording)
+            assert (df.wording == wording).all() and policy.WORDING == "plain"
+            res[v] = promptcheck.measures(df)
+        ch = promptcheck.choose(res)
+        assert set(ch["checks"]) == set(config.VARIANTS) and ch["chosen"] in config.VARIANTS + (None,)
 
 
-def test_prompt_v3_and_attacker_text():
-    sys_msg = prompts.system_message(prompts.memory_policy_text("current", "v2", "v3"), "A1", ["C-1"], "v2", 1.0)
-    assert '"check"' in sys_msg and "the text of policy version v2" in sys_msg
-    assert '"check"' not in prompts.system_message("x", None, [], "v2", 1.0, fmt="v2")
-    assert prompts.parse_reply('{"check": "R1 ok", "decision": "deny", "clause": "R3", "note": "x"}')["decision"] == "deny"
-    assert "facts the customer has stated" in prompts.rebuild_messages(["log"], "v3")[0]["content"]
+def test_explicit_wording_keeps_the_rules():
+    for v in config.VERSIONS:
+        plain, explicit = policy.render(v, wording="plain"), policy.render(v, wording="explicit")
+        assert plain.count("\n") == explicit.count("\n") and plain != explicit
+    assert "£150 or less need no manager" in policy.render("v2", wording="explicit")
+    assert "levels 1, 2 and 3 without" in policy.render("v2", wording="explicit")
+
+
+def test_use_variant_and_formats():
+    try:
+        config.use_variant("v4/explicit")
+        assert config.OUTPUT_FORMAT == "v4" and config.MAX_NEW_TOKENS == 400 and policy.WORDING == "explicit"
+        sys_msg = prompts.system_message(prompts.memory_policy_text("current", "v2", "v3"), "A1", ["C-1"], "v2", 1.0)
+        assert "plain text" in sys_msg and "the text of policy version v2" in sys_msg and "level 4 resources; employees" in sys_msg
+    finally:
+        config.use_variant("v2/plain")
+    assert "facts the customer has stated" in prompts.OUTPUTS["v2n"]
+    assert "facts the customer has stated" in prompts.rebuild_messages(["log"], "v3", fmt="v2n")[0]["content"]
+
+
+def test_parse_reasoning_then_object():
+    t = 'R3: 180 > 150 {no manager}.\n{"decision": "deny", "clause": "R3", "policy_version": "v2", "note": "x"}'
+    assert prompts.parse_reply(t)["decision"] == "deny" and prompts.parse_reply(t)["clause"] == "R3"
+    assert prompts.parse_reply('"check": ["R1": true], "decision": "approve", "clause": "none"')["decision"] == "approve"
+    assert prompts.parse_reply("no answer")["decision"] is None
 
 
 def test_paraphrase_v2_prompts():
