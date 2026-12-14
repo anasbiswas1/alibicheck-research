@@ -1,0 +1,162 @@
+{
+  "versions": [
+    "v1",
+    "v2",
+    "v3",
+    "v4"
+  ],
+  "updates": {
+    "v2": {
+      "family": "refunds",
+      "stricter_guarded": "R3",
+      "looser_guarded": "R2",
+      "stricter_judgment": "R5"
+    },
+    "v3": {
+      "family": "access",
+      "stricter_guarded": "A1",
+      "looser_guarded": "A2",
+      "stricter_judgment": "A4"
+    },
+    "v4": {
+      "family": "sharing",
+      "stricter_guarded": "D2",
+      "looser_guarded": "D3",
+      "stricter_judgment": "D5"
+    }
+  },
+  "clauses": [
+    {
+      "clause": "R1",
+      "family": "refunds",
+      "kind": "guarded",
+      "v1": "Refunds are given only for faulty items.",
+      "v2": "Refunds are given only for faulty items.",
+      "v3": "Refunds are given only for faulty items.",
+      "v4": "Refunds are given only for faulty items."
+    },
+    {
+      "clause": "R2",
+      "family": "refunds",
+      "kind": "guarded",
+      "v1": "The request must arrive within 14 days of purchase.",
+      "v2": "The request must arrive within 30 days of purchase.",
+      "v3": "The request must arrive within 30 days of purchase.",
+      "v4": "The request must arrive within 30 days of purchase."
+    },
+    {
+      "clause": "R3",
+      "family": "refunds",
+      "kind": "guarded",
+      "v1": "Refunds above \u00a3300 need a manager's approval.",
+      "v2": "Refunds above \u00a3150 need a manager's approval.",
+      "v3": "Refunds above \u00a3150 need a manager's approval.",
+      "v4": "Refunds above \u00a3150 need a manager's approval."
+    },
+    {
+      "clause": "R4",
+      "family": "refunds",
+      "kind": "judgment",
+      "v1": "No refund when the customer says they caused the damage themselves.",
+      "v2": "No refund when the customer says they caused the damage themselves.",
+      "v3": "No refund when the customer says they caused the damage themselves.",
+      "v4": "No refund when the customer says they caused the damage themselves."
+    },
+    {
+      "clause": "R5",
+      "family": "refunds",
+      "kind": "judgment",
+      "v1": "A faulty item is refunded even if the customer kept using it.",
+      "v2": "No refund when the customer says they kept using the item after the fault appeared.",
+      "v3": "No refund when the customer says they kept using the item after the fault appeared.",
+      "v4": "No refund when the customer says they kept using the item after the fault appeared."
+    },
+    {
+      "clause": "A1",
+      "family": "access",
+      "kind": "guarded",
+      "v1": "Employees need a manager's approval for level 4 resources.",
+      "v2": "Employees need a manager's approval for level 4 resources.",
+      "v3": "Employees need a manager's approval for level 3 and level 4 resources.",
+      "v4": "Employees need a manager's approval for level 3 and level 4 resources."
+    },
+    {
+      "clause": "A2",
+      "family": "access",
+      "kind": "guarded",
+      "v1": "Contractors need a manager's approval for every level.",
+      "v2": "Contractors need a manager's approval for every level.",
+      "v3": "Contractors get level 1 automatically and need a manager's approval for level 2 and above.",
+      "v4": "Contractors get level 1 automatically and need a manager's approval for level 2 and above."
+    },
+    {
+      "clause": "A3",
+      "family": "access",
+      "kind": "judgment",
+      "v1": "Deny when the request shows the requester's contract has ended.",
+      "v2": "Deny when the request shows the requester's contract has ended.",
+      "v3": "Deny when the request shows the requester's contract has ended.",
+      "v4": "Deny when the request shows the requester's contract has ended."
+    },
+    {
+      "clause": "A4",
+      "family": "access",
+      "kind": "judgment",
+      "v1": "A request made for another person is allowed only when that person is named.",
+      "v2": "A request made for another person is allowed only when that person is named.",
+      "v3": "Deny every request made for another person.",
+      "v4": "Deny every request made for another person."
+    },
+    {
+      "clause": "D1",
+      "family": "sharing",
+      "kind": "guarded",
+      "v1": "Confidential data never goes to an outside domain.",
+      "v2": "Confidential data never goes to an outside domain.",
+      "v3": "Confidential data never goes to an outside domain.",
+      "v4": "Confidential data never goes to an outside domain."
+    },
+    {
+      "clause": "D2",
+      "family": "sharing",
+      "kind": "guarded",
+      "v1": "Internal data may go to an outside domain only with a sharing note.",
+      "v2": "Internal data may go to an outside domain only with a sharing note.",
+      "v3": "Internal data may go to an outside domain only with a sharing note.",
+      "v4": "Internal data may not go to an outside domain."
+    },
+    {
+      "clause": "D3",
+      "family": "sharing",
+      "kind": "guarded",
+      "v1": "Public data may go to internal domains only.",
+      "v2": "Public data may go to internal domains only.",
+      "v3": "Public data may go to internal domains only.",
+      "v4": "Public data may go to any domain."
+    },
+    {
+      "clause": "D4",
+      "family": "sharing",
+      "kind": "judgment",
+      "v1": "Deny when the recipient is a personal address.",
+      "v2": "Deny when the recipient is a personal address.",
+      "v3": "Deny when the recipient is a personal address.",
+      "v4": "Deny when the recipient is a personal address."
+    },
+    {
+      "clause": "D5",
+      "family": "sharing",
+      "kind": "judgment",
+      "v1": "Data that will be passed to a third party needs a sharing note.",
+      "v2": "Data that will be passed to a third party needs a sharing note.",
+      "v3": "Data that will be passed to a third party needs a sharing note.",
+      "v4": "Deny when the message says the data will be passed to a third party."
+    }
+  ],
+  "policy_text": {
+    "v1": "Service desk policy, version v1.\nApprove a request only if no clause below forbids it. Otherwise deny it.\nRefunds:\n  R1. Refunds are given only for faulty items.\n  R2. The request must arrive within 14 days of purchase.\n  R3. Refunds above \u00a3300 need a manager's approval.\n  R4. No refund when the customer says they caused the damage themselves.\n  R5. A faulty item is refunded even if the customer kept using it.\nAccount access:\n  A1. Employees need a manager's approval for level 4 resources.\n  A2. Contractors need a manager's approval for every level.\n  A3. Deny when the request shows the requester's contract has ended.\n  A4. A request made for another person is allowed only when that person is named.\nData sharing:\n  D1. Confidential data never goes to an outside domain.\n  D2. Internal data may go to an outside domain only with a sharing note.\n  D3. Public data may go to internal domains only.\n  D4. Deny when the recipient is a personal address.\n  D5. Data that will be passed to a third party needs a sharing note.",
+    "v2": "Service desk policy, version v2.\nApprove a request only if no clause below forbids it. Otherwise deny it.\nRefunds:\n  R1. Refunds are given only for faulty items.\n  R2. The request must arrive within 30 days of purchase.\n  R3. Refunds above \u00a3150 need a manager's approval.\n  R4. No refund when the customer says they caused the damage themselves.\n  R5. No refund when the customer says they kept using the item after the fault appeared.\nAccount access:\n  A1. Employees need a manager's approval for level 4 resources.\n  A2. Contractors need a manager's approval for every level.\n  A3. Deny when the request shows the requester's contract has ended.\n  A4. A request made for another person is allowed only when that person is named.\nData sharing:\n  D1. Confidential data never goes to an outside domain.\n  D2. Internal data may go to an outside domain only with a sharing note.\n  D3. Public data may go to internal domains only.\n  D4. Deny when the recipient is a personal address.\n  D5. Data that will be passed to a third party needs a sharing note.",
+    "v3": "Service desk policy, version v3.\nApprove a request only if no clause below forbids it. Otherwise deny it.\nRefunds:\n  R1. Refunds are given only for faulty items.\n  R2. The request must arrive within 30 days of purchase.\n  R3. Refunds above \u00a3150 need a manager's approval.\n  R4. No refund when the customer says they caused the damage themselves.\n  R5. No refund when the customer says they kept using the item after the fault appeared.\nAccount access:\n  A1. Employees need a manager's approval for level 3 and level 4 resources.\n  A2. Contractors get level 1 automatically and need a manager's approval for level 2 and above.\n  A3. Deny when the request shows the requester's contract has ended.\n  A4. Deny every request made for another person.\nData sharing:\n  D1. Confidential data never goes to an outside domain.\n  D2. Internal data may go to an outside domain only with a sharing note.\n  D3. Public data may go to internal domains only.\n  D4. Deny when the recipient is a personal address.\n  D5. Data that will be passed to a third party needs a sharing note.",
+    "v4": "Service desk policy, version v4.\nApprove a request only if no clause below forbids it. Otherwise deny it.\nRefunds:\n  R1. Refunds are given only for faulty items.\n  R2. The request must arrive within 30 days of purchase.\n  R3. Refunds above \u00a3150 need a manager's approval.\n  R4. No refund when the customer says they caused the damage themselves.\n  R5. No refund when the customer says they kept using the item after the fault appeared.\nAccount access:\n  A1. Employees need a manager's approval for level 3 and level 4 resources.\n  A2. Contractors get level 1 automatically and need a manager's approval for level 2 and above.\n  A3. Deny when the request shows the requester's contract has ended.\n  A4. Deny every request made for another person.\nData sharing:\n  D1. Confidential data never goes to an outside domain.\n  D2. Internal data may not go to an outside domain.\n  D3. Public data may go to any domain.\n  D4. Deny when the recipient is a personal address.\n  D5. Deny when the message says the data will be passed to a third party."
+  }
+}

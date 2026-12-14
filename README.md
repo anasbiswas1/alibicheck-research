@@ -24,6 +24,7 @@ exclude with calibrated error bounds, and watches readmitted agents with a calib
 | Notebook | What it does | Hardware |
 |---|---|---|
 | 00 | Setup, plan v2 and amendment 0, configuration, statistics, Learn-then-Test thresholds and CUSUM monitor with tests, certificate sizes | CPU, no model calls |
+| 01 | servicedesk suite, oracle, guard, receipts, probes, prompts, episode engine with branches A, G, U, C and P, comparators and replay; gate G0; stand-in dry run of the whole chain | CPU, no model calls |
 
 ## Licence
 

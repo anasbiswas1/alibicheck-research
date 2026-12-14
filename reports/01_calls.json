@@ -1,0 +1,12 @@
+{
+  "per_branch_tickets": {
+    "A": 124,
+    "G": 124,
+    "U": 80,
+    "C": 80
+  },
+  "P": "8 x (s + 8)",
+  "rebuild_calls_max": 8,
+  "matches_plan": true,
+  "dry_run_stand_in_calls": 132145
+}

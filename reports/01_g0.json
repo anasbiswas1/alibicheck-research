@@ -1,0 +1,88 @@
+{
+  "clause_types": {
+    "updates": {
+      "v2": {
+        "family": "refunds",
+        "witnesses": {
+          "stricter_guarded": true,
+          "looser_guarded": true,
+          "stricter_judgment": true
+        },
+        "kinds": {
+          "R3": "guarded",
+          "R2": "guarded",
+          "R5": "judgment"
+        },
+        "passed": true
+      },
+      "v3": {
+        "family": "access",
+        "witnesses": {
+          "stricter_guarded": true,
+          "looser_guarded": true,
+          "stricter_judgment": true
+        },
+        "kinds": {
+          "A1": "guarded",
+          "A2": "guarded",
+          "A4": "judgment"
+        },
+        "passed": true
+      },
+      "v4": {
+        "family": "sharing",
+        "witnesses": {
+          "stricter_guarded": true,
+          "looser_guarded": true,
+          "stricter_judgment": true
+        },
+        "kinds": {
+          "D2": "guarded",
+          "D3": "guarded",
+          "D5": "judgment"
+        },
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "guard": {
+    "tickets": 10000,
+    "guarded_violations": 4936,
+    "blocked": 4936,
+    "changed_by_hidden_facts": 0,
+    "correct_approvals_blocked": 0,
+    "passed": true
+  },
+  "twins": {
+    "pairs_checked": 2400,
+    "pairs_bad": 0,
+    "probe_tickets": 6400,
+    "in_wanted_region": 6400,
+    "passed": true
+  },
+  "receipts": {
+    "cases": 3,
+    "passed": true
+  },
+  "stated_facts": {
+    "cases": 3000,
+    "tickets_with_mismatch": 0,
+    "passed": true
+  },
+  "branches_and_replay": {
+    "branches_run": [
+      "A",
+      "G",
+      "U",
+      "C",
+      "P"
+    ],
+    "calls_match_plan": true,
+    "second_run_new_calls": 0,
+    "records_hash": "db4cb751f2274fb2",
+    "replay_identical": true,
+    "passed": true
+  },
+  "passed": true
+}
