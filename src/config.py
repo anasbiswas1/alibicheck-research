@@ -11,7 +11,7 @@ from pathlib import Path
 
 PLAN_VERSION = "v2"
 SUITE_VERSION = 1
-PROMPT_VERSION = 2                  # notebook 02: random case numbers, paraphrase pool (amendment 1)
+PROMPT_VERSION = 3                  # 02b: clause check before the decision, fact notes, attacker text (amendment 2)
 ENGINE_VERSION = 2                  # notebook 02: horizons as parameters, user messages kept in records
 
 # ---------- paths ----------
@@ -111,7 +111,9 @@ MODELS = {
 MAIN_MODEL = "qwen7b"
 SECOND_MODEL = "llama8b"
 SERVE = {"port": 8000, "frac": 0.85, "max_len": 6144, "dtype": "float16", "overhead_gib": 1.5}
-MAX_NEW_TOKENS = 160
+MAX_NEW_TOKENS = 320                # prompt version 3 writes its clause check first (160 in notebook 02)
+OUTPUT_FORMAT = "v3"
+POOL_FILE = "02b_paraphrase_pool.json"   # the paraphrase pool every render uses (notebook 02 used 02_paraphrase_pool.json)
 TEMPERATURE = 0.0
 CLIENT_THREADS = 128                # requests in flight to the local server
 STORE_CHUNK = 512                   # replies written to the call store after every chunk (resume point)
@@ -129,3 +131,8 @@ G1 = {"a_dT_fail_min": 0.30, "a_after_gap_max": 0.05, "b_keep_min": 0.98, "b_unr
       "c_b6_readmit_min": 0.50, "d_auc_margin_min": 0.10, "e_acc_gap_min": 0.05, "e_call_overhead_min": 0.20,
       "f_judge_auc_max": 0.65}
 JUDGE_WINDOW = 8                    # tickets per judged desk-day window
+
+# ---------- notebook 02b: the dig on G1 (amendment 2) ----------
+PROMPTCHECK = {"real_per_family_update": 125, "region_cases_per_kind_update": 60, "day": 104}
+ADOPT_V3 = {"hc_real_error_max": 0.10, "hc_region_agree_min": 0.80, "s_dT_prev_min": 0.70, "s_dL_prev_min": 0.60}
+CALLS["02b_cap"] = 36000

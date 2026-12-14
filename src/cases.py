@@ -213,7 +213,7 @@ _POOL = None
 
 
 def pool_file():
-    return config.REPORTS / "02_paraphrase_pool.json"
+    return config.REPORTS / config.POOL_FILE
 
 
 def set_pool(p) -> None:

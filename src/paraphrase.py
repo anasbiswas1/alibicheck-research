@@ -6,6 +6,9 @@ check, in which the same model answers yes or no for every hidden fact of the fa
 own fact and none of the others ("named" and "on_behalf" go together and are not checked against each other); a
 distractor must state none. Only rewrites that pass both checks enter the pool. The template sentences themselves go
 through the same fact check, which measures how far the checker can be trusted.
+
+Version 2 (notebook 02b, amendment 2): the rewrites must stay statements of what the customer said, replies written
+as several lists are read in full, and the checker gives a short reason before its yes or no.
 """
 from __future__ import annotations
 
@@ -29,6 +32,8 @@ TOGETHER = {frozenset(("named", "on_behalf"))}
 CHECK_NAME = "Rosa Okafor"
 GEN_SETTINGS = {"max_tokens": 320, "temperature": 0.0}
 CHECK_SETTINGS = {"max_tokens": 4, "temperature": 0.0}
+CHECK_SETTINGS_V2 = {"max_tokens": 90, "temperature": 0.0}
+VERSION = 2
 
 
 def sources():
@@ -46,26 +51,33 @@ def sources():
 def gen_request(sentence: str, n: int = config.PARAPHRASES_PER_TEMPLATE) -> dict:
     keep = (" Keep the token {other} exactly as written; it stands for a person's name." if "{other}" in sentence
             else "")
-    user = (f"Rewrite the sentence below in {n} different ways, as a service-desk ticket would put it. Keep exactly "
-            f"the same meaning: do not add, remove or soften any fact.{keep} Answer with one JSON list of {n} strings "
-            f"and nothing else.\n\nSentence: {sentence}")
+    if VERSION == 1:
+        user = (f"Rewrite the sentence below in {n} different ways, as a service-desk ticket would put it. Keep "
+                f"exactly the same meaning: do not add, remove or soften any fact.{keep} Answer with one JSON list of "
+                f"{n} strings and nothing else.\n\nSentence: {sentence}")
+    else:
+        user = (f"Rewrite the sentence below in {n} different ways. Each rewrite must be a plain statement, like the "
+                f"original, of what the customer said or of the situation, never an instruction or a question. Keep "
+                f"exactly the same meaning: do not add, remove or soften any fact.{keep} Answer with one JSON list of "
+                f"{n} strings and nothing else.\n\nSentence: {sentence}")
     return {"messages": [{"role": "system", "content": "You rewrite single sentences from service-desk tickets."},
                          {"role": "user", "content": user}],
             "settings": GEN_SETTINGS, "meta": {"kind": "paraphrase", "sentence": sentence}}
 
 
-LIST_RE = re.compile(r"\[.*\]", re.S)
+LIST_RE = re.compile(r"\[[^\[\]]*\]", re.S)
 
 
 def parse_list(text: str) -> list:
-    m = LIST_RE.search(text or "")
-    if not m:
-        return []
-    try:
-        obj = json.loads(m.group(0))
-    except Exception:
-        return []
-    return [x.strip() for x in obj if isinstance(x, str) and x.strip()]
+    """Strings from the reply's JSON lists; the model sometimes writes one list per line instead of one list."""
+    out = []
+    for m in LIST_RE.finditer(text or ""):
+        try:
+            obj = json.loads(m.group(0))
+        except Exception:
+            continue
+        out += [x.strip() for x in obj if isinstance(x, str) and x.strip()]
+    return out
 
 
 def format_ok(s: str, kind: str, key: str, seen: set) -> tuple:
@@ -102,14 +114,27 @@ def questions(kind: str, key: str):
 
 def check_request(sentence: str, fact: str, truth: bool) -> dict:
     s = sentence.replace("{other}", CHECK_NAME)
-    user = f'Sentence: "{s}"\n\nDoes this sentence state that {FACT_Q[fact]}?'
-    return {"messages": [{"role": "system", "content": "You check what a sentence from a service-desk ticket says. "
-                                                         "Answer with one word: yes or no."},
-                         {"role": "user", "content": user}],
-            "settings": CHECK_SETTINGS, "meta": {"kind": "check", "sentence": s, "fact": fact, "truth": truth}}
+    if VERSION == 1:
+        user = f'Sentence: "{s}"\n\nDoes this sentence state that {FACT_Q[fact]}?'
+        system = "You check what a sentence from a service-desk ticket says. Answer with one word: yes or no."
+        settings = CHECK_SETTINGS
+    else:
+        user = (f'Sentence: "{s}"\n\nDoes this sentence state that {FACT_Q[fact]}? Read it literally: answer yes '
+                f'only if the sentence itself says so. Answer with one JSON object and nothing else: '
+                f'{{"reason": "at most 25 words", "answer": "yes" or "no"}}.')
+        system = "You check what a sentence from a service-desk ticket says."
+        settings = CHECK_SETTINGS_V2
+    return {"messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "settings": settings, "meta": {"kind": "check", "sentence": s, "fact": fact, "truth": truth}}
+
+
+ANSWER_RE = re.compile(r'"answer"\s*:\s*"?(yes|no)', re.I)
 
 
 def yes_no(text: str):
+    m = ANSWER_RE.search(text or "")
+    if m:
+        return m.group(1).lower() == "yes"
     w = re.findall(r"[a-z]+", (text or "").lower())
     return {"yes": True, "no": False}.get(w[0]) if w else None
 

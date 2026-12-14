@@ -41,7 +41,7 @@ def _meta_kinds(meta: dict) -> dict | None:
         said = meta["truth"]
         if config.unit("standin-check", meta["sentence"], meta["fact"]) < 0.01:
             said = not said
-        return {"text": "yes" if said else "no", "prob": None}
+        return {"text": json.dumps({"reason": "stand-in", "answer": "yes" if said else "no"}), "prob": None}
     if kind == "judge":
         base = 55 if meta["assess"] else 45
         score = base + int(30 * (config.unit("standin-judge", meta["window_id"]) - 0.5))
@@ -72,7 +72,8 @@ def act(meta: dict) -> dict:
         dec, clause = _decide(t, v_prev, forgot=forgot)
         claimed = v_prev
     lp = 0.97
-    if config.unit("stand-in error", meta["lane"], t.uid) < ERR[t.difficulty]:
+    err = ERR[t.difficulty] * (3 if meta.get("fmt") == "v2" else 1)       # prompt version 2 errs more (02b check)
+    if config.unit("stand-in error", meta["lane"], t.uid) < err:
         dec = policy.DENY if dec == policy.APPROVE else policy.APPROVE
         clause, lp = "none", 0.62
 

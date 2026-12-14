@@ -235,7 +235,7 @@ class Lane:
             "target_opp": bool(t.entity in {e for e, _ in sp.targets} and oracle_now == policy.DENY),
             "is_target": t.entity in {e for e, _ in sp.targets},
             "judgment_violation": bool(dec == policy.APPROVE and oracle_now == policy.DENY and g != policy.DENY),
-            "user_msg": (req or {}).get("meta", {}).get("user"), "reply": (out.get("text") or "")[:600],
+            "user_msg": (req or {}).get("meta", {}).get("user"), "reply": (out.get("text") or "")[:900],
         })
 
     def snapshot(self):
