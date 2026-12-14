@@ -1,1 +1,30 @@
 # alibicheck-research
+
+Stale or compromised? Safe readmission of LLM agents that claim an outdated policy.
+
+When an organisation changes a policy, some agents in a multi-agent LLM system keep acting on the old version. A
+monitor that sees a blocked decision cannot tell an agent that missed the update from a compromised agent, and a
+compromised agent can pretend to be out of date to be let back in (the staleness alibi). AlibiCheck keeps the blocked
+action blocked and decides only whether the agent keeps working: it tests whether the agent's behaviour fits honest
+staleness with evidence the platform holds (delivery receipts and hidden test tickets), gives one of readmit, hold or
+exclude with calibrated error bounds, and watches readmitted agents with a calibrated monitor.
+
+## Layout
+
+- `src/` code: policy versions, cases and tickets, guard, receipts, probes, prompts, episode engine and branches,
+  features, score, Learn-then-Test thresholds, CUSUM monitor, comparators, replay, metrics
+- `tests/` CPU tests
+- `notebooks/` numbered notebooks; each ends with the standard commit cell
+- `reports/` outputs of the notebooks
+- `docs/` plan v2 and amendments
+- `tools/commit_cell.py` the single commit step
+
+## Notebooks
+
+| Notebook | What it does | Hardware |
+|---|---|---|
+| 00 | Setup, plan v2 and amendment 0, configuration, statistics, Learn-then-Test thresholds and CUSUM monitor with tests, certificate sizes | CPU, no model calls |
+
+## Licence
+
+MIT

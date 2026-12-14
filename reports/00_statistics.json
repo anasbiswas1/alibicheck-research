@@ -1,0 +1,43 @@
+{
+  "proposition_1_hold_share": 0.8,
+  "union_bound_lifetime_exclusion": 0.15000000000000002,
+  "confidence_of_both_bounds": 0.85,
+  "hoeffding_mix_examples": [
+    {
+      "risk_A0": 0.3,
+      "risk_A1": 0.0333,
+      "mean_risk": 0.1,
+      "k": 12,
+      "exact_tail": 0.02298982751335832,
+      "binomial_tail": 0.03212629169224109,
+      "condition_k_le_mean_minus_1": true
+    },
+    {
+      "risk_A0": 0.1,
+      "risk_A1": 0.1,
+      "mean_risk": 0.1,
+      "k": 12,
+      "exact_tail": 0.0320465287969066,
+      "binomial_tail": 0.0320465287969066,
+      "condition_k_le_mean_minus_1": true
+    },
+    {
+      "risk_A0": 0.0,
+      "risk_A1": 0.1333,
+      "mean_risk": 0.1,
+      "k": 12,
+      "exact_tail": 0.029850105547506438,
+      "binomial_tail": 0.03212629169224109,
+      "condition_k_le_mean_minus_1": true
+    },
+    {
+      "risk_A0": 0.4,
+      "risk_A1": 0.0,
+      "mean_risk": 0.1,
+      "k": 12,
+      "exact_tail": 0.013250524681449594,
+      "binomial_tail": 0.0320465287969066,
+      "condition_k_le_mean_minus_1": true
+    }
+  ]
+}

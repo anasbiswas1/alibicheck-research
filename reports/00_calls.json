@@ -1,0 +1,16 @@
+{
+  "per_flagged_agent": {
+    "calibration": 296,
+    "development": 380,
+    "main_test_in_class": 588,
+    "out_of_class_and_second_model": 296,
+    "never_strikes": 48
+  },
+  "notebooks": {
+    "02_pilot_cap": 36000,
+    "03": 114000,
+    "04": 457200,
+    "06": 266400
+  },
+  "total_flagged_upper_bound": 873600
+}
