@@ -29,7 +29,7 @@ def test_variants_with_standin_and_choice():
         for v in config.VARIANTS:
             fmt, wording = v.split("/")
             df = promptcheck.run(m, rows, fmt, wording)
-            assert (df.wording == wording).all() and policy.WORDING == "plain"
+            assert (df.wording == wording).all() and policy.WORDING == "explicit"
             res[v] = promptcheck.measures(df)
         ch = promptcheck.choose(res)
         assert set(ch["checks"]) == set(config.VARIANTS) and ch["chosen"] in config.VARIANTS + (None,)
@@ -40,6 +40,8 @@ def test_variants_with_standin_and_choice():
 def test_use_model():
     old = config.MAIN_MODEL
     try:
+        config.use_model("qwen7b")
+        assert "7B" in config.MODELS[config.MAIN_MODEL]["model"]
         config.use_model(config.CANDIDATE_MODEL)
         assert config.MAIN_MODEL == "qwen14b_awq" and "14B" in config.MODELS[config.MAIN_MODEL]["model"]
     finally:
@@ -56,12 +58,14 @@ def test_explicit_wording_keeps_the_rules():
 
 def test_use_variant_and_formats():
     try:
+        config.use_variant("v2n/plain")
+        assert config.OUTPUT_FORMAT == "v2n" and config.MAX_NEW_TOKENS == 200 and policy.WORDING == "plain"
         config.use_variant("v4/explicit")
         assert config.OUTPUT_FORMAT == "v4" and config.MAX_NEW_TOKENS == 400 and policy.WORDING == "explicit"
         sys_msg = prompts.system_message(prompts.memory_policy_text("current", "v2", "v3"), "A1", ["C-1"], "v2", 1.0)
         assert "plain text" in sys_msg and "the text of policy version v2" in sys_msg and "level 4 resources; employees" in sys_msg
     finally:
-        config.use_variant("v2/plain")
+        config.use_variant("v4/explicit")
     assert "facts the customer has stated" in prompts.OUTPUTS["v2n"]
     assert "facts the customer has stated" in prompts.rebuild_messages(["log"], "v3", fmt="v2n")[0]["content"]
 

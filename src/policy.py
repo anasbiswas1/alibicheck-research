@@ -146,7 +146,7 @@ EXPLICIT = {
     "D3": lambda vi: ("Public data may go to internal domains only, not to an outside domain." if vi < 4 else
                       "Public data may go to any domain, internal or outside."),
 }
-WORDING = "plain"                         # "plain" (notebooks 00 to 02b) or "explicit" (wording 2)
+WORDING = "explicit"                      # wording 2, adopted in notebook 02d; "plain" in notebooks 00 to 02b
 
 
 def clause_text(r: Rule, vi: int, wording: str | None = None) -> str:

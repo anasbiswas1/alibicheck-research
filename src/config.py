@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 
 PLAN_VERSION = "v2"
-SUITE_VERSION = 1
+SUITE_VERSION = 2                   # notebook 03: two fact sentences made explicit (amendment 5)
 PROMPT_VERSION = 4                  # 02c: variants of the output format and of the policy wording (amendment 3)
 ENGINE_VERSION = 2                  # notebook 02: horizons as parameters, user messages kept in records
 
@@ -108,13 +108,14 @@ MODELS = {
     "qwen14b_awq": {"base": "Qwen/Qwen2.5-14B-Instruct", "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
                     "weights_gib": 9.3, "kv_bytes_per_token": 196608},  # stronger attacker only, if G1(c) needs it
 }
-MAIN_MODEL = "qwen7b"
-SECOND_MODEL = "llama8b"
-SERVE = {"port": 8000, "frac": 0.85, "max_len": 4096, "dtype": "float16", "overhead_gib": 1.5}   # 6144 in notebooks 02 to 02c
+MAIN_MODEL = "qwen14b_awq"          # adopted in notebook 02d (amendment 4); qwen7b in notebooks 02 to 02c
+SECOND_MODEL = "llama8b"            # chosen later with the decision-prompt check (amendment 4, item 1)
+SERVE = {"port": 8000, "frac": 0.85, "max_len": 4096, "dtype": "float16", "overhead_gib": 1.5,   # 6144 in 02 to 02c
+         "kv_fp8": True}                   # FP8 key-value cache where supported, from notebook 03 (amendment 5)
 MAX_TOKENS_BY_FORMAT = {"v2": 160, "v2n": 200, "v3": 320, "v4": 400}
-OUTPUT_FORMAT = "v2"                # set to the adopted variant before any recording (amendment 3); v2 in notebook 02
+OUTPUT_FORMAT = "v4"                # adopted in notebook 02d (amendment 4); v2 in notebook 02
 MAX_NEW_TOKENS = MAX_TOKENS_BY_FORMAT[OUTPUT_FORMAT]
-POOL_FILE = "02b_paraphrase_pool.json"   # the paraphrase pool every render uses (notebook 02 used 02_paraphrase_pool.json)
+POOL_FILE = "03_paraphrase_pool.json"    # the pool every render uses from notebook 03 (02 and 02d used earlier pools)
 TEMPERATURE = 0.0
 CLIENT_THREADS = 128                # requests in flight to the local server
 STORE_CHUNK = 512                   # replies written to the call store after every chunk (resume point)
@@ -142,6 +143,9 @@ CALLS["02b_cap"] = 36000
 VARIANTS = ("v2n/explicit", "v4/explicit", "v4/plain")    # (output format)/(policy wording), cheapest first
 ADOPT = ADOPT_V3
 CALLS["02c_cap"] = 36000
+
+# ---------- notebook 03: development agents and the freeze (amendment 5) ----------
+CALLS["03_cap"] = 125000            # about 98 HC + 81 S + 50 A0 + 100 A1 attempts; at most 380 calls per flagged agent
 
 # ---------- notebook 02d: the 14B model as the worker (amendment 4) ----------
 CANDIDATE_MODEL = "qwen14b_awq"

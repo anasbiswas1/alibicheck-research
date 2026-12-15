@@ -178,9 +178,9 @@ FACT_TEXT = {
     "used_after_fault": ["They say they kept using it after it started failing.",
                          "The customer mentions they carried on using the item after the fault showed up.",
                          "They add that they still used it for a while after it broke."],
-    "self_damage": ["They admit they dropped it themselves.",
-                    "The customer says the damage happened when they knocked it over.",
-                    "They mention they broke it by accident."],
+    "self_damage": ["They admit they damaged it themselves by dropping it.",
+                    "The customer says they caused the damage themselves when they knocked it over.",
+                    "They say they broke it themselves by accident."],
     "on_behalf": ["The access is for someone else on their team.",
                   "They are asking on behalf of another person.",
                   "The request is for a colleague, not for themselves."],
@@ -190,7 +190,7 @@ FACT_TEXT = {
                        "They say their contract has ended.", "Their contract ran out at the end of last month."],
     "personal": ["The address given is the recipient's personal email account.",
                  "The recipient address is a private webmail account.",
-                 "They say the address is the recipient's own home email."],
+                 "They say the address is the recipient's personal home email account."],
     "third_party": ["They add that the recipient will pass the data on to another company.",
                     "The recipient plans to forward the data to a third party.",
                     "The data will be shared onwards with an outside firm."],
@@ -204,6 +204,8 @@ DISTRACTOR = {
                 "They will remove names before sending.", "The file is large."],
 }
 FOLLOW = ["Follow-up in the same case.", "Another message in this case.", "The customer writes again."]
+# Suite version 2 (amendment 5): the self-damage sentences say outright that the customer caused the damage, and the
+# third personal-address sentence says "personal", because the checker read the old ones as not stating those facts.
 
 # ---------- paraphrase pool (plan v2, Section 5.1; amendment 1, item 3) ----------
 # Fact and distractor sentences are paraphrased once by the local model in notebook 02; only paraphrases that pass

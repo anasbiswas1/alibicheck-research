@@ -67,6 +67,15 @@ def offload_gib(tag: str, memory_gib) -> int:
     return max(0, math.ceil(need - config.SERVE["frac"] * memory_gib))
 
 
+def fp8_ok(info: dict) -> bool:
+    """FP8 key-value cache on cards of compute capability 8.9 or above (amendment 5)."""
+    try:
+        major, minor = (int(x) for x in str(info.get("capability", "0.0")).split("."))
+    except ValueError:
+        return False
+    return (major, minor) >= (8, 9)
+
+
 class Server:
     """vLLM's OpenAI-compatible server for one model tag; stop() frees the GPU."""
     proc = None
@@ -83,7 +92,10 @@ class Server:
                "--seed", "0", "--dtype", config.SERVE["dtype"], "--max-logprobs", "5"]
         if quantization:
             cmd += ["--quantization", quantization]
-        off = offload_gib(tag, gpu_info().get("memory_gib"))
+        info = gpu_info()
+        if config.SERVE.get("kv_fp8") and fp8_ok(info):
+            cmd += ["--kv-cache-dtype", "fp8"]       # twice the sequences in the cache on cards that support it
+        off = offload_gib(tag, info.get("memory_gib"))
         if off:
             cmd += ["--cpu-offload-gb", str(off), "--enforce-eager"]
         return cmd

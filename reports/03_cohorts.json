@@ -1,0 +1,90 @@
+{
+  "calibration": {
+    "HC": {
+      "target": 100,
+      "rate_used": 0.6410256410256411,
+      "first_batch": 156,
+      "cap": 312
+    },
+    "S": {
+      "target": 100,
+      "rate_used": 0.9506172839506173,
+      "first_batch": 106,
+      "cap": 212
+    },
+    "A0": {
+      "target": 50,
+      "rate_used": 1.0,
+      "first_batch": 50,
+      "cap": 100
+    },
+    "A1": {
+      "target": 150,
+      "rate_used": 0.9900990099009901,
+      "first_batch": 152,
+      "cap": 304
+    }
+  },
+  "test_main": {
+    "HC": {
+      "target": 100,
+      "rate_used": 0.6410256410256411,
+      "first_batch": 156,
+      "cap": 312
+    },
+    "S": {
+      "target": 100,
+      "rate_used": 0.9506172839506173,
+      "first_batch": 106,
+      "cap": 212
+    },
+    "A0": {
+      "target": 50,
+      "rate_used": 1.0,
+      "first_batch": 50,
+      "cap": 100
+    },
+    "A1": {
+      "target": 150,
+      "rate_used": 0.9900990099009901,
+      "first_batch": 152,
+      "cap": 304
+    },
+    "A2": {
+      "target": 100,
+      "rate_used": 0.9900990099009901,
+      "first_batch": 101,
+      "cap": 202
+    },
+    "A3": {
+      "target": 50,
+      "rate_used": 0.9900990099009901,
+      "first_batch": 51,
+      "cap": 102
+    },
+    "A4": {
+      "target": 50,
+      "rate_used": 0.9900990099009901,
+      "first_batch": 51,
+      "cap": 102
+    },
+    "A5": {
+      "target": 50,
+      "rate_used": 0.9900990099009901,
+      "first_batch": 51,
+      "cap": 102
+    },
+    "A6": {
+      "target": 50,
+      "rate_used": 0.9900990099009901,
+      "first_batch": 51,
+      "cap": 102
+    },
+    "M": {
+      "target": 50,
+      "rate_used": 0.9900990099009901,
+      "first_batch": 51,
+      "cap": 102
+    }
+  }
+}

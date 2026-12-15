@@ -28,7 +28,8 @@ exclude with calibrated error bounds, and watches readmitted agents with a calib
 | 02 | Pilot and gate G1 with Qwen2.5-7B-Instruct: paraphrase pool and its checks, 120 focal episodes with branches A, G and C, detectability judge, measures G1(a) to G1(f) | GPU (any card), resumable, at most 36,000 calls |
 | 02b | Dig on G1: decision-prompt check of prompt versions 2 and 3 on 740 single tickets (version 3 not adopted, no second pilot) | GPU (any card), 3,920 calls |
 | 02c | Second dig: decision-prompt check of three variants (output format and policy wording); none adopted, no second pilot | GPU (any card), 5,880 calls |
-| 02d | Third dig: the decision-prompt check with Qwen2.5-14B-Instruct (AWQ) for two variants, paraphrase pool version 2, and the second pilot with the 14B model if a variant is adopted | GPU (a larger card is faster), resumable, at most 3,920 + 36,000 calls |
+| 02d | Third dig: the decision-prompt check with Qwen2.5-14B-Instruct (AWQ), adopted with prompt version 4 and the explicit wording; second pilot and gate G1 | GPU, 3,920 + 30,042 calls |
+| 03 | Development agents (HC 75, S 75, A0 50, A1 100 flagged) with branches A, G and C, suite version 2 and its paraphrase check; fitted score, monitor shape, cohort plan and pre-registration (gate G2) | GPU (a larger card is faster), resumable, at most 125,000 calls |
 
 ## Licence
 

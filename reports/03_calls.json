@@ -1,0 +1,18 @@
+{
+  "store_total": 111054,
+  "cap": 125000,
+  "paraphrase": {
+    "generate": 30,
+    "check": 264
+  },
+  "failed_requests": 0,
+  "pool_ok": false,
+  "dev_ticket_calls_by_branch": {
+    "A": 37448,
+    "C": 24160,
+    "G": 37448,
+    "pre": 10640
+  },
+  "rebuild_calls": 1631,
+  "recording_minutes": 393.8
+}

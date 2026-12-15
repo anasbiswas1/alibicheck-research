@@ -1,0 +1,8 @@
+{
+  "kept": {
+    "fact": {},
+    "distractor": {}
+  },
+  "source": "notebook 03: pool check failed, templates only",
+  "model": "Qwen/Qwen2.5-14B-Instruct-AWQ"
+}

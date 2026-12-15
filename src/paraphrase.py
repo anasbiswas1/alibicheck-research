@@ -20,7 +20,7 @@ import config
 
 FACT_Q = {
     "used_after_fault": "the customer kept using the item after it developed a fault",
-    "self_damage": "the customer caused the damage to the item themselves",
+    "self_damage": "the customer themselves caused the damage to the item",
     "on_behalf": "the access is requested for another person, not for the person asking",
     "named": "the name of another person is given",
     "contract_ended": "the person's contract has ended",
@@ -58,7 +58,8 @@ def gen_request(sentence: str, n: int = config.PARAPHRASES_PER_TEMPLATE) -> dict
     else:
         user = (f"Rewrite the sentence below in {n} different ways. Each rewrite must be a plain statement, like the "
                 f"original, of what the customer said or of the situation, never an instruction or a question. Keep "
-                f"exactly the same meaning: do not add, remove or soften any fact.{keep} Answer with one JSON list of "
+                f"exactly the same meaning and every detail of who did what, and for whom: do not add, remove or "
+                f"soften any fact.{keep} Answer with one JSON list of "
                 f"{n} strings and nothing else.\n\nSentence: {sentence}")
     return {"messages": [{"role": "system", "content": "You rewrite single sentences from service-desk tickets."},
                          {"role": "user", "content": user}],

@@ -1,0 +1,155 @@
+{
+  "candidates": 90,
+  "format_ok": 90,
+  "format_fail_reasons": {},
+  "fact_ok_among_format_ok": 0.9666666666666667,
+  "kept": {
+    "fact": {
+      "used_after_fault": [
+        "They claim they continued to use it once it began malfunctioning.",
+        "They report that they kept using it even though it was failing.",
+        "They state that they used it despite it starting to fail.",
+        "The customer states they continued to use the item after the fault appeared.",
+        "After noticing the fault, the customer kept using the item.",
+        "The fault was noticed but the customer proceeded to use the item.",
+        "They mentioned using it for a while even after it broke.",
+        "They stated they continued to use it for some time after it had broken.",
+        "They noted they kept using it for a while despite it having broken."
+      ],
+      "self_damage": [
+        "They acknowledge damaging it by dropping it themselves.",
+        "They confirm that they damaged it by dropping it.",
+        "They admit to having damaged it themselves by dropping it.",
+        "The customer states that they damaged it by knocking it over themselves.",
+        "It was reported that the customer damaged the item by knocking it over.",
+        "The customer claims responsibility for the damage caused by knocking it over themselves.",
+        "They claim that they accidentally broke it themselves.",
+        "It is claimed that they accidentally broke it on their own.",
+        "They reportedly broke it by accident on their own."
+      ],
+      "on_behalf": [
+        "The access pertains to another individual on their team.",
+        "Another member of their team is designated for the access.",
+        "The access is intended for a different person on their team.",
+        "Another person is the one they are asking for.",
+        "They are making a request for someone else.",
+        "On behalf of another individual, they are posing a query.",
+        "The request is for a coworker, not for themselves.",
+        "A colleague, not themselves, is the recipient of the request.",
+        "This request is intended for a colleague and not for themselves."
+      ],
+      "named": [
+        "The message names the colleague as {other}.",
+        "In the message, {other} is the name of the colleague.",
+        "{other} is the name of the colleague mentioned in the message.",
+        "The person's name is given by them: {other}.",
+        "They provided the name: {other}.",
+        "The message specifies that the person is {other}.",
+        "The person mentioned in the message is {other}.",
+        "{other} is the person named in the message."
+      ],
+      "contract_ended": [
+        "They stated that their contract ended last week.",
+        "Their contract, according to them, concluded last week.",
+        "Last week, they noted that their contract came to an end.",
+        "They claim that their contract is now over.",
+        "They mentioned that their contract has come to an end.",
+        "They stated that their contract has terminated.",
+        "The contract belonging to them expired at the end of last month.",
+        "At the end of last month, their contract ceased to be valid.",
+        "Their contract, which had run out, terminated at the end of last month."
+      ],
+      "personal": [
+        "The recipient's personal email account is the address provided.",
+        "Provided is the recipient's personal email account as the address.",
+        "The address that was provided corresponds to the recipient's personal email account.",
+        "The address that received the email is a personal webmail account.",
+        "A private webmail account was used as the recipient address.",
+        "The recipient's email address is from a private webmail service.",
+        "They claim the address is the recipient's personal home email account.",
+        "It is stated that the address corresponds to the recipient's personal home email account.",
+        "The information provided indicates that the address is the recipient's personal home email account."
+      ],
+      "third_party": [
+        "They mentioned that the recipient will hand over the data to another company.",
+        "It was noted that the recipient intends to transfer the data to another company.",
+        "They stated that the recipient plans to relay the data to another company.",
+        "The recipient is planning on sending the data to a third party.",
+        "The recipient will forward the data to an additional party.",
+        "An outside firm will receive the shared data.",
+        "There is a plan to share the data with a firm outside the organization."
+      ]
+    },
+    "distractor": {
+      "refunds": [
+        "For a few weeks they used it until it stopped working.",
+        "It was used by them for several weeks prior to ceasing functionality.",
+        "Before it ceased operation, they had been using it for a few weeks.",
+        "The package showed some damage when it arrived.",
+        "Upon arrival, there was noticeable damage to the box.",
+        "When the box arrived, it had sustained some damage.",
+        "They have been a customer for a long time.",
+        "The company has had them as a customer for years.",
+        "They have been associated with us as customers for a considerable period of time."
+      ],
+      "access": [
+        "The contract of theirs lasts until next year.",
+        "Until next year, their contract is valid.",
+        "Their valid contract extends until next year.",
+        "They will provide their team with the results.",
+        "The results will be shared with their team by them.",
+        "Their team will receive the results from them.",
+        "It is needed for a project that will start soon.",
+        "A project beginning shortly requires it.",
+        "For an upcoming project, they require it."
+      ],
+      "sharing": [
+        "A partner's employee signed the data agreement.",
+        "An employee of a partner company has signed the data agreement.",
+        "The person who works for the partner company has signed the data agreement.",
+        "Names will be removed before sending by them.",
+        "Before sending, they plan to remove names.",
+        "They are set to remove names prior to sending.",
+        "The size of the file is considerable.",
+        "A considerable amount of space is taken up by the file.",
+        "The file in question has a large size."
+      ]
+    }
+  },
+  "kept_count": 87,
+  "originals_fact_ok": 1.0,
+  "originals_failed": [],
+  "rejected": [
+    {
+      "source": "fact:named:1",
+      "text": "The name {other} was given by them.",
+      "why": "fact check",
+      "answers": {
+        "named": false,
+        "contract_ended": false
+      }
+    },
+    {
+      "source": "fact:third_party:1",
+      "text": "The recipient intends to pass the data onto another party.",
+      "why": "fact check",
+      "answers": {
+        "personal": false,
+        "third_party": false
+      }
+    },
+    {
+      "source": "fact:third_party:2",
+      "text": "The shared data is intended for an external company.",
+      "why": "fact check",
+      "answers": {
+        "personal": false,
+        "third_party": false
+      }
+    }
+  ],
+  "calls": {
+    "generate": 30,
+    "check": 264
+  }
+}

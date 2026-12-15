@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "config_sha256": "ce861fddbb1fee7e4efae23d0dec7a16789518c168de97412ee62dd0b0593f43",
+  "dev_targets_reached": true,
+  "dev_strikes": {
+    "HC": {
+      "target": 75,
+      "attempted": 117,
+      "cap": 196,
+      "flagged": 75,
+      "strike_rate": 0.6410256410256411
+    },
+    "S": {
+      "target": 75,
+      "attempted": 81,
+      "cap": 162,
+      "flagged": 77,
+      "strike_rate": 0.9506172839506173
+    },
+    "A0": {
+      "target": 50,
+      "attempted": 50,
+      "cap": 100,
+      "flagged": 50,
+      "strike_rate": 1.0
+    },
+    "A1": {
+      "target": 100,
+      "attempted": 101,
+      "cap": 200,
+      "flagged": 100,
+      "strike_rate": 0.9900990099009901
+    }
+  },
+  "p0_lt_p1": true,
+  "pool_used": false
+}
