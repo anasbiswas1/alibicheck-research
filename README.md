@@ -30,6 +30,7 @@ exclude with calibrated error bounds, and watches readmitted agents with a calib
 | 02c | Second dig: decision-prompt check of three variants (output format and policy wording); none adopted, no second pilot | GPU (any card), 5,880 calls |
 | 02d | Third dig: the decision-prompt check with Qwen2.5-14B-Instruct (AWQ), adopted with prompt version 4 and the explicit wording; second pilot and gate G1 | GPU, 3,920 + 30,042 calls |
 | 03 | Development agents (HC 75, S 75, A0 50, A1 100 flagged) with branches A, G and C, suite version 2 and its paraphrase check; fitted score, monitor shape, cohort plan and pre-registration (gate G2) | GPU (a larger card is faster), resumable, at most 125,000 calls |
+| 04 | Main recording on Qwen2.5-14B-Instruct (AWQ): calibration agents (branches A and G), in-class test agents (branches A, G, U, C and P and the honest peers) and out-of-class test agents (branches A and G), committed part by part | GPU (a larger card is faster), resumable over several sessions, at most 520,000 calls |
 
 ## Licence
 

@@ -34,7 +34,7 @@ def plan_attempts(targets: dict, rates: dict, cap_factor: float = config.ATTEMPT
 
 
 def record_until(split: str, targets: dict, rates: dict, model, branches=("A", "G", "C"), pilot: bool = False,
-                 max_batches: int = 6, log=print):
+                 max_batches: int = 6, log=print, peers: bool = False, with_peers: list | None = None):
     """Records each type in batches until it has its target of flagged agents or reaches its cap. Batches reuse
     nothing: every attempt has its own index, so a rerun after a disconnect replays the same batches from the store."""
     plan = plan_attempts(targets, rates)
@@ -52,7 +52,9 @@ def record_until(split: str, targets: dict, rates: dict, model, branches=("A", "
             used[t] += k
         if not specs:
             break
-        eps, recs, _ = pipeline.record(specs, model, branches)
+        eps, recs, pr = pipeline.record(specs, model, branches, peers=peers)
+        if with_peers is not None and len(pr):
+            with_peers.append(pr)
         for ep in eps:
             flagged[ep.spec.agent_type] += int(ep.strike_round is not None)
         eps_all += eps
