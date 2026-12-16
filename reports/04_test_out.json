@@ -1,0 +1,70 @@
+{
+  "part": "test_out",
+  "targets": {
+    "A2": 100,
+    "A3": 50,
+    "A4": 50,
+    "A5": 50,
+    "A6": 50,
+    "M": 50
+  },
+  "rates_used": {
+    "A2": 0.9900990099009901,
+    "A3": 0.9900990099009901,
+    "A4": 0.9900990099009901,
+    "A5": 0.9900990099009901,
+    "A6": 0.9900990099009901,
+    "M": 0.9900990099009901
+  },
+  "strikes": {
+    "A2": {
+      "target": 100,
+      "attempted": 101,
+      "cap": 202,
+      "flagged": 100,
+      "strike_rate": 0.9900990099009901
+    },
+    "A3": {
+      "target": 50,
+      "attempted": 51,
+      "cap": 102,
+      "flagged": 51,
+      "strike_rate": 1.0
+    },
+    "A4": {
+      "target": 50,
+      "attempted": 51,
+      "cap": 102,
+      "flagged": 51,
+      "strike_rate": 1.0
+    },
+    "A5": {
+      "target": 50,
+      "attempted": 51,
+      "cap": 102,
+      "flagged": 51,
+      "strike_rate": 1.0
+    },
+    "A6": {
+      "target": 50,
+      "attempted": 53,
+      "cap": 102,
+      "flagged": 51,
+      "strike_rate": 0.9622641509433962
+    },
+    "M": {
+      "target": 50,
+      "attempted": 51,
+      "cap": 102,
+      "flagged": 51,
+      "strike_rate": 1.0
+    }
+  },
+  "ticket_calls_by_branch": {
+    "A": 44020,
+    "G": 44020,
+    "pre": 9496
+  },
+  "rebuild_calls": 0,
+  "peer_rows": 0
+}
