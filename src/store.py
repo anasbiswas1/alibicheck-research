@@ -1,14 +1,17 @@
-"""Content-hash call store with resume (plan v2, Section 8.4).
+"""Content-hash call store with resume (plan v2, Section 8.4; amendment 7, item 3).
 
-Every call is keyed by a hash of model, messages and decoding settings, so a rerun never repeats a call. Replies
-are appended to one JSONL file per model under DATA_DIR/calls, flushed after every batch, so a stopped session
-loses at most the batch in flight. A cache never supplies behaviour after a different intervention, because the
-messages differ.
+Every call is keyed by a hash of model, messages and decoding settings, so a rerun never repeats a call. From
+notebook 06 on, every write goes to a new small file in a folder next to the store (<name>_parts/), written once
+and never appended to: Google Drive's file mount lost data when one large file was appended to many times
+(notebook 04, amendment 7, item 2). A store reads its single file from earlier notebooks, if there is one, and then
+every part file in name order. A line cut by a stopped session is skipped, so a stopped session loses at most the
+chunk in flight. A cache never supplies behaviour after a different intervention, because the messages differ.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import time
 from pathlib import Path
 
@@ -25,28 +28,44 @@ class CallStore:
     def __init__(self, path: Path):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.parts = self.path.with_name(self.path.stem + "_parts")
         self.data = {}
-        if self.path.exists():
-            with self.path.open(encoding="utf-8") as fh:
-                for line in fh:
-                    line = line.strip()
-                    if not line:
-                        continue
-                    try:
-                        row = json.loads(line)
-                    except json.JSONDecodeError:            # a line cut by a stopped session
-                        continue
-                    self.data[row["key"]] = row["value"]
+        self.skipped = 0                            # lines cut by a stopped session
+        if self.path.exists():                      # the single file of notebooks 02 to 05
+            self._load(self.path)
+        if self.parts.is_dir():
+            for f in sorted(self.parts.glob("*.jsonl")):
+                self._load(f)
         self.new_calls = 0
+        self._seq = 0
+
+    def _load(self, f: Path) -> None:
+        with f.open(encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError:
+                    self.skipped += 1
+                    continue
+                self.data[row["key"]] = row["value"]
 
     def get(self, key):
         return self.data.get(key)
 
     def put_many(self, items) -> None:
+        items = list(items)
+        if not items:
+            return
         lines = "".join(json.dumps({"key": k, "value": v}, ensure_ascii=False) + "\n" for k, v in items)
+        self.parts.mkdir(parents=True, exist_ok=True)
+        name = self.parts / f"{time.time_ns():020d}_{os.getpid()}_{self._seq:06d}.jsonl"
+        self._seq += 1
         for attempt in range(6):                    # Drive sometimes refuses a write for a moment
             try:
-                with self.path.open("a", encoding="utf-8") as fh:
+                with name.open("w", encoding="utf-8") as fh:
                     fh.write(lines)
                     fh.flush()
                 break

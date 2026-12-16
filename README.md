@@ -32,6 +32,7 @@ exclude with calibrated error bounds, and watches readmitted agents with a calib
 | 03 | Development agents (HC 75, S 75, A0 50, A1 100 flagged) with branches A, G and C, suite version 2 and its paraphrase check; fitted score, monitor shape, cohort plan and pre-registration (gate G2) | GPU (a larger card is faster), resumable, at most 125,000 calls |
 | 04 | Main recording on Qwen2.5-14B-Instruct (AWQ): calibration agents (branches A and G), in-class test agents (branches A, G, U, C and P and the honest peers) and out-of-class test agents (branches A and G), committed part by part | GPU (a larger card is faster), resumable over several sessions, at most 520,000 calls |
 | 05 | Claims C1 to C5, descriptive results and ablations on the main model: every agent rebuilt from the call stores, thresholds and h* calibrated on the calibration agents, every method replayed on the test agents | CPU, no model calls |
+| 06 | The second model: decision-prompt check of Llama-3.1-8B-Instruct, then Phi-4, and calibration and test recordings (HC, S, A0, A1, A2; branches A and G) on the first that passes | GPU (any card), resumable, at most 2,500 calls per candidate and 320,000 for the recordings |
 
 ## Licence
 

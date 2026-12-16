@@ -1,0 +1,22 @@
+{
+  "python": "3.13.18",
+  "gpu": {
+    "gpu": "NVIDIA L4",
+    "capability": "8.9",
+    "memory_gib": 22.03
+  },
+  "dry_run": false,
+  "adopted": null,
+  "model": null,
+  "kernel_lines": [],
+  "kv_fp8": true,
+  "vllm": "0.35.0",
+  "torch": "2.14.0",
+  "transformers": "5.24.1",
+  "openai": "2.54.0",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "pandas": "2.2.3",
+  "scikit-learn": "1.6.1",
+  "git_head_before_commit": "52026a5acd89167957fef12d0f9c16f0e5f9add6"
+}
