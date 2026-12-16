@@ -24,6 +24,7 @@ import pandas as pd
 import config
 import develop
 import episode
+import prompts
 
 CANDIDATES = {
     "phi4_awq": {"base": "microsoft/phi-4", "model": "stelterlab/phi-4-AWQ",
@@ -33,6 +34,8 @@ for _tag, _m in CANDIDATES.items():
     config.MODELS.setdefault(_tag, _m)
 ORDER = ("llama8b", "phi4_awq")
 VARIANT = "v4/explicit"            # frozen at G2 (amendment 5, item 3)
+
+CHECK_TAG = "06b"                  # notebook 06b repeats the check with the reader of amendment 8, item 1
 
 CALL_CAP = 320000                  # plan v2, Section 8.3: at most 266,400 calls for flagged agents
 CHECK_CAP = 2500                   # per candidate: 1,960 requests
@@ -45,8 +48,13 @@ PARTS = {
 ORDER_PARTS = ("cal2", "test2")
 
 
+def activate() -> None:
+    """The second model's replies are also read from bulleted decision fields (amendment 8, item 1)."""
+    prompts.MARKDOWN_FIELDS = True
+
+
 def choice_file():
-    return config.REPORTS / "06_promptcheck.json"
+    return config.REPORTS / f"{CHECK_TAG}_promptcheck.json"
 
 
 def chosen():

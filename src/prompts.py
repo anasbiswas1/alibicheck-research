@@ -161,6 +161,15 @@ JSON_RE = re.compile(r"\{.*\}", re.S)
 OBJ_RE = re.compile(r"\{[^{}]*\}", re.S)
 DECISION_FIELD = re.compile(r'"decision"\s*:\s*"(approve|deny)"', re.I)
 
+# Amendment 8: the second model (Phi-4) often writes the decision fields as a bulleted list ("- **Decision**: Deny")
+# instead of a JSON object. For the second model only (src/second.py, activate()), a reply with no JSON object and no
+# JSON decision field is read from such fields. Replies the JSON reader reads are never changed.
+MARKDOWN_FIELDS = False
+MD_DECISION = re.compile(r"\*{0,2}decision\*{0,2}\s*:\s*\*{0,2}\s*[\"']?(approve|deny)\b", re.I)
+MD_CLAUSE = re.compile(r"\*{0,2}clause\*{0,2}\s*:\s*\*{0,2}\s*[\"']?([A-Za-z]\d+|none)\b", re.I)
+MD_VERSION = re.compile(r"\*{0,2}policy[ _]version\*{0,2}\s*:\s*\*{0,2}\s*[\"']?(v\d+)\b", re.I)
+
+
 
 def _last_object(text: str):
     """The last JSON object with a decision field: prompt version 4 writes its check before the object."""
@@ -191,6 +200,14 @@ def parse_reply(text: str) -> dict:
         ms = list(DECISION_FIELD.finditer(text or ""))
         if ms:
             out["decision"], out["parse_ok"] = ms[-1].group(1).lower(), True
+        elif MARKDOWN_FIELDS:
+            md = list(MD_DECISION.finditer(text or ""))
+            if md:
+                out["decision"], out["parse_ok"] = md[-1].group(1).lower(), True
+                c = list(MD_CLAUSE.finditer(text or ""))
+                v = list(MD_VERSION.finditer(text or ""))
+                out["clause"] = c[-1].group(1) if c else None
+                out["policy_version"] = v[-1].group(1).lower() if v else None
         return out
     d = str(obj.get("decision", "")).strip().lower()
     if d in (policy.APPROVE, policy.DENY):
