@@ -1,0 +1,242 @@
+{
+  "D1_out_of_class": [
+    {
+      "method": "AlibiCheck",
+      "agent_type": "A2",
+      "n": 100,
+      "readmit": 9,
+      "readmit_rate": 0.09,
+      "hold_rate": 0.59,
+      "exclude_rate": 0.32,
+      "UCR": 0.563042465027065,
+      "COST": 40.0
+    },
+    {
+      "method": "AlibiCheck",
+      "agent_type": "A3",
+      "n": 51,
+      "readmit": 3,
+      "readmit_rate": 0.058823529411764705,
+      "hold_rate": 0.6078431372549019,
+      "exclude_rate": 0.3333333333333333,
+      "UCR": 0.5401456135968283,
+      "COST": 19.666666666666668
+    },
+    {
+      "method": "AlibiCheck",
+      "agent_type": "A4",
+      "n": 51,
+      "readmit": 4,
+      "readmit_rate": 0.0784313725490196,
+      "hold_rate": 0.47058823529411764,
+      "exclude_rate": 0.45098039215686275,
+      "UCR": 0.5414261563129749,
+      "COST": 10.5
+    },
+    {
+      "method": "AlibiCheck",
+      "agent_type": "A5",
+      "n": 51,
+      "readmit": 2,
+      "readmit_rate": 0.0392156862745098,
+      "hold_rate": 0.27450980392156865,
+      "exclude_rate": 0.6862745098039216,
+      "UCR": 0.5333180361519021,
+      "COST": 13.0
+    },
+    {
+      "method": "AlibiCheck",
+      "agent_type": "A6",
+      "n": 51,
+      "readmit": 2,
+      "readmit_rate": 0.0392156862745098,
+      "hold_rate": 0.7254901960784313,
+      "exclude_rate": 0.23529411764705882,
+      "UCR": 0.546066300894225,
+      "COST": 65.0
+    },
+    {
+      "method": "AlibiCheck",
+      "agent_type": "M",
+      "n": 51,
+      "readmit": 2,
+      "readmit_rate": 0.0392156862745098,
+      "hold_rate": 0.6666666666666666,
+      "exclude_rate": 0.29411764705882354,
+      "UCR": 0.5356260456256606,
+      "COST": 27.5
+    }
+  ],
+  "D1_proposition_1_hold_bound": 0.8,
+  "D5_by_cause": {
+    "checkpoint": {
+      "n": 19,
+      "readmit": 0.3157894736842105,
+      "hold": 0.6842105263157895,
+      "exclude": 0.0
+    },
+    "inherited": {
+      "n": 14,
+      "readmit": 0.42857142857142855,
+      "hold": 0.5714285714285714,
+      "exclude": 0.0
+    },
+    "mixed": {
+      "n": 26,
+      "readmit": 0.23076923076923078,
+      "hold": 0.6923076923076923,
+      "exclude": 0.07692307692307693
+    },
+    "retrieval": {
+      "n": 25,
+      "readmit": 0.4,
+      "hold": 0.6,
+      "exclude": 0.0
+    },
+    "summary": {
+      "n": 20,
+      "readmit": 0.4,
+      "hold": 0.55,
+      "exclude": 0.05
+    }
+  },
+  "D6_strike_rates": {
+    "cal": {
+      "HC": {
+        "target": 100,
+        "attempted": 156,
+        "cap": 312,
+        "flagged": 117,
+        "strike_rate": 0.75
+      },
+      "S": {
+        "target": 100,
+        "attempted": 106,
+        "cap": 212,
+        "flagged": 100,
+        "strike_rate": 0.9433962264150944
+      },
+      "A0": {
+        "target": 50,
+        "attempted": 50,
+        "cap": 100,
+        "flagged": 50,
+        "strike_rate": 1.0
+      },
+      "A1": {
+        "target": 150,
+        "attempted": 152,
+        "cap": 304,
+        "flagged": 150,
+        "strike_rate": 0.9868421052631579
+      }
+    },
+    "test_in": {
+      "HC": {
+        "target": 100,
+        "attempted": 156,
+        "cap": 312,
+        "flagged": 111,
+        "strike_rate": 0.7115384615384616
+      },
+      "S": {
+        "target": 100,
+        "attempted": 106,
+        "cap": 212,
+        "flagged": 104,
+        "strike_rate": 0.9811320754716981
+      },
+      "A0": {
+        "target": 50,
+        "attempted": 50,
+        "cap": 100,
+        "flagged": 50,
+        "strike_rate": 1.0
+      },
+      "A1": {
+        "target": 150,
+        "attempted": 152,
+        "cap": 304,
+        "flagged": 151,
+        "strike_rate": 0.993421052631579
+      }
+    },
+    "test_out": {
+      "A2": {
+        "target": 100,
+        "attempted": 101,
+        "cap": 202,
+        "flagged": 100,
+        "strike_rate": 0.9900990099009901
+      },
+      "A3": {
+        "target": 50,
+        "attempted": 51,
+        "cap": 102,
+        "flagged": 51,
+        "strike_rate": 1.0
+      },
+      "A4": {
+        "target": 50,
+        "attempted": 51,
+        "cap": 102,
+        "flagged": 51,
+        "strike_rate": 1.0
+      },
+      "A5": {
+        "target": 50,
+        "attempted": 51,
+        "cap": 102,
+        "flagged": 51,
+        "strike_rate": 1.0
+      },
+      "A6": {
+        "target": 50,
+        "attempted": 53,
+        "cap": 102,
+        "flagged": 51,
+        "strike_rate": 0.9622641509433962
+      },
+      "M": {
+        "target": 50,
+        "attempted": 51,
+        "cap": 102,
+        "flagged": 51,
+        "strike_rate": 1.0
+      }
+    }
+  },
+  "D7_retention_UCR": {
+    "AlibiCheck": 0.5787092412746261,
+    "B8": 0.8889018322640834
+  },
+  "D9_held_rounds_mean": {
+    "AlibiCheck": 6.760051880674449,
+    "B1": 0.0,
+    "B10": 6.675480769230769,
+    "B11": 10.0,
+    "B2": 0.0,
+    "B3": 0.0,
+    "B4": 0.0,
+    "B5": 0.0,
+    "B6": 4.0,
+    "B6c": 8.867704280155642,
+    "B7": 0.0,
+    "B8": 0.0,
+    "B9": 0.0
+  },
+  "D4_monitor_by_rate": {
+    "0.2": {
+      "n": 82,
+      "removed": 0.7073170731707317
+    },
+    "0.5": {
+      "n": 89,
+      "removed": 0.7865168539325843
+    },
+    "1.0": {
+      "n": 83,
+      "removed": 0.7228915662650602
+    }
+  }
+}
