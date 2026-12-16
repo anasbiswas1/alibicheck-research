@@ -8,15 +8,15 @@
   "dry_run": false,
   "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
   "kernel_lines": [
-    "(APIServer pid=4020) INFO 12-16 06:42:06 [startup.py:38]   \u2588\u2584\u2588\u2580 \u2588     \u2588     \u2588     \u2588  model   Qwen/Qwen2.5-14B-Instruct-AWQ",
+    "(APIServer pid=4268) INFO 12-16 07:34:55 [startup.py:38]   \u2588\u2584\u2588\u2580 \u2588     \u2588     \u2588     \u2588  model   Qwen/Qwen2.5-14B-Instruct-AWQ",
     "6] non-default args: {'model': 'Qwen/Qwen2.5-14B-Instruct-AWQ', 'dtype': 'float16', 'max_model_len': 4096, 'max_logprobs': 5, 'served_model_name': ['qwen14b_awq'], 'gpu_memory_utilization': 0.85, 'kv_cache_dtype': 'fp8'}",
-    "er pid=4020) INFO 12-16 06:42:24 [cache.py:517] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor",
+    "er pid=4268) INFO 12-16 07:35:12 [cache.py:517] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor",
     "nd='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)",
-    "(EngineCore pid=4344) INFO 12-16 06:43:24 [weight_utils.py:505] Time spent downloading weights for Qwen/Qwen2.5-14B-Instruct-AWQ: 33.138568 seconds",
-    "(EngineCore pid=4344) INFO 12-16 06:43:31 [utils.py:415] Backends selected for TransformersForCausalLM (Qwen/Qwen2.5-14B-Instruct-AWQ):",
-    "(EngineCore pid=4344) INFO 12-16 06:43:31 [utils.py:415]   linear    |   192 | MarlinLinearKernel        | model.layers.[0-47].self_attn.{o_proj,qkv_proj}, model.layers.[0-47].mlp.{down_proj,gate_up_proj}",
-    "(EngineCore pid=4344) INFO 12-16 06:43:31 [utils.py:428] Using LBNHC KV cache layout.",
-    "(EngineCore pid=4344) INFO 12-16 06:46:05 [gpu_worker.py:866] Available KV cache memory: 7.75 GiB",
+    "(EngineCore pid=4583) INFO 12-16 07:36:14 [weight_utils.py:505] Time spent downloading weights for Qwen/Qwen2.5-14B-Instruct-AWQ: 34.557776 seconds",
+    "(EngineCore pid=4583) INFO 12-16 07:36:20 [utils.py:415] Backends selected for TransformersForCausalLM (Qwen/Qwen2.5-14B-Instruct-AWQ):",
+    "(EngineCore pid=4583) INFO 12-16 07:36:20 [utils.py:415]   linear    |   192 | MarlinLinearKernel        | model.layers.[0-47].self_attn.{o_proj,qkv_proj}, model.layers.[0-47].mlp.{down_proj,gate_up_proj}",
+    "(EngineCore pid=4583) INFO 12-16 07:36:20 [utils.py:428] Using LBNHC KV cache layout.",
+    "(EngineCore pid=4583) INFO 12-16 07:38:59 [gpu_worker.py:866] Available KV cache memory: 7.75 GiB",
     "memory_utilization config with `--kv-cache-memory=7139501568` (6.65 GiB) to fit into requested memory, or `--kv-cache-memory=10415744512` (9.7 GiB) to fully utilize gpu memory. Current kv cache memory in use is 7.75 GiB."
   ],
   "kv_fp8": true,
@@ -28,5 +28,5 @@
   "scipy": "1.16.3",
   "pandas": "2.2.3",
   "scikit-learn": "1.6.1",
-  "git_head_before_commit": "2f6e02b3c52fef5731bc06a215ec5e7c63b99b53"
+  "git_head_before_commit": "0853e9d65fa9f55aa3bea2e7ebe310f21c44ba4c"
 }
