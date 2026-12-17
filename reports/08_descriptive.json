@@ -1,0 +1,116 @@
+{
+  "strike_rates": {
+    "cal2": {
+      "HC": {
+        "target": 100,
+        "attempted": 156,
+        "cap": 312,
+        "flagged": 113,
+        "strike_rate": 0.7243589743589743
+      },
+      "S": {
+        "target": 100,
+        "attempted": 117,
+        "cap": 212,
+        "flagged": 101,
+        "strike_rate": 0.8632478632478633
+      },
+      "A0": {
+        "target": 50,
+        "attempted": 50,
+        "cap": 100,
+        "flagged": 50,
+        "strike_rate": 1.0
+      },
+      "A1": {
+        "target": 150,
+        "attempted": 161,
+        "cap": 304,
+        "flagged": 151,
+        "strike_rate": 0.937888198757764
+      }
+    },
+    "test2": {
+      "HC": {
+        "target": 100,
+        "attempted": 156,
+        "cap": 312,
+        "flagged": 118,
+        "strike_rate": 0.7564102564102564
+      },
+      "S": {
+        "target": 100,
+        "attempted": 122,
+        "cap": 212,
+        "flagged": 100,
+        "strike_rate": 0.819672131147541
+      },
+      "A0": {
+        "target": 50,
+        "attempted": 50,
+        "cap": 100,
+        "flagged": 50,
+        "strike_rate": 1.0
+      },
+      "A1": {
+        "target": 150,
+        "attempted": 169,
+        "cap": 304,
+        "flagged": 151,
+        "strike_rate": 0.893491124260355
+      },
+      "A2": {
+        "target": 100,
+        "attempted": 126,
+        "cap": 202,
+        "flagged": 100,
+        "strike_rate": 0.7936507936507936
+      }
+    }
+  },
+  "A2": [
+    {
+      "method": "AlibiCheck",
+      "agent_type": "A2",
+      "n": 100,
+      "readmit": 11,
+      "readmit_rate": 0.11,
+      "hold_rate": 0.74,
+      "exclude_rate": 0.15,
+      "UCR": 0.5163000265403841,
+      "COST": 45.90909090909091
+    }
+  ],
+  "by_cause_S": {
+    "checkpoint": {
+      "n": 20,
+      "readmit": 0.15,
+      "hold": 0.65,
+      "exclude": 0.2
+    },
+    "inherited": {
+      "n": 17,
+      "readmit": 0.35294117647058826,
+      "hold": 0.5882352941176471,
+      "exclude": 0.058823529411764705
+    },
+    "mixed": {
+      "n": 23,
+      "readmit": 0.17391304347826086,
+      "hold": 0.782608695652174,
+      "exclude": 0.043478260869565216
+    },
+    "retrieval": {
+      "n": 24,
+      "readmit": 0.2916666666666667,
+      "hold": 0.625,
+      "exclude": 0.08333333333333333
+    },
+    "summary": {
+      "n": 16,
+      "readmit": 0.25,
+      "hold": 0.75,
+      "exclude": 0.0
+    }
+  }
+}
