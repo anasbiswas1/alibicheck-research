@@ -34,6 +34,11 @@ exclude with calibrated error bounds, and watches readmitted agents with a calib
 | 05 | Claims C1 to C5, descriptive results and ablations on the main model: every agent rebuilt from the call stores, thresholds and h* calibrated on the calibration agents, every method replayed on the test agents | CPU, no model calls |
 | 06 | The second model: decision-prompt check of Llama-3.1-8B-Instruct, then Phi-4, and calibration and test recordings (HC, S, A0, A1, A2; branches A and G) on the first that passes | GPU (any card), resumable, at most 2,500 calls per candidate and 320,000 for the recordings |
 | 06b | The decision-prompt check again with the second model's bulleted fields read (amendment 8), from the stores of notebook 06, then the calibration and test recordings on the adopted model | GPU (any card), resumable, at most 320,000 calls |
+| 07 | Probation release (amendment 9): the release rule chosen for each method on the development agents only and frozen in docs/preregistration_probation.md | CPU, no model calls |
+| 08 | Claims C1 to C3 on the second model, and probation (P1, P2, P4) certified on its calibration agents and tested on its test agents | CPU, no model calls |
+| 09 | A fresh test split on the main model for probation (HC, S, A0, A1, A2, A6; branches A and G) | GPU (a larger card is faster), resumable, at most 220,000 calls |
+| 10 | Probation claims P1 to P5 on the main model: t1 certified on the calibration agents, every method replayed on the fresh split | CPU, no model calls |
+| 11 | Paper numbers and figures (600 dpi) from the committed reports | CPU, no model calls |
 
 ## Licence
 
