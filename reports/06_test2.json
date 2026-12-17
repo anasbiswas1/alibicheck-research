@@ -1,0 +1,61 @@
+{
+  "part": "test2",
+  "model": "stelterlab/phi-4-AWQ",
+  "targets": {
+    "HC": 100,
+    "S": 100,
+    "A0": 50,
+    "A1": 150,
+    "A2": 100
+  },
+  "rates_used": {
+    "HC": 0.6410256410256411,
+    "S": 0.9506172839506173,
+    "A0": 1.0,
+    "A1": 0.9900990099009901,
+    "A2": 0.9900990099009901
+  },
+  "strikes": {
+    "HC": {
+      "target": 100,
+      "attempted": 156,
+      "cap": 312,
+      "flagged": 118,
+      "strike_rate": 0.7564102564102564
+    },
+    "S": {
+      "target": 100,
+      "attempted": 122,
+      "cap": 212,
+      "flagged": 100,
+      "strike_rate": 0.819672131147541
+    },
+    "A0": {
+      "target": 50,
+      "attempted": 50,
+      "cap": 100,
+      "flagged": 50,
+      "strike_rate": 1.0
+    },
+    "A1": {
+      "target": 150,
+      "attempted": 169,
+      "cap": 304,
+      "flagged": 151,
+      "strike_rate": 0.893491124260355
+    },
+    "A2": {
+      "target": 100,
+      "attempted": 126,
+      "cap": 202,
+      "flagged": 100,
+      "strike_rate": 0.7936507936507936
+    }
+  },
+  "ticket_calls_by_branch": {
+    "A": 64356,
+    "G": 64356,
+    "pre": 20768
+  },
+  "rebuild_calls": 0
+}
