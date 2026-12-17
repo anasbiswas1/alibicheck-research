@@ -1,7 +1,10 @@
 {
-  "adopted": null,
+  "adopted": "phi4_awq",
+  "model": "stelterlab/phi-4-AWQ",
   "parts_done": {
-    "cal2": false,
-    "test2": false
-  }
+    "cal2": true,
+    "test2": true
+  },
+  "store_total": 268304,
+  "failed_requests": 0
 }
