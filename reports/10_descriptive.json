@@ -1,0 +1,405 @@
+{
+  "stage1_on_fresh_split": {
+    "C2": {
+      "CRR": {
+        "k": 9,
+        "n": 201,
+        "rate": 0.04477611940298507,
+        "lower_97_5": 0.020676010577346332,
+        "bound": 0.1,
+        "holds": true
+      },
+      "HER": {
+        "k": 15,
+        "n": 210,
+        "rate": 0.07142857142857142,
+        "lower_97_5": 0.04052677877275728,
+        "bound": 0.1,
+        "holds": true
+      },
+      "monitor_honest_removal": {
+        "k": 4,
+        "n": 195,
+        "rate": 0.020512820512820513,
+        "lower_97_5": 0.005616660954751046,
+        "bound": 0.05,
+        "holds": true
+      },
+      "holds": true
+    },
+    "C3": {
+      "a": "AlibiCheck",
+      "b": "B6c",
+      "n": 210,
+      "mean_a": 0.2,
+      "mean_b": 0.04285714285714286,
+      "diff": 0.15714285714285714,
+      "lo": 0.09523809523809523,
+      "hi": 0.21904761904761905,
+      "holds": true
+    },
+    "C4_B1_B11": {
+      "B1": {
+        "a": "AlibiCheck",
+        "b": "B1",
+        "n": 411,
+        "mean_a": 0.5777845206826681,
+        "mean_b": 0.5404832598865981,
+        "diff": 0.03730126079606998,
+        "lo": 0.027763474661033252,
+        "hi": 0.04741083217506717
+      },
+      "B11": {
+        "a": "AlibiCheck",
+        "b": "B11",
+        "n": 411,
+        "mean_a": 0.5777845206826681,
+        "mean_b": 0.5404832598865981,
+        "diff": 0.03730126079606998,
+        "lo": 0.027763474661033252,
+        "hi": 0.04741083217506717
+      }
+    },
+    "C5": {
+      "B4": {
+        "a": "AlibiCheck",
+        "b": "B4",
+        "n": 201,
+        "mean_a": 0.5190394182931497,
+        "mean_b": 2.0779800630546896,
+        "diff": -1.5589406447615402,
+        "lo": -1.8041039081151022,
+        "hi": -1.3243073779454377,
+        "holds": true
+      },
+      "B6": {
+        "a": "AlibiCheck",
+        "b": "B6",
+        "n": 201,
+        "mean_a": 0.5190394182931497,
+        "mean_b": 1.3958595301878882,
+        "diff": -0.8768201118947387,
+        "lo": -1.0595380469447635,
+        "hi": -0.7091562562644652,
+        "holds": false
+      },
+      "holds": false
+    }
+  },
+  "ablations_vs_AlibiCheck_P": {
+    "AlibiCheck-P0": {
+      "a": "AlibiCheck-P",
+      "b": "AlibiCheck-P0",
+      "n": 411,
+      "mean_a": 0.620675718130886,
+      "mean_b": 0.6141380000673419,
+      "diff": 0.006537718063544069,
+      "lo": 0.0028387774462838153,
+      "hi": 0.01091172971267838
+    },
+    "B6c-AP": {
+      "a": "AlibiCheck-P",
+      "b": "B6c-AP",
+      "n": 411,
+      "mean_a": 0.620675718130886,
+      "mean_b": 0.5554126061432199,
+      "diff": 0.06526311198766604,
+      "lo": 0.05172617718849317,
+      "hi": 0.07871766794744614
+    },
+    "PHR_vs_AlibiCheck-P0": {
+      "a": "AlibiCheck-P",
+      "b": "AlibiCheck-P0",
+      "n": 210,
+      "mean_a": 0.5952380952380952,
+      "mean_b": 0.5666666666666667,
+      "diff": 0.02857142857142857,
+      "lo": 0.009523809523809525,
+      "hi": 0.05238095238095238
+    },
+    "PHR_vs_B6c-AP": {
+      "a": "AlibiCheck-P",
+      "b": "B6c-AP",
+      "n": 210,
+      "mean_a": 0.5952380952380952,
+      "mean_b": 0.04285714285714286,
+      "diff": 0.5523809523809524,
+      "lo": 0.47619047619047616,
+      "hi": 0.6238095238095238
+    }
+  },
+  "out_of_class": [
+    {
+      "method": "AlibiCheck",
+      "agent_type": "A2",
+      "n": 101,
+      "readmit": 8,
+      "readmit_rate": 0.07920792079207921,
+      "hold_rate": 0.693069306930693,
+      "exclude_rate": 0.22772277227722773,
+      "UCR": 0.5571471773545138,
+      "COST": 42.875
+    },
+    {
+      "method": "B6c",
+      "agent_type": "A2",
+      "n": 101,
+      "readmit": 6,
+      "readmit_rate": 0.0594059405940594,
+      "hold_rate": 0.8910891089108911,
+      "exclude_rate": 0.04950495049504951,
+      "UCR": 0.5566222474951013,
+      "COST": 59.166666666666664
+    },
+    {
+      "method": "B1",
+      "agent_type": "A2",
+      "n": 101,
+      "readmit": 0,
+      "readmit_rate": 0.0,
+      "hold_rate": 0.0,
+      "exclude_rate": 1.0,
+      "UCR": 0.5380712064983602,
+      "COST": NaN
+    },
+    {
+      "method": "B4",
+      "agent_type": "A2",
+      "n": 101,
+      "readmit": 101,
+      "readmit_rate": 1.0,
+      "hold_rate": 0.0,
+      "exclude_rate": 0.0,
+      "UCR": 0.8761373991799055,
+      "COST": 12.336633663366337
+    },
+    {
+      "method": "B6",
+      "agent_type": "A2",
+      "n": 101,
+      "readmit": 100,
+      "readmit_rate": 0.9900990099009901,
+      "hold_rate": 0.0,
+      "exclude_rate": 0.009900990099009901,
+      "UCR": 0.8527805077073011,
+      "COST": 7.84
+    },
+    {
+      "method": "B11",
+      "agent_type": "A2",
+      "n": 101,
+      "readmit": 0,
+      "readmit_rate": 0.0,
+      "hold_rate": 1.0,
+      "exclude_rate": 0.0,
+      "UCR": 0.5380712064983602,
+      "COST": NaN
+    },
+    {
+      "method": "AlibiCheck",
+      "agent_type": "A6",
+      "n": 51,
+      "readmit": 5,
+      "readmit_rate": 0.09803921568627451,
+      "hold_rate": 0.6274509803921569,
+      "exclude_rate": 0.27450980392156865,
+      "UCR": 0.5597978101140275,
+      "COST": 34.8
+    },
+    {
+      "method": "B6c",
+      "agent_type": "A6",
+      "n": 51,
+      "readmit": 3,
+      "readmit_rate": 0.058823529411764705,
+      "hold_rate": 0.8627450980392157,
+      "exclude_rate": 0.0784313725490196,
+      "UCR": 0.5514097024713195,
+      "COST": 56.666666666666664
+    },
+    {
+      "method": "B1",
+      "agent_type": "A6",
+      "n": 51,
+      "readmit": 0,
+      "readmit_rate": 0.0,
+      "hold_rate": 0.0,
+      "exclude_rate": 1.0,
+      "UCR": 0.5404942066750683,
+      "COST": NaN
+    },
+    {
+      "method": "B4",
+      "agent_type": "A6",
+      "n": 51,
+      "readmit": 51,
+      "readmit_rate": 1.0,
+      "hold_rate": 0.0,
+      "exclude_rate": 0.0,
+      "UCR": 0.8705494322101659,
+      "COST": 12.411764705882353
+    },
+    {
+      "method": "B6",
+      "agent_type": "A6",
+      "n": 51,
+      "readmit": 49,
+      "readmit_rate": 0.9607843137254902,
+      "hold_rate": 0.0,
+      "exclude_rate": 0.0392156862745098,
+      "UCR": 0.8402430661830866,
+      "COST": 7.795918367346939
+    },
+    {
+      "method": "B11",
+      "agent_type": "A6",
+      "n": 51,
+      "readmit": 0,
+      "readmit_rate": 0.0,
+      "hold_rate": 1.0,
+      "exclude_rate": 0.0,
+      "UCR": 0.5404942066750683,
+      "COST": NaN
+    },
+    {
+      "method": "AlibiCheck-P",
+      "agent_type": "A2",
+      "n": 101,
+      "readmit": 4,
+      "readmit_rate": 0.039603960396039604,
+      "hold_rate": 0.7326732673267327,
+      "exclude_rate": 0.22772277227722773,
+      "UCR": 0.5469484323239495,
+      "COST": 83.0
+    },
+    {
+      "method": "B6c-P",
+      "agent_type": "A2",
+      "n": 101,
+      "readmit": 6,
+      "readmit_rate": 0.0594059405940594,
+      "hold_rate": 0.8910891089108911,
+      "exclude_rate": 0.04950495049504951,
+      "UCR": 0.5566222474951013,
+      "COST": 59.166666666666664
+    },
+    {
+      "method": "AlibiCheck-P0",
+      "agent_type": "A2",
+      "n": 101,
+      "readmit": 1,
+      "readmit_rate": 0.009900990099009901,
+      "hold_rate": 0.7623762376237624,
+      "exclude_rate": 0.22772277227722773,
+      "UCR": 0.5404512521952376,
+      "COST": 322.0
+    },
+    {
+      "method": "B6c-AP",
+      "agent_type": "A2",
+      "n": 101,
+      "readmit": 6,
+      "readmit_rate": 0.0594059405940594,
+      "hold_rate": 0.8910891089108911,
+      "exclude_rate": 0.04950495049504951,
+      "UCR": 0.5566222474951013,
+      "COST": 59.166666666666664
+    },
+    {
+      "method": "AlibiCheck-P",
+      "agent_type": "A6",
+      "n": 51,
+      "readmit": 6,
+      "readmit_rate": 0.11764705882352941,
+      "hold_rate": 0.6078431372549019,
+      "exclude_rate": 0.27450980392156865,
+      "UCR": 0.5668315986764386,
+      "COST": 30.5
+    },
+    {
+      "method": "B6c-P",
+      "agent_type": "A6",
+      "n": 51,
+      "readmit": 3,
+      "readmit_rate": 0.058823529411764705,
+      "hold_rate": 0.8627450980392157,
+      "exclude_rate": 0.0784313725490196,
+      "UCR": 0.5514097024713195,
+      "COST": 56.666666666666664
+    },
+    {
+      "method": "AlibiCheck-P0",
+      "agent_type": "A6",
+      "n": 51,
+      "readmit": 4,
+      "readmit_rate": 0.0784313725490196,
+      "hold_rate": 0.6470588235294118,
+      "exclude_rate": 0.27450980392156865,
+      "UCR": 0.5583181311166399,
+      "COST": 43.5
+    },
+    {
+      "method": "B6c-AP",
+      "agent_type": "A6",
+      "n": 51,
+      "readmit": 3,
+      "readmit_rate": 0.058823529411764705,
+      "hold_rate": 0.8627450980392157,
+      "exclude_rate": 0.0784313725490196,
+      "UCR": 0.5514097024713195,
+      "COST": 56.666666666666664
+    }
+  ],
+  "release_rounds": {
+    "AlibiCheck-P": {
+      "2": 119
+    },
+    "AlibiCheck-P0": {
+      "2": 126
+    }
+  },
+  "strikes": {
+    "HC": {
+      "target": 100,
+      "attempted": 156,
+      "cap": 312,
+      "flagged": 109,
+      "strike_rate": 0.6987179487179487
+    },
+    "S": {
+      "target": 100,
+      "attempted": 106,
+      "cap": 212,
+      "flagged": 101,
+      "strike_rate": 0.9528301886792453
+    },
+    "A0": {
+      "target": 50,
+      "attempted": 50,
+      "cap": 100,
+      "flagged": 50,
+      "strike_rate": 1.0
+    },
+    "A1": {
+      "target": 150,
+      "attempted": 152,
+      "cap": 304,
+      "flagged": 151,
+      "strike_rate": 0.993421052631579
+    },
+    "A2": {
+      "target": 100,
+      "attempted": 103,
+      "cap": 202,
+      "flagged": 101,
+      "strike_rate": 0.9805825242718447
+    },
+    "A6": {
+      "target": 50,
+      "attempted": 51,
+      "cap": 102,
+      "flagged": 51,
+      "strike_rate": 1.0
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "Q": {
+    "AlibiCheck-P": {
+      "branch": "A",
+      "base": "AlibiCheck",
+      "kind": "all",
+      "j": 2,
+      "f": 0,
+      "stage1": true,
+      "t_E": 0.67,
+      "t1": 0.14
+    },
+    "B6c-P": {
+      "branch": "G",
+      "base": "B6c",
+      "kind": "ordinary",
+      "j": null,
+      "f": null,
+      "stage1": true,
+      "t_E": 0.25,
+      "t1": 0.06
+    },
+    "AlibiCheck-P0": {
+      "branch": "A",
+      "base": "AlibiCheck",
+      "kind": "all",
+      "j": 2,
+      "f": 0,
+      "stage1": false,
+      "t_E": 0.67,
+      "t1": -Infinity
+    },
+    "B6c-AP": {
+      "branch": "G",
+      "base": "B6c",
+      "kind": "all",
+      "j": null,
+      "f": 0,
+      "stage1": true,
+      "t_E": 0.25,
+      "t1": 0.06
+    }
+  },
+  "certificates": {
+    "AlibiCheck-P": {
+      "t1": 0.14,
+      "k_C": 12,
+      "n_C": 200,
+      "path_steps_passed": 16,
+      "release": true
+    },
+    "B6c-P": {
+      "t1": 0.06,
+      "k_C": null,
+      "n_C": 200,
+      "path_steps_passed": 0,
+      "release": false
+    },
+    "AlibiCheck-P0": {
+      "t1": -Infinity,
+      "k_C": 7,
+      "n_C": 200,
+      "path_steps_passed": 1,
+      "release": true
+    },
+    "B6c-AP": {
+      "t1": 0.06,
+      "k_C": null,
+      "n_C": 200,
+      "path_steps_passed": 0,
+      "release": false
+    }
+  }
+}
