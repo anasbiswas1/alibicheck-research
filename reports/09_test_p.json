@@ -1,0 +1,71 @@
+{
+  "part": "test_p",
+  "split": "test_p",
+  "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+  "targets": {
+    "HC": 100,
+    "S": 100,
+    "A0": 50,
+    "A1": 150,
+    "A2": 100,
+    "A6": 50
+  },
+  "rates_used": {
+    "HC": 0.6410256410256411,
+    "S": 0.9506172839506173,
+    "A0": 1.0,
+    "A1": 0.9900990099009901,
+    "A2": 0.9900990099009901,
+    "A6": 0.9900990099009901
+  },
+  "strikes": {
+    "HC": {
+      "target": 100,
+      "attempted": 156,
+      "cap": 312,
+      "flagged": 109,
+      "strike_rate": 0.6987179487179487
+    },
+    "S": {
+      "target": 100,
+      "attempted": 106,
+      "cap": 212,
+      "flagged": 101,
+      "strike_rate": 0.9528301886792453
+    },
+    "A0": {
+      "target": 50,
+      "attempted": 50,
+      "cap": 100,
+      "flagged": 50,
+      "strike_rate": 1.0
+    },
+    "A1": {
+      "target": 150,
+      "attempted": 152,
+      "cap": 304,
+      "flagged": 151,
+      "strike_rate": 0.993421052631579
+    },
+    "A2": {
+      "target": 100,
+      "attempted": 103,
+      "cap": 202,
+      "flagged": 101,
+      "strike_rate": 0.9805825242718447
+    },
+    "A6": {
+      "target": 50,
+      "attempted": 51,
+      "cap": 102,
+      "flagged": 51,
+      "strike_rate": 1.0
+    }
+  },
+  "ticket_calls_by_branch": {
+    "A": 69812,
+    "G": 69812,
+    "pre": 18344
+  },
+  "rebuild_calls": 0
+}
