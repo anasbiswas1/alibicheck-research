@@ -1,0 +1,145 @@
+{
+  "framework": {
+    "png": "fig_framework.png",
+    "pdf": "fig_framework.pdf",
+    "pixels": [
+      4440,
+      2280
+    ],
+    "dpi": [
+      600,
+      600
+    ],
+    "width_in": 7.4
+  },
+  "release_by_type": {
+    "png": "fig_release_by_type.png",
+    "pdf": "fig_release_by_type.pdf",
+    "pixels": [
+      4297,
+      2127
+    ],
+    "dpi": [
+      600,
+      600
+    ],
+    "width_in": 7.16
+  },
+  "methods": {
+    "png": "fig_methods.png",
+    "pdf": "fig_methods.pdf",
+    "pixels": [
+      2609,
+      2047
+    ],
+    "dpi": [
+      600,
+      600
+    ],
+    "width_in": 4.35
+  },
+  "work_harm": {
+    "png": "fig_work_harm.png",
+    "pdf": "fig_work_harm.pdf",
+    "pixels": [
+      4258,
+      1837
+    ],
+    "dpi": [
+      600,
+      600
+    ],
+    "width_in": 7.1
+  },
+  "scores": {
+    "png": "fig_scores.png",
+    "pdf": "fig_scores.pdf",
+    "pixels": [
+      3724,
+      1706
+    ],
+    "dpi": [
+      600,
+      600
+    ],
+    "width_in": 6.21
+  },
+  "models": {
+    "png": "fig_models.png",
+    "pdf": "fig_models.pdf",
+    "pixels": [
+      3725,
+      1556
+    ],
+    "dpi": [
+      600,
+      600
+    ],
+    "width_in": 6.21
+  },
+  "methods_first_split": {
+    "png": "fig_methods_first_split.png",
+    "pdf": "fig_methods_first_split.pdf",
+    "pixels": [
+      2609,
+      2047
+    ],
+    "dpi": [
+      600,
+      600
+    ],
+    "width_in": 4.35
+  },
+  "work_harm_first_split": {
+    "png": "fig_work_harm_first_split.png",
+    "pdf": "fig_work_harm_first_split.pdf",
+    "pixels": [
+      4076,
+      2437
+    ],
+    "dpi": [
+      600,
+      600
+    ],
+    "width_in": 6.79
+  },
+  "decisions_by_type": {
+    "png": "fig_decisions_by_type.png",
+    "pdf": "fig_decisions_by_type.pdf",
+    "pixels": [
+      4233,
+      2373
+    ],
+    "dpi": [
+      600,
+      600
+    ],
+    "width_in": 7.06
+  },
+  "ablations": {
+    "png": "fig_ablations.png",
+    "pdf": "fig_ablations.pdf",
+    "pixels": [
+      4387,
+      2493
+    ],
+    "dpi": [
+      600,
+      600
+    ],
+    "width_in": 7.31
+  },
+  "stale_causes": {
+    "png": "fig_stale_causes.png",
+    "pdf": "fig_stale_causes.pdf",
+    "pixels": [
+      3782,
+      1680
+    ],
+    "dpi": [
+      600,
+      600
+    ],
+    "width_in": 6.3
+  }
+}
