@@ -79,6 +79,7 @@ METHODS.update({m: {"branch": r["branch"], "base": r["base"], "kind": r["kind"],
 MATCHED = tuple(MATCHED_RULES)
 
 METHODS["AlibiCheck-P2"] = {"branch": "A", "base": "AlibiCheck", "kind": ALL, "stage1": True, "candidates": ()}
+METHODS["B6c-P2"] = {"branch": "G", "base": "B6c", "kind": ALL, "stage1": True, "candidates": ()}   # amendment 12
 W1 = {"j": 2, "f": 0, "kind": ALL}       # window 1 of AlibiCheck-P, fixed
 W2_CANDIDATES = (                       # (first round, last round, failures allowed) of window 2; all probes count
     (5, 6, 0), (5, 6, 1), (3, 6, 0), (3, 6, 1),
@@ -274,6 +275,11 @@ def select_w2_on_dev(dev_tab: pd.DataFrame, t_E: float, cap: float = DEV_CAP) ->
                                                           ascending=[False, False, True])
     c = ok.iloc[0]
     return {"w2": (int(c.w2_lo), int(c.w2_hi)), "f2": int(c.f2), "candidates": tab}
+
+
+def matched_two_window_rule(rule2: dict) -> dict:
+    """B6c-P2 (amendment 12): the calibrated probe's stage 1 with AlibiCheck-P2's two windows, unchanged."""
+    return {**rule2, "branch": "G", "base": "B6c"}
 
 
 def two_window_rule(sel: dict) -> dict:

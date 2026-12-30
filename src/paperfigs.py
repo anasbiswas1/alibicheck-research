@@ -36,6 +36,8 @@ METHOD_NAMES = {"AlibiCheck-P": "AlibiCheck", "AlibiCheck": "AlibiCheck without 
                 "AlibiCheck-P0": "No readmission at assessment", "B6c-P": "Calibrated probe with release",
                 "B6c-AP": "Calibrated probe with anchored release",
                 "B6c-AP2": "Calibrated probe with AlibiCheck's release", "AlibiCheck-OP": "Release on ordinary probes",
+                "AlibiCheck-P2": "AlibiCheck with two release windows",
+                "B6c-P2": "Calibrated probe with two release windows",
                 "B1": "Exclude at once", "B2": "Majority trust", "B3": "Token confidence",
                 "B4": "Refresh and readmit", "B5": "Trust the claim", "B6": "Naive probe", "B6c": "Calibrated probe",
                 "B7": "Guard-rate removal", "B8": "Clean replacement", "B9": "Scheduled refresh",
