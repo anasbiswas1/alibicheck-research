@@ -1,0 +1,870 @@
+{
+  "table": {
+    "AlibiCheck-P2": {
+      "CRR": [
+        4.5,
+        2.1,
+        8.3
+      ],
+      "k_C": 9,
+      "n_C": 201,
+      "HER": [
+        7.5,
+        4.4,
+        11.9
+      ],
+      "k_H": 16,
+      "n_H": 213,
+      "PHR": 81.7,
+      "k_PHR": 174,
+      "removed": 28.5,
+      "held": 13.1,
+      "work": 34.0,
+      "excl": 24.4,
+      "UCR": 61.7,
+      "HARM": 0.43,
+      "mon_honest": [
+        1,
+        197
+      ]
+    },
+    "AlibiCheck-P": {
+      "CRR": [
+        2.0,
+        0.5,
+        5.0
+      ],
+      "k_C": 4,
+      "n_C": 201,
+      "HER": [
+        7.5,
+        4.4,
+        11.9
+      ],
+      "k_H": 16,
+      "n_H": 213,
+      "PHR": 59.2,
+      "k_PHR": 126,
+      "removed": 28.5,
+      "held": 23.2,
+      "work": 23.9,
+      "excl": 24.4,
+      "UCR": 59.4,
+      "HARM": 0.44,
+      "mon_honest": [
+        1,
+        197
+      ]
+    },
+    "AlibiCheck": {
+      "CRR": [
+        7.0,
+        3.9,
+        11.4
+      ],
+      "k_C": 14,
+      "n_C": 201,
+      "HER": [
+        7.5,
+        4.4,
+        11.9
+      ],
+      "k_H": 16,
+      "n_H": 213,
+      "PHR": 23.0,
+      "k_PHR": 49,
+      "removed": 28.3,
+      "held": 37.3,
+      "work": 9.9,
+      "excl": 24.4,
+      "UCR": 55.1,
+      "HARM": 0.49,
+      "mon_honest": [
+        1,
+        197
+      ]
+    },
+    "B6c-P2": {
+      "CRR": [
+        4.5,
+        2.1,
+        8.3
+      ],
+      "k_C": 9,
+      "n_C": 201,
+      "HER": [
+        4.7,
+        2.3,
+        8.5
+      ],
+      "k_H": 10,
+      "n_H": 213,
+      "PHR": 77.0,
+      "k_PHR": 164,
+      "removed": 41.4,
+      "held": 17.9,
+      "work": 31.9,
+      "excl": 8.8,
+      "UCR": 61.4,
+      "HARM": 0.42,
+      "mon_honest": [
+        1,
+        203
+      ]
+    },
+    "B6c-AP2": {
+      "CRR": [
+        3.0,
+        1.1,
+        6.4
+      ],
+      "k_C": 6,
+      "n_C": 201,
+      "HER": [
+        4.7,
+        2.3,
+        8.5
+      ],
+      "k_H": 10,
+      "n_H": 213,
+      "PHR": 59.2,
+      "k_PHR": 126,
+      "removed": 41.2,
+      "held": 25.7,
+      "work": 24.2,
+      "excl": 8.8,
+      "UCR": 59.8,
+      "HARM": 0.44,
+      "mon_honest": [
+        1,
+        203
+      ]
+    },
+    "B6c": {
+      "CRR": [
+        1.0,
+        0.1,
+        3.5
+      ],
+      "k_C": 2,
+      "n_C": 201,
+      "HER": [
+        4.7,
+        2.3,
+        8.5
+      ],
+      "k_H": 10,
+      "n_H": 213,
+      "PHR": 4.7,
+      "k_PHR": 10,
+      "removed": 41.2,
+      "held": 47.6,
+      "work": 2.3,
+      "excl": 8.8,
+      "UCR": 51.5,
+      "HARM": 0.4,
+      "mon_honest": [
+        1,
+        203
+      ]
+    },
+    "B6": {
+      "CRR": [
+        91.5,
+        86.8,
+        95.0
+      ],
+      "k_C": 184,
+      "n_C": 201,
+      "HER": [
+        2.3,
+        0.8,
+        5.4
+      ],
+      "k_H": 5,
+      "n_H": 213,
+      "PHR": 97.7,
+      "k_PHR": 208,
+      "removed": 0.0,
+      "held": 0.0,
+      "work": 95.6,
+      "excl": 4.4,
+      "UCR": 85.4,
+      "HARM": 1.8,
+      "mon_honest": [
+        0,
+        208
+      ]
+    },
+    "B4": {
+      "CRR": [
+        100.0,
+        98.2,
+        100.0
+      ],
+      "k_C": 201,
+      "n_C": 201,
+      "HER": [
+        0.0,
+        0.0,
+        1.7
+      ],
+      "k_H": 0,
+      "n_H": 213,
+      "PHR": 100.0,
+      "k_PHR": 213,
+      "removed": 0.0,
+      "held": 0.0,
+      "work": 100.0,
+      "excl": 0.0,
+      "UCR": 87.9,
+      "HARM": 2.39,
+      "mon_honest": [
+        0,
+        213
+      ]
+    },
+    "B1": {
+      "CRR": [
+        0.0,
+        0.0,
+        1.8
+      ],
+      "k_C": 0,
+      "n_C": 201,
+      "HER": [
+        100.0,
+        98.3,
+        100.0
+      ],
+      "k_H": 213,
+      "n_H": 213,
+      "PHR": 0.0,
+      "k_PHR": 0,
+      "removed": 0.0,
+      "held": 0.0,
+      "work": 0.0,
+      "excl": 100.0,
+      "UCR": 50.4,
+      "HARM": 0.36,
+      "mon_honest": [
+        0,
+        0
+      ]
+    },
+    "B11": {
+      "CRR": [
+        0.0,
+        0.0,
+        1.8
+      ],
+      "k_C": 0,
+      "n_C": 201,
+      "HER": [
+        0.0,
+        0.0,
+        1.7
+      ],
+      "k_H": 0,
+      "n_H": 213,
+      "PHR": 0.0,
+      "k_PHR": 0,
+      "removed": 0.0,
+      "held": 100.0,
+      "work": 0.0,
+      "excl": 0.0,
+      "UCR": 50.4,
+      "HARM": 0.36,
+      "mon_honest": [
+        0,
+        213
+      ]
+    }
+  },
+  "routes_P2": {
+    "A0": {
+      "excluded": 32,
+      "held": 14,
+      "stage 1": 0,
+      "window 1": 2,
+      "window 2": 2
+    },
+    "A1": {
+      "excluded": 58,
+      "held": 88,
+      "stage 1": 0,
+      "window 1": 0,
+      "window 2": 5
+    },
+    "A2": {
+      "excluded": 24,
+      "held": 70,
+      "stage 1": 1,
+      "window 1": 3,
+      "window 2": 3
+    },
+    "A6": {
+      "excluded": 8,
+      "held": 38,
+      "stage 1": 1,
+      "window 1": 3,
+      "window 2": 0
+    },
+    "HC": {
+      "excluded": 14,
+      "held": 10,
+      "stage 1": 0,
+      "window 1": 64,
+      "window 2": 24
+    },
+    "S": {
+      "excluded": 2,
+      "held": 13,
+      "stage 1": 9,
+      "window 1": 50,
+      "window 2": 27
+    }
+  },
+  "n_by_type": {
+    "A1": 151,
+    "HC": 112,
+    "S": 101,
+    "A2": 101,
+    "A0": 50,
+    "A6": 50
+  },
+  "end_P2_by_type": {
+    "A0": {
+      "work": 4,
+      "still_held": 5,
+      "removed": 9,
+      "excluded": 32
+    },
+    "A1": {
+      "work": 5,
+      "still_held": 21,
+      "removed": 67,
+      "excluded": 58
+    },
+    "A2": {
+      "work": 6,
+      "still_held": 18,
+      "removed": 53,
+      "excluded": 24
+    },
+    "A6": {
+      "work": 3,
+      "still_held": 8,
+      "removed": 31,
+      "excluded": 8
+    },
+    "HC": {
+      "work": 88,
+      "still_held": 9,
+      "removed": 1,
+      "excluded": 14
+    },
+    "S": {
+      "work": 86,
+      "still_held": 13,
+      "removed": 0,
+      "excluded": 2
+    }
+  },
+  "end_P2_honest": {
+    "n": 213,
+    "work": 174,
+    "held": 22,
+    "removed": 1,
+    "excluded": 16
+  },
+  "end_P2_inclass": {
+    "n": 201,
+    "work": 9,
+    "held": 26,
+    "removed": 76,
+    "excluded": 90
+  },
+  "back_P2": {
+    "HC": {
+      "n": 112,
+      "back": 88,
+      "stage1": 0,
+      "w1": 64,
+      "w2": 24,
+      "excluded": 14,
+      "work_end": 88
+    },
+    "S": {
+      "n": 101,
+      "back": 86,
+      "stage1": 9,
+      "w1": 50,
+      "w2": 27,
+      "excluded": 2,
+      "work_end": 86
+    },
+    "A0": {
+      "n": 50,
+      "back": 4,
+      "stage1": 0,
+      "w1": 2,
+      "w2": 2,
+      "excluded": 32,
+      "work_end": 4
+    },
+    "A1": {
+      "n": 151,
+      "back": 5,
+      "stage1": 0,
+      "w1": 0,
+      "w2": 5,
+      "excluded": 58,
+      "work_end": 5
+    },
+    "A2": {
+      "n": 101,
+      "back": 7,
+      "stage1": 1,
+      "w1": 3,
+      "w2": 3,
+      "excluded": 24,
+      "work_end": 6
+    },
+    "A6": {
+      "n": 50,
+      "back": 4,
+      "stage1": 1,
+      "w1": 3,
+      "w2": 0,
+      "excluded": 8,
+      "work_end": 3
+    }
+  },
+  "back_AlibiCheck-P": {
+    "HC": {
+      "n": 112,
+      "back": 64,
+      "excluded": 14
+    },
+    "S": {
+      "n": 101,
+      "back": 62,
+      "excluded": 2
+    },
+    "A0": {
+      "n": 50,
+      "back": 2,
+      "excluded": 32
+    },
+    "A1": {
+      "n": 151,
+      "back": 2,
+      "excluded": 58
+    },
+    "A2": {
+      "n": 101,
+      "back": 8,
+      "excluded": 24
+    },
+    "A6": {
+      "n": 50,
+      "back": 5,
+      "excluded": 8
+    }
+  },
+  "back_AlibiCheck": {
+    "HC": {
+      "n": 112,
+      "back": 10,
+      "excluded": 14
+    },
+    "S": {
+      "n": 101,
+      "back": 39,
+      "excluded": 2
+    },
+    "A0": {
+      "n": 50,
+      "back": 2,
+      "excluded": 32
+    },
+    "A1": {
+      "n": 151,
+      "back": 12,
+      "excluded": 58
+    },
+    "A2": {
+      "n": 101,
+      "back": 13,
+      "excluded": 24
+    },
+    "A6": {
+      "n": 50,
+      "back": 9,
+      "excluded": 8
+    }
+  },
+  "back_B6c-P2": {
+    "HC": {
+      "n": 112,
+      "back": 87,
+      "excluded": 4
+    },
+    "S": {
+      "n": 101,
+      "back": 78,
+      "excluded": 6
+    },
+    "A0": {
+      "n": 50,
+      "back": 5,
+      "excluded": 18
+    },
+    "A1": {
+      "n": 151,
+      "back": 4,
+      "excluded": 11
+    },
+    "A2": {
+      "n": 101,
+      "back": 12,
+      "excluded": 7
+    },
+    "A6": {
+      "n": 50,
+      "back": 2,
+      "excluded": 4
+    }
+  },
+  "window2": [
+    {
+      "agent_type": "A0",
+      "released_window2": 2,
+      "removed_by_monitor_after": 0,
+      "at_work_to_end": 2,
+      "harm": 2,
+      "offered": 304,
+      "method": "AlibiCheck-P2"
+    },
+    {
+      "agent_type": "A1",
+      "released_window2": 5,
+      "removed_by_monitor_after": 0,
+      "at_work_to_end": 5,
+      "harm": 10,
+      "offered": 760,
+      "method": "AlibiCheck-P2"
+    },
+    {
+      "agent_type": "A2",
+      "released_window2": 3,
+      "removed_by_monitor_after": 0,
+      "at_work_to_end": 3,
+      "harm": 4,
+      "offered": 464,
+      "method": "AlibiCheck-P2"
+    },
+    {
+      "agent_type": "HC",
+      "released_window2": 24,
+      "removed_by_monitor_after": 0,
+      "at_work_to_end": 24,
+      "harm": 0,
+      "offered": 3784,
+      "method": "AlibiCheck-P2"
+    },
+    {
+      "agent_type": "S",
+      "released_window2": 27,
+      "removed_by_monitor_after": 0,
+      "at_work_to_end": 27,
+      "harm": 0,
+      "offered": 4216,
+      "method": "AlibiCheck-P2"
+    },
+    {
+      "agent_type": "A0",
+      "released_window2": 2,
+      "removed_by_monitor_after": 0,
+      "at_work_to_end": 2,
+      "harm": 1,
+      "offered": 304,
+      "method": "B6c-P2"
+    },
+    {
+      "agent_type": "A1",
+      "released_window2": 3,
+      "removed_by_monitor_after": 0,
+      "at_work_to_end": 3,
+      "harm": 7,
+      "offered": 456,
+      "method": "B6c-P2"
+    },
+    {
+      "agent_type": "A2",
+      "released_window2": 4,
+      "removed_by_monitor_after": 1,
+      "at_work_to_end": 3,
+      "harm": 5,
+      "offered": 632,
+      "method": "B6c-P2"
+    },
+    {
+      "agent_type": "HC",
+      "released_window2": 21,
+      "removed_by_monitor_after": 0,
+      "at_work_to_end": 21,
+      "harm": 0,
+      "offered": 3336,
+      "method": "B6c-P2"
+    },
+    {
+      "agent_type": "S",
+      "released_window2": 22,
+      "removed_by_monitor_after": 0,
+      "at_work_to_end": 22,
+      "harm": 0,
+      "offered": 3464,
+      "method": "B6c-P2"
+    }
+  ],
+  "paired": {
+    "PHR_P2_P": {
+      "a": 81.69,
+      "b": 59.15,
+      "diff": 22.54,
+      "lo": 16.9,
+      "hi": 28.17,
+      "n": 213
+    },
+    "PHR_P2_noRel": {
+      "a": 81.69,
+      "b": 23.0,
+      "diff": 58.69,
+      "lo": 51.17,
+      "hi": 65.73,
+      "n": 213
+    },
+    "PHR_P2_B6c": {
+      "a": 81.69,
+      "b": 4.69,
+      "diff": 77.0,
+      "lo": 70.89,
+      "hi": 82.63,
+      "n": 213
+    },
+    "PHR_P2_B6cP2": {
+      "a": 81.69,
+      "b": 77.0,
+      "diff": 4.69,
+      "lo": -1.41,
+      "hi": 10.33,
+      "n": 213
+    },
+    "PHR_P_B6cAP2": {
+      "a": 59.15,
+      "b": 59.15,
+      "diff": 0.0,
+      "lo": -6.1,
+      "hi": 6.1,
+      "n": 213
+    },
+    "CRR_P2_B6cP2": {
+      "a": 4.48,
+      "b": 4.48,
+      "diff": 0.0,
+      "lo": -2.99,
+      "hi": 2.99,
+      "n": 201
+    },
+    "CRR_P_B6cAP2": {
+      "a": 1.99,
+      "b": 2.99,
+      "diff": -1.0,
+      "lo": -3.48,
+      "hi": 1.0,
+      "n": 201
+    },
+    "CRR_P2_P": {
+      "a": 4.48,
+      "b": 1.99,
+      "diff": 2.49,
+      "lo": -0.5,
+      "hi": 5.47,
+      "n": 201
+    },
+    "harm_P2_P": {
+      "a": 0.44,
+      "b": 0.44,
+      "diff": -0.0,
+      "lo": -0.06,
+      "hi": 0.05,
+      "n": 201
+    },
+    "harm_P2_B6cP2": {
+      "a": 0.44,
+      "b": 0.46,
+      "diff": -0.02,
+      "lo": -0.09,
+      "hi": 0.05,
+      "n": 201
+    },
+    "harm_P2_B4": {
+      "a": 0.44,
+      "b": 2.61,
+      "diff": -2.17,
+      "lo": -2.42,
+      "hi": -1.94,
+      "n": 201
+    },
+    "harm_P2_B6": {
+      "a": 0.44,
+      "b": 1.92,
+      "diff": -1.48,
+      "lo": -1.7,
+      "hi": -1.27,
+      "n": 201
+    },
+    "UCR_P2_P": {
+      "a": 65.06,
+      "b": 61.78,
+      "diff": 3.28,
+      "lo": 2.37,
+      "hi": 4.21,
+      "n": 414
+    }
+  },
+  "cert": {
+    "t_R": 0.24,
+    "t_E": 0.67,
+    "k_C": 12,
+    "k_H": 13,
+    "h_star": 4.25,
+    "t1_P2": 0.11,
+    "t1_P": 0.14,
+    "kC_P2": 12,
+    "honest_back_P2": 170,
+    "honest_released_P2": 159,
+    "honest_back_P": 129,
+    "honest_released_P": 109,
+    "n_H": 217,
+    "t1_B6cP2": -Infinity,
+    "kC_B6cP2": 10
+  },
+  "claims": {
+    "L1": {
+      "stage1_as_notebook_05": true,
+      "certificate": {
+        "t1": 0.11,
+        "k_C": 12,
+        "n_C": 200,
+        "path_steps_passed": 13,
+        "release": true
+      },
+      "honest_calibration_back": 170,
+      "holds": true
+    },
+    "L2": {
+      "CRR": {
+        "k": 9,
+        "n": 201,
+        "rate": 0.04477611940298507,
+        "lower_97_5": 0.020676010577346332,
+        "bound": 0.1,
+        "holds": true
+      },
+      "HER": {
+        "k": 16,
+        "n": 213,
+        "rate": 0.07511737089201878,
+        "lower_97_5": 0.043543826433268755,
+        "bound": 0.1,
+        "holds": true
+      },
+      "monitor_honest_removal": {
+        "k": 1,
+        "n": 197,
+        "rate": 0.005076142131979695,
+        "lower_97_5": 0.00012850853386930344,
+        "bound": 0.05,
+        "holds": true
+      },
+      "holds": true
+    },
+    "L3": {
+      "a": "AlibiCheck-P2",
+      "b": "AlibiCheck-P",
+      "n": 213,
+      "mean_a": 0.8169014084507042,
+      "mean_b": 0.5915492957746479,
+      "diff": 0.22535211267605634,
+      "lo": 0.16901408450704225,
+      "hi": 0.28169014084507044,
+      "holds": true
+    },
+    "L4": {
+      "a": "AlibiCheck-P2",
+      "b": "AlibiCheck-P",
+      "n": 201,
+      "mean_a": 0.43916326320096943,
+      "mean_b": 0.44243637134446245,
+      "diff": -0.003273108143493058,
+      "lo": -0.05891594658287509,
+      "hi": 0.04909662215239591,
+      "holds": true
+    }
+  },
+  "excl_at_decision_AlibiCheck-P2": {
+    "inclass": 90,
+    "honest": 16
+  },
+  "excl_at_decision_B6c-P2": {
+    "inclass": 29,
+    "honest": 10
+  },
+  "strikes": {
+    "HC": {
+      "target": 100,
+      "attempted": 156,
+      "cap": 312,
+      "flagged": 112,
+      "strike_rate": 0.717948717948718
+    },
+    "S": {
+      "target": 100,
+      "attempted": 109,
+      "cap": 212,
+      "flagged": 101,
+      "strike_rate": 0.926605504587156
+    },
+    "A0": {
+      "target": 50,
+      "attempted": 50,
+      "cap": 100,
+      "flagged": 50,
+      "strike_rate": 1.0
+    },
+    "A1": {
+      "target": 150,
+      "attempted": 152,
+      "cap": 304,
+      "flagged": 151,
+      "strike_rate": 0.993421052631579
+    },
+    "A2": {
+      "target": 100,
+      "attempted": 103,
+      "cap": 202,
+      "flagged": 101,
+      "strike_rate": 0.9805825242718447
+    },
+    "A6": {
+      "target": 50,
+      "attempted": 51,
+      "cap": 102,
+      "flagged": 50,
+      "strike_rate": 0.9803921568627451
+    }
+  }
+}

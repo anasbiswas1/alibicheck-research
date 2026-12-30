@@ -1,0 +1,58 @@
+{
+  "fig_marks": {
+    "width_in": 4.8,
+    "height_in": 1.98,
+    "min_font_pt": 6.0,
+    "png_dpi": 1200,
+    "overlaps": []
+  },
+  "fig_framework": {
+    "width_in": 4.8,
+    "height_in": 3.9,
+    "min_font_pt": 6.0,
+    "png_dpi": 1200,
+    "overlaps": []
+  },
+  "fig_release": {
+    "width_in": 4.8,
+    "height_in": 2.21,
+    "min_font_pt": 6.0,
+    "png_dpi": 1200,
+    "overlaps": []
+  },
+  "fig_work_harm": {
+    "width_in": 4.8,
+    "height_in": 2.37,
+    "min_font_pt": 6.0,
+    "png_dpi": 1200,
+    "overlaps": []
+  },
+  "fig_models": {
+    "width_in": 4.8,
+    "height_in": 1.95,
+    "min_font_pt": 6.0,
+    "png_dpi": 1200,
+    "overlaps": []
+  },
+  "fig_methods": {
+    "width_in": 4.8,
+    "height_in": 3.2,
+    "min_font_pt": 6.2,
+    "png_dpi": 1200,
+    "overlaps": []
+  },
+  "fig_methods_short": {
+    "width_in": 4.8,
+    "height_in": 1.95,
+    "min_font_pt": 6.2,
+    "png_dpi": 1200,
+    "overlaps": []
+  },
+  "fig_scores": {
+    "width_in": 6.21,
+    "height_in": 2.86,
+    "min_font_pt": 6.5,
+    "png_dpi": 1200,
+    "overlaps": []
+  }
+}

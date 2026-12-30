@@ -39,6 +39,11 @@ exclude with calibrated error bounds, and watches readmitted agents with a calib
 | 09 | A fresh test split on the main model for probation (HC, S, A0, A1, A2, A6; branches A and G) | GPU (a larger card is faster), resumable, at most 220,000 calls |
 | 10 | Probation claims P1 to P5 on the main model: t1 certified on the calibration agents, every method replayed on the fresh split | CPU, no model calls |
 | 11 | Paper numbers and figures (600 dpi) from the committed reports | CPU, no model calls |
+| 12 | Error budget at delta / 3 for every certified threshold, matched ablations and the end of the return on both models | CPU, no model calls |
+| 13 | A second release window chosen on the development agents and frozen; the joint threshold certified over all three routes back | CPU, no model calls |
+| 14 | A twelve-round return: the calibration agents extended and a new fresh split (HC, S, A0, A1, A2, A6; branches A and G) | GPU (a larger card is faster), resumable |
+| 15 | Claims L1 to L4 on the twelve-round return: h* over 24 probes, joint thresholds at delta / 3, every method replayed on the new split | CPU, no model calls |
+| 16 | Paper numbers and figures of the manuscripts (PDF and 1200 dpi PNG, every letter at least 6 pt) from the committed reports | CPU, no model calls |
 
 ## Licence
 
