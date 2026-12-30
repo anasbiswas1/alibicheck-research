@@ -1,19 +1,5 @@
 {
-  "seconds": 31,
+  "seconds": 103,
   "rebuild_equals_notebook_04": true,
-  "rows": 117312,
-  "after_recording": {
-    "prefix_equal": true,
-    "prefix_rows": 117312,
-    "short_rows": 117312,
-    "later_rows": 50040,
-    "later_rel_rounds": [
-      11,
-      12,
-      13,
-      14,
-      15,
-      16
-    ]
-  }
+  "rows": 117312
 }
