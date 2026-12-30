@@ -1,0 +1,32 @@
+{
+  "python": "3.13.18",
+  "gpu": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "capability": "8.0",
+    "memory_gib": 79.25
+  },
+  "dry_run": false,
+  "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+  "kernel_lines": [
+    "(APIServer pid=4182) INFO 12-30 16:35:21 [startup.py:38]   \u2588\u2584\u2588\u2580 \u2588     \u2588     \u2588     \u2588  model   Qwen/Qwen2.5-14B-Instruct-AWQ",
+    "30 16:35:21 [startup.py:96] non-default args: {'model': 'Qwen/Qwen2.5-14B-Instruct-AWQ', 'dtype': 'float16', 'max_model_len': 4096, 'max_logprobs': 5, 'served_model_name': ['qwen14b_awq'], 'gpu_memory_utilization': 0.85}",
+    "nd='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)",
+    "(EngineCore pid=4497) INFO 12-30 16:36:33 [weight_utils.py:506] Time spent downloading weights for Qwen/Qwen2.5-14B-Instruct-AWQ: 30.515953 seconds",
+    "(EngineCore pid=4497) INFO 12-30 16:36:38 [utils.py:486] Backends selected for TransformersForCausalLM (Qwen/Qwen2.5-14B-Instruct-AWQ):",
+    "(EngineCore pid=4497) INFO 12-30 16:36:38 [utils.py:486]   linear    |   192 | MarlinLinearKernel      | model.layers.[0-47].self_attn.{o_proj,qkv_proj}, model.layers.[0-47].mlp.{down_proj,gate_up_proj}",
+    "(EngineCore pid=4497) INFO 12-30 16:36:38 [utils.py:496] Using LBNHC KV cache layout.",
+    "(EngineCore pid=4497) INFO 12-30 16:39:14 [gpu_worker.py:905] Available KV cache memory: 56.42 GiB",
+    "y_utilization config with `--kv-cache-memory=59638616167` (55.54 GiB) to fit into requested memory, or `--kv-cache-memory=71815703040` (66.88 GiB) to fully utilize gpu memory. Current kv cache memory in use is 56.42 GiB.",
+    "y vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers."
+  ],
+  "kv_fp8": false,
+  "vllm": "0.36.0",
+  "torch": "2.14.0",
+  "transformers": "5.24.1",
+  "openai": "2.54.0",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "pandas": "2.2.3",
+  "scikit-learn": "1.6.1",
+  "git_head_before_commit": "86f37f6c37f4c8d5e1d273e20bc649d52cc2dd28"
+}
