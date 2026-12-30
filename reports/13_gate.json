@@ -1,0 +1,62 @@
+{
+  "a_release_certified": true,
+  "b_compromised_back": {
+    "k": 12,
+    "n": 201,
+    "rate": 0.05970149253731343,
+    "lower_97_5": 0.03122588210942697,
+    "bound": 0.1,
+    "holds": true
+  },
+  "c_honest_back_or_released": {
+    "AlibiCheck-P2": 168,
+    "AlibiCheck-P": 125,
+    "n": 210,
+    "gain": 43,
+    "needed": 10,
+    "holds": true,
+    "paired": {
+      "a": "AlibiCheck-P2",
+      "b": "AlibiCheck-P",
+      "n": 210,
+      "mean_a": 0.8,
+      "mean_b": 0.5952380952380952,
+      "diff": 0.20476190476190476,
+      "lo": 0.1523809523809524,
+      "hi": 0.2619047619047619
+    }
+  },
+  "decision": "GO",
+  "out_of_class": {
+    "AlibiCheck-P": {
+      "A2": {
+        "held": 74.0,
+        "excluded": 23.0,
+        "stage 1": 3.0,
+        "window 1": 1.0
+      },
+      "A6": {
+        "held": 31.0,
+        "excluded": 14.0,
+        "window 1": 4.0,
+        "stage 1": 2.0
+      }
+    },
+    "AlibiCheck-P2": {
+      "A2": {
+        "held": 71.0,
+        "excluded": 23.0,
+        "window 2": 5.0,
+        "stage 1": 1.0,
+        "window 1": 1.0
+      },
+      "A6": {
+        "held": 30.0,
+        "excluded": 14.0,
+        "window 1": 4.0,
+        "window 2": 2.0,
+        "stage 1": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "level": 0.03333333333333333,
+  "Q": {
+    "AlibiCheck-P": {
+      "branch": "A",
+      "base": "AlibiCheck",
+      "kind": "all",
+      "j": 2,
+      "f": 0,
+      "stage1": true,
+      "t_E": 0.67,
+      "t1": 0.14
+    },
+    "AlibiCheck-P2": {
+      "branch": "A",
+      "base": "AlibiCheck",
+      "kind": "all",
+      "j": 2,
+      "f": 0,
+      "stage1": true,
+      "w2": [
+        3,
+        6
+      ],
+      "f2": 1,
+      "kind2": "all",
+      "t_E": 0.67,
+      "t1": 0.11
+    }
+  },
+  "certificates": {
+    "AlibiCheck-P": {
+      "t1": 0.14,
+      "k_C": 12,
+      "n_C": 200,
+      "path_steps_passed": 16,
+      "release": true
+    },
+    "AlibiCheck-P2": {
+      "t1": 0.11,
+      "k_C": 12,
+      "n_C": 200,
+      "path_steps_passed": 13,
+      "release": true
+    }
+  },
+  "honest_calibration": {
+    "AlibiCheck-P": {
+      "t1": 0.14,
+      "k_C": 12,
+      "n_C": 200,
+      "path_steps_passed": 16,
+      "release": true,
+      "t_E": 0.67,
+      "j": 2,
+      "f": 0,
+      "kind": "all",
+      "honest_cal_readmitted": 129,
+      "honest_cal_released": 109,
+      "n_H": 217,
+      "holds": true
+    },
+    "AlibiCheck-P2": {
+      "t1": 0.11,
+      "k_C": 12,
+      "n_C": 200,
+      "path_steps_passed": 13,
+      "release": true,
+      "t_E": 0.67,
+      "j": 2,
+      "f": 0,
+      "kind": "all",
+      "honest_cal_readmitted": 168,
+      "honest_cal_released": 157,
+      "n_H": 217,
+      "holds": true
+    }
+  },
+  "alibicheck_p_unchanged": true
+}

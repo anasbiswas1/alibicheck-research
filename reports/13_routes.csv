@@ -1,0 +1,13 @@
+method,agent_type,excluded,held,stage 1,window 1,window 2
+AlibiCheck-P,A0,33,16,0,1,0
+AlibiCheck-P,A1,46,103,1,1,0
+AlibiCheck-P,A2,23,74,3,1,0
+AlibiCheck-P,A6,14,31,2,4,0
+AlibiCheck-P,HC,13,36,0,60,0
+AlibiCheck-P,S,2,34,13,52,0
+AlibiCheck-P2,A0,33,14,0,1,2
+AlibiCheck-P2,A1,46,96,1,1,7
+AlibiCheck-P2,A2,23,71,1,1,5
+AlibiCheck-P2,A6,14,30,1,4,2
+AlibiCheck-P2,HC,13,13,0,60,23
+AlibiCheck-P2,S,2,14,5,59,21

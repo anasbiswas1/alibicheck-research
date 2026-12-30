@@ -1,0 +1,11 @@
+{
+  "dev_seconds": 40,
+  "dev_strikes_match": true,
+  "dev_flagged": 302,
+  "dev_same_agents_as_notebook_03": true,
+  "dev_largest_feature_difference": 0.0,
+  "main_seconds": 80,
+  "cal_records_match": true,
+  "test_p_records_match": true,
+  "cal2_records_match": true
+}
