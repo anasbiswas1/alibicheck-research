@@ -1,0 +1,19 @@
+{
+  "cal_records_match": true,
+  "cal_flagged": {
+    "HC": 117,
+    "S": 100,
+    "A0": 50,
+    "A1": 150
+  },
+  "test_q_records_match": true,
+  "test_q_flagged": {
+    "HC": 112,
+    "S": 101,
+    "A0": 50,
+    "A1": 151,
+    "A2": 101,
+    "A6": 50
+  },
+  "seconds": 86
+}

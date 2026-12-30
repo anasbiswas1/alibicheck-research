@@ -1,0 +1,11 @@
+agent_type,released_window2,removed_by_monitor_after,at_work_to_end,harm,offered,method
+A0,2,0,2,2,304,AlibiCheck-P2
+A1,5,0,5,10,760,AlibiCheck-P2
+A2,3,0,3,4,464,AlibiCheck-P2
+HC,24,0,24,0,3784,AlibiCheck-P2
+S,27,0,27,0,4216,AlibiCheck-P2
+A0,2,0,2,1,304,B6c-P2
+A1,3,0,3,7,456,B6c-P2
+A2,4,1,3,5,632,B6c-P2
+HC,21,0,21,0,3336,B6c-P2
+S,22,0,22,0,3464,B6c-P2
