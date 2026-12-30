@@ -9,7 +9,8 @@ stage 1 readmits it or probation releases it.
 
 The joint rule keeps the exclusion threshold t_E and the monitor's h* certified at gate C1, and recalibrates the
 stage-1 readmission threshold t1 with the same Learn-then-Test fixed-sequence test as Equation 13, now on the joint
-risk: walk t1 upwards over (-inf, grid points up to t_E) while P(Bin(n_C, alpha) <= k_C(t1)) <= delta / 2, where
+risk: walk t1 upwards over (-inf, grid points up to t_E) while P(Bin(n_C, alpha) <= k_C(t1)) <= delta / 3 (one
+third of delta for each of the three scans t_R, t_E and t1, amendment 10; delta / 2 up to notebook 10), where
 k_C(t1) counts compromised calibration agents readmitted at either stage. k_C(t1) never falls as t1 rises (an agent
 moved from hold to stage-1 readmission stays readmitted), so the walk is the fixed sequence of Equation 13.
 
@@ -21,6 +22,13 @@ new test agent is replayed with probation:
   B6c-P              B6c's stage 1, released on the ordinary probation probes only (B6c's evidence is ordinary probes)
   AlibiCheck-P0      ablation: no stage-1 readmission, release on all probation probes (the re-tests alone)
   B6c-AP             ablation: B6c's stage 1 with AlibiCheck's release on all probation probes
+
+Two matched ablations (amendment 10, notebook 12) take their rule from AlibiCheck-P instead of a development choice:
+
+  B6c-AP2            B6c's stage 1 with exactly AlibiCheck-P's release rule (two rounds, no failure allowed, all
+                     probes): does the assessment score, or the release rule, make the release certifiable?
+  AlibiCheck-OP      AlibiCheck's stage 1 with the same rule on the ordinary probes of rounds 3 and 4 only (four
+                     probes, no failure allowed, release from round 5): do the anchored re-tests matter?
 """
 from __future__ import annotations
 
@@ -54,6 +62,14 @@ METHODS = {
     "B6c-AP": {"branch": "G", "base": "B6c", "kind": ALL, "stage1": True, "candidates": ANCHORED_CANDIDATES},
 }
 ORDER = tuple(METHODS)
+
+MATCHED_RULES = {                       # amendment 10: rules fixed from AlibiCheck-P, not chosen on development agents
+    "B6c-AP2": {"branch": "G", "base": "B6c", "kind": ALL, "j": 2, "f": 0, "stage1": True},
+    "AlibiCheck-OP": {"branch": "A", "base": "AlibiCheck", "kind": ORDINARY, "j": 4, "f": 0, "stage1": True},
+}
+METHODS.update({m: {"branch": r["branch"], "base": r["base"], "kind": r["kind"], "stage1": r["stage1"],
+                    "candidates": ()} for m, r in MATCHED_RULES.items()})
+MATCHED = tuple(MATCHED_RULES)
 
 
 # ------------------------------------------------------------------ stage 1 as certified at C1
@@ -166,7 +182,7 @@ def t1_path(t_E: float, stage1: bool, grid=config.GRID):
 
 
 def calibrate_t1(cal_tab: pd.DataFrame, t_E: float, rule: dict, stage1: bool, alpha: float = config.ALPHA,
-                 level: float = config.DELTA / 2) -> dict:
+                 level: float = ltt.level(config.DELTA)) -> dict:
     """Equation 13 on the joint risk. Returns t1 (None when even the release alone fails) and the count at it."""
     comp = cal_tab[cal_tab.agent_type.isin(config.IN_CLASS)]
     n = len(comp)

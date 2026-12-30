@@ -28,11 +28,20 @@ def test_figures_written_at_600_dpi():
     abl = pd.DataFrame([{"variant": v, "CRR": 0.1, "HER": 0.05, "HOLD": 0.3, "PHR": 0.5}
                         for v in ("full", "without_x1", "two_way_no_hold", "no_monitor")])
     d5 = {c: {"n": 5, "readmit": 0.6, "hold": 0.3, "exclude": 0.1} for c in F.CAUSE_NAMES}
+    replay = pd.DataFrame([{"method": "AlibiCheck-P", "agent_type": t, "decision": dec, "alarm_rel": al,
+                            "active_to_end": act}
+                           for t in ("HC", "S", "A0", "A1", "A2", "A6")
+                           for dec, al, act in (("readmit", None, True), ("hold", None, False), ("hold", 6.0, False),
+                                                ("exclude", None, False), ("readmit", 10.0, True))])
+    e = F.end_status(replay, "AlibiCheck-P")
+    assert (e[["work", "still_held", "removed", "excluded"]].sum(axis=1).round(9) == 1).all()
+    assert abs(e.loc["HC", "work"] - 0.4) < 1e-9 and abs(e.loc["HC", "removed"] - 0.2) < 1e-9
     with tempfile.TemporaryDirectory() as d:
         out = Path(d)
         made = [F.fig_framework(out), F.fig_outcomes_by_type(bt, out), F.fig_methods(_summary(), out),
                 F.fig_work_harm(_summary(), out), F.fig_scores(rp, {"t_R": 0.3, "t_E": 0.6}, out),
-                F.fig_release_by_type(rel, out), F.fig_methods(_summary(), out, methods=F.FRESH_METHODS, name="m2"),
+                F.fig_release_by_type(rel, out, replay=replay),
+                F.fig_methods(_summary(), out, methods=F.FRESH_METHODS, name="m2"),
                 F.fig_work_harm(_summary(), out, order=F.FRESH_METHODS, name="w2"),
                 F.fig_ablations(abl, out), F.fig_models(_summary(), _summary(), ("a", "b"), out), F.fig_causes(d5, out)]
         for png, pdf in made:

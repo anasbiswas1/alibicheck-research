@@ -1,0 +1,30 @@
+{
+  "main_fresh_split": {
+    "A": {
+      "alarms": 4,
+      "n_honest_flagged": 210,
+      "rate": 0.01904761904761905,
+      "h": 2.55
+    },
+    "G": {
+      "alarms": 2,
+      "n_honest_flagged": 210,
+      "rate": 0.009523809523809525,
+      "h": 3.4
+    }
+  },
+  "second_test": {
+    "A": {
+      "alarms": 5,
+      "n_honest_flagged": 218,
+      "rate": 0.022935779816513763,
+      "h": 3.4
+    },
+    "G": {
+      "alarms": 5,
+      "n_honest_flagged": 218,
+      "rate": 0.022935779816513763,
+      "h": 3.4
+    }
+  }
+}

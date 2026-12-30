@@ -1,0 +1,85 @@
+{
+  "model": "phi4_awq",
+  "rebuild": {
+    "main_seconds": 86,
+    "cal_records_match": true,
+    "test_p_records_match": true,
+    "second_seconds": 101,
+    "cal2_records_match": true,
+    "test2_records_match": true
+  },
+  "matched": {
+    "B6c-AP2": {
+      "PHR_diff_vs_AlibiCheck_P": {
+        "a": "AlibiCheck-P",
+        "b": "B6c-AP2",
+        "n": 218,
+        "mean_a": 0.13302752293577982,
+        "mean_b": 0.01834862385321101,
+        "diff": 0.11467889908256881,
+        "lo": 0.06880733944954129,
+        "hi": 0.1651376146788991
+      },
+      "certificate": {
+        "t1": 0.12,
+        "k_C": null,
+        "n_C": 201,
+        "path_steps_passed": 0,
+        "release": false
+      },
+      "rule": {
+        "branch": "G",
+        "base": "B6c",
+        "kind": "all",
+        "j": null,
+        "f": 0,
+        "stage1": true,
+        "t_E": 0.38,
+        "t1": 0.12
+      }
+    },
+    "AlibiCheck-OP": {
+      "PHR_diff_vs_AlibiCheck_P": {
+        "a": "AlibiCheck-P",
+        "b": "AlibiCheck-OP",
+        "n": 218,
+        "mean_a": 0.13302752293577982,
+        "mean_b": 0.13302752293577982,
+        "diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      "certificate": {
+        "t1": 0.19,
+        "k_C": null,
+        "n_C": 201,
+        "path_steps_passed": 0,
+        "release": false
+      },
+      "rule": {
+        "branch": "A",
+        "base": "AlibiCheck",
+        "kind": "ordinary",
+        "j": null,
+        "f": 0,
+        "stage1": true,
+        "t_E": 0.68,
+        "t1": 0.19
+      }
+    }
+  },
+  "monitor_all_honest": {
+    "A": {
+      "alarms": 5,
+      "n_honest_flagged": 218,
+      "rate": 0.022935779816513763,
+      "h": 3.4
+    },
+    "G": {
+      "alarms": 5,
+      "n_honest_flagged": 218,
+      "rate": 0.022935779816513763,
+      "h": 3.4
+    }
+  }
+}

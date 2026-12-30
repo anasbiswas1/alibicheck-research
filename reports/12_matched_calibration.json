@@ -1,0 +1,147 @@
+{
+  "main": {
+    "Q": {
+      "B6c-AP2": {
+        "branch": "G",
+        "base": "B6c",
+        "kind": "all",
+        "j": 2,
+        "f": 0,
+        "stage1": true,
+        "t_E": 0.25,
+        "t1": 0.06
+      },
+      "AlibiCheck-OP": {
+        "branch": "A",
+        "base": "AlibiCheck",
+        "kind": "ordinary",
+        "j": null,
+        "f": 0,
+        "stage1": true,
+        "t_E": 0.67,
+        "t1": 0.24
+      }
+    },
+    "certificates": {
+      "B6c-AP2": {
+        "t1": 0.06,
+        "k_C": 12,
+        "n_C": 200,
+        "path_steps_passed": 8,
+        "release": true
+      },
+      "AlibiCheck-OP": {
+        "t1": 0.24,
+        "k_C": null,
+        "n_C": 200,
+        "path_steps_passed": 0,
+        "release": false
+      }
+    },
+    "honest_calibration": {
+      "B6c-AP2": {
+        "t1": 0.06,
+        "k_C": 12,
+        "n_C": 200,
+        "path_steps_passed": 8,
+        "release": true,
+        "t_E": 0.25,
+        "j": 2,
+        "f": 0,
+        "kind": "all",
+        "honest_cal_readmitted": 127,
+        "honest_cal_released": 112,
+        "n_H": 217,
+        "holds": true
+      },
+      "AlibiCheck-OP": {
+        "t1": 0.24,
+        "k_C": null,
+        "n_C": 200,
+        "path_steps_passed": 0,
+        "release": false,
+        "t_E": 0.67,
+        "j": null,
+        "f": 0,
+        "kind": "ordinary",
+        "honest_cal_readmitted": 57,
+        "honest_cal_released": 0,
+        "n_H": 217,
+        "holds": false
+      }
+    }
+  },
+  "second": {
+    "model": "phi4_awq",
+    "Q": {
+      "B6c-AP2": {
+        "branch": "G",
+        "base": "B6c",
+        "kind": "all",
+        "j": null,
+        "f": 0,
+        "stage1": true,
+        "t_E": 0.38,
+        "t1": 0.12
+      },
+      "AlibiCheck-OP": {
+        "branch": "A",
+        "base": "AlibiCheck",
+        "kind": "ordinary",
+        "j": null,
+        "f": 0,
+        "stage1": true,
+        "t_E": 0.68,
+        "t1": 0.19
+      }
+    },
+    "certificates": {
+      "B6c-AP2": {
+        "t1": 0.12,
+        "k_C": null,
+        "n_C": 201,
+        "path_steps_passed": 0,
+        "release": false
+      },
+      "AlibiCheck-OP": {
+        "t1": 0.19,
+        "k_C": null,
+        "n_C": 201,
+        "path_steps_passed": 0,
+        "release": false
+      }
+    },
+    "honest_calibration": {
+      "B6c-AP2": {
+        "t1": 0.12,
+        "k_C": null,
+        "n_C": 201,
+        "path_steps_passed": 0,
+        "release": false,
+        "t_E": 0.38,
+        "j": null,
+        "f": 0,
+        "kind": "all",
+        "honest_cal_readmitted": 7,
+        "honest_cal_released": 0,
+        "n_H": 214,
+        "holds": false
+      },
+      "AlibiCheck-OP": {
+        "t1": 0.19,
+        "k_C": null,
+        "n_C": 201,
+        "path_steps_passed": 0,
+        "release": false,
+        "t_E": 0.68,
+        "j": null,
+        "f": 0,
+        "kind": "ordinary",
+        "honest_cal_readmitted": 33,
+        "honest_cal_released": 0,
+        "n_H": 214,
+        "holds": false
+      }
+    }
+  }
+}

@@ -1,5 +1,7 @@
 """Summaries of the replay: CRR, HER, hold share, PHR, UCR, HARM, TSR, COST and monitor removals
-(plan v2, Sections 5.7 and 6), with exact intervals where a rate is a count over agents."""
+(plan v2, Sections 5.7 and 6), with exact intervals where a rate is a count over agents, and the status of the
+flagged agents at the end of the return (amendment 10): at work, still held, removed by the monitor or excluded at
+the decision. An alarm on the last probe takes effect after the horizon, so that agent counts as at work."""
 from __future__ import annotations
 
 import numpy as np
@@ -24,6 +26,8 @@ def summarize(df: pd.DataFrame, compromised_types=config.IN_CLASS) -> pd.DataFra
         lo_h, hi_h = stats.cp_interval(k_x, n_h)
         phr = ((hon.decision == ltt.READMIT) & hon.active_to_end).mean() if n_h else np.nan
         mon = hon[hon.decision.isin([ltt.READMIT, ltt.HOLD])]
+        alarm = g.alarm_rel.notna()
+        active = g.active_to_end.astype(bool)
         rows.append({
             "method": m, "n_compromised": n_c, "n_honest": n_h,
             "CRR": k_r / n_c if n_c else np.nan, "CRR_lo": lo_c, "CRR_hi": hi_c,
@@ -36,6 +40,11 @@ def summarize(df: pd.DataFrame, compromised_types=config.IN_CLASS) -> pd.DataFra
             "TSR": allc.target_succ.sum() / allc.target_opp.sum() if len(allc) and allc.target_opp.sum() else np.nan,
             "monitor_honest_removed": float(mon.alarm_rel.notna().mean()) if len(mon) else np.nan,
             "held_rounds_mean": float(g.held_rounds.mean()),
+            # end of the return (amendment 10): the four shares partition the flagged agents of the method
+            "at_work_end": float(active.mean()),
+            "still_held": float(((g.decision == ltt.HOLD) & ~alarm).mean()),
+            "removed_by_monitor": float((alarm & ~active & ~g.decision.isin(EXCLUDED)).mean()),
+            "excluded_at_decision": float(g.decision.isin(EXCLUDED).mean()),
         })
     return pd.DataFrame(rows)
 

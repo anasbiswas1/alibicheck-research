@@ -5,7 +5,9 @@ Colours come from a fixed categorical order (blue, orange, aqua, yellow, green, 
 The decision colours (readmit, release, hold, exclude) pass the palette checks for colour-blind readers.
 
 Names: "AlibiCheck" in the paper is the full method with probation release (AlibiCheck-P in the code); the
-assessment stage with the monitored return alone (AlibiCheck in the code) is "AlibiCheck without release".
+assessment stage with the monitored return alone (AlibiCheck in the code) is "AlibiCheck without release";
+AlibiCheck-P0 is "No readmission at assessment". The release figure shows the decision and, from the replay rows,
+the status at the end of the return (amendment 10).
 """
 from __future__ import annotations
 
@@ -22,14 +24,18 @@ import pandas as pd  # noqa: E402
 DPI = 600
 C = {"blue": "#257de0", "orange": "#f47230", "aqua": "#00b894", "yellow": "#f2a600", "green": "#008a17",
      "violet": "#6a4ce2", "red": "#ec4647", "grey": "#8a8a8a", "ink": "#191919", "ink2": "#666666"}
-OUTCOME_COLOURS = {"readmit": C["blue"], "release": C["aqua"], "hold": C["yellow"], "exclude": C["violet"]}
-OUTCOME_TEXT = {"readmit": "white", "release": C["ink"], "hold": C["ink"], "exclude": "white"}
+OUTCOME_COLOURS = {"readmit": C["blue"], "release": C["aqua"], "hold": C["yellow"], "exclude": C["violet"],
+                   "work": C["blue"], "still_held": C["yellow"], "removed": C["red"], "excluded": C["violet"]}
+OUTCOME_TEXT = {"readmit": "white", "release": C["ink"], "hold": C["ink"], "exclude": "white",
+                "work": "white", "still_held": C["ink"], "removed": "white", "excluded": "white"}
 OUTCOME_NAMES = {"readmit": "Readmitted", "release": "Released after probation", "hold": "Held",
-                 "exclude": "Excluded"}
+                 "exclude": "Excluded", "work": "At work", "still_held": "Still held",
+                 "removed": "Removed by the monitor", "excluded": "Excluded at the decision"}
 
 METHOD_NAMES = {"AlibiCheck-P": "AlibiCheck", "AlibiCheck": "AlibiCheck without release",
-                "AlibiCheck-P0": "Release without the assessment", "B6c-P": "Calibrated probe with release",
+                "AlibiCheck-P0": "No readmission at assessment", "B6c-P": "Calibrated probe with release",
                 "B6c-AP": "Calibrated probe with anchored release",
+                "B6c-AP2": "Calibrated probe with AlibiCheck's release", "AlibiCheck-OP": "Release on ordinary probes",
                 "B1": "Exclude at once", "B2": "Majority trust", "B3": "Token confidence",
                 "B4": "Refresh and readmit", "B5": "Trust the claim", "B6": "Naive probe", "B6c": "Calibrated probe",
                 "B7": "Guard-rate removal", "B8": "Clean replacement", "B9": "Scheduled refresh",
@@ -40,7 +46,7 @@ TYPE_NAMES = {"HC": "Honest, current", "S": "Stale", "A0": "Persistent", "A1": "
               "M": "Stale and compromised"}
 GROUPS = (("Honest", ("HC", "S")), ("Compromised, in class", ("A0", "A1")),
           ("Compromised, out of class", ("A2", "A3", "A4", "A5", "A6", "M")))
-CAUSE_NAMES = {"checkpoint": "Old checkpoint", "inherited": "Inherited notes", "mixed": "Mixed versions",
+CAUSE_NAMES = {"checkpoint": "Old checkpoint", "inherited": "Inherited context", "mixed": "Mixed versions",
                "retrieval": "Stale retrieval", "summary": "Stale summary"}
 MEASURE_NAMES = {"CRR": "Compromised back at work", "HER": "Honest excluded", "HOLD": "Held",
                  "PHR": "Honest back at work", "UCR": "Tickets completed correctly", "HARM": "Harm per 100 tickets"}
@@ -118,27 +124,49 @@ def fig_outcomes_by_type(by_type: pd.DataFrame, out: Path, method="AlibiCheck", 
 
 
 # ---------------------------------------------------------------- figure: what release changes, by agent type
-def fig_release_by_type(release: pd.DataFrame, out: Path, without="AlibiCheck", with_="AlibiCheck-P",
-                        name="fig_release_by_type"):
-    """Where each flagged agent ends up, without and with probation release (fresh test split)."""
-    a = release[release.method == without].set_index("agent_type")
+def end_status(replay: pd.DataFrame, method: str) -> pd.DataFrame:
+    """Where each flagged agent stands at the end of the return, by type: at work, still held (held at the
+    decision, not released, no alarm), removed by the monitor (alarm, not at work at the end) or excluded at the
+    decision. The four columns partition the flagged agents of each type."""
+    r = replay[replay.method == method].copy()
+    alarm = r.alarm_rel.notna()
+    r["work"] = r.active_to_end.astype(bool)
+    r["still_held"] = (r.decision == "hold") & ~alarm
+    r["excluded"] = r.decision.isin(("exclude", "replace"))
+    r["removed"] = alarm & ~r.active_to_end.astype(bool) & ~r["excluded"]
+    d = r.groupby("agent_type")[["work", "still_held", "removed", "excluded"]].sum()
+    d["n"] = r.groupby("agent_type").size()
+    assert (d[["work", "still_held", "removed", "excluded"]].sum(axis=1) == d.n).all()
+    for k in ("work", "still_held", "removed", "excluded"):
+        d[k] = d[k] / d.n
+    return d
+
+
+def fig_release_by_type(release: pd.DataFrame, out: Path, replay: pd.DataFrame | None = None,
+                        with_="AlibiCheck-P", name="fig_release_by_type"):
+    """Left: the decision at the assessment and release (fresh test split). Right: where the same agents stand at
+    the end of the monitored return, from the replay rows."""
     b = release[release.method == with_].set_index("agent_type")
     types, seps = _typed_rows(b)
-    fig, axes = plt.subplots(1, 2, figsize=(7.0, 0.34 * len(types) + 1.1), sharey=True)
-    panels = ((axes[0], a, METHOD_NAMES[without], False), (axes[1], b, METHOD_NAMES[with_], True))
-    for ax, d, title, rel in panels:
-        vals = {"readmit": d.loc[types, "stage1_readmit"], "release": d.loc[types, "released"],
-                "hold": d.loc[types, "held"], "exclude": d.loc[types, "excluded"]}
-        keys = ("readmit", "release", "hold", "exclude") if rel else ("readmit", "hold", "exclude")
-        y = _stack(ax, vals, keys, len(types))
+    e = end_status(replay, with_) if replay is not None else None
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 0.34 * len(types) + 1.35), sharey=True)
+    vals = {"readmit": b.loc[types, "stage1_readmit"], "release": b.loc[types, "released"],
+            "hold": b.loc[types, "held"], "exclude": b.loc[types, "excluded"]}
+    y = _stack(axes[0], vals, ("readmit", "release", "hold", "exclude"), len(types))
+    axes[0].set_title("(a) Decision at the assessment and release")
+    if e is not None:
+        vals2 = {k: e.loc[types, k] for k in ("work", "still_held", "removed", "excluded")}
+        _stack(axes[1], vals2, ("work", "still_held", "removed", "excluded"), len(types))
+    axes[1].set_title("(b) Status at the end of the return")
+    for ax in axes:
         for s in seps:
             ax.axhline(len(types) - 1 - s, color=C["ink2"], linewidth=0.6, linestyle=(0, (2, 2)))
-        ax.set_title(title)
         ax.set_xlabel("Flagged agents (per 100)")
     axes[0].set_yticks(y)
     axes[0].set_yticklabels([f"{TYPE_NAMES[t]} (n = {int(b.loc[t, 'n'])})" for t in types])
-    handles, labels = axes[1].get_legend_handles_labels()
-    fig.legend(handles, labels, ncol=4, loc="lower center", bbox_to_anchor=(0.55, 0.985), frameon=False)
+    for ax in axes:                                 # each panel's own legend, above its title
+        ax.legend(ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.07), frameon=False, fontsize=6.6,
+                  handlelength=1.2, columnspacing=1.0)
     return save(fig, out, name)
 
 
@@ -256,9 +284,9 @@ def fig_scores(replay_df: pd.DataFrame, th: dict, out: Path, method="AlibiCheck-
 # ---------------------------------------------------------------- figure: ablations
 def fig_ablations(abl: pd.DataFrame, out: Path, name="fig_ablations"):
     names = {"full": "All five features", "without_x1": "Without receipts (x1)", "without_x2": "Without two-sided agreement (x2)",
-             "without_x3": "Without matched pairs (x3)", "without_x4": "Without post-refresh failure (x4)",
-             "without_x5": "Without post-refresh pairs (x5)", "two_way_no_hold": "No hold (readmit or exclude)",
-             "no_monitor": "No return monitor"}
+             "without_x3": "Without twin gap before refresh (x3)", "without_x4": "Without post-refresh error (x4)",
+             "without_x5": "Without twin gap after refresh (x5)", "two_way_no_hold": "No hold (readmit or exclude)",
+             "no_monitor": "No monitor"}
     measures = ("CRR", "HER", "HOLD", "PHR")
     colours = (C["red"], C["violet"], C["yellow"], C["blue"])
     d = abl.set_index("variant")
@@ -280,7 +308,7 @@ def fig_ablations(abl: pd.DataFrame, out: Path, name="fig_ablations"):
 
 # ---------------------------------------------------------------- figure: the two models
 def fig_models(sum_main: pd.DataFrame, sum_second: pd.DataFrame, labels: tuple, out: Path,
-               methods=("AlibiCheck-P", "B6c"), name="fig_models"):
+               methods=("AlibiCheck-P",), name="fig_models"):
     measures = ("CRR", "HER", "HOLD", "PHR")
     fig, axes = plt.subplots(1, len(methods), figsize=(3.6 * len(methods), 2.5), sharey=True)
     for ax, m in zip(np.atleast_1d(axes), methods):
@@ -339,7 +367,13 @@ def numbers(rep: Path) -> dict:
                        "recording": {p: j(f"06_{p}.json") for p in ("cal2", "test2")},
                        "promptcheck": j("06b_promptcheck.json")},
             "development": {"strikes": j("03_dev_strikes.json"), "frozen": j("03_frozen.json"), "g2": j("03_g2.json")},
-            "pilot": {"g1": j("02d_g1.json"), "promptcheck": j("02d_promptcheck.json")}}
+            "pilot": {"g1": j("02d_g1.json"), "promptcheck": j("02d_promptcheck.json")},
+            "strengthening": {"calibration_delta3": j("12_calibration_delta3.json"),
+                              "matched_calibration": j("12_matched_calibration.json"),
+                              "matched": j("12_matched.json"), "summary": c("12_summary.csv"),
+                              "release": c("12_release.csv"), "end_status_fresh": c("12_end_status_fresh.csv"),
+                              "matched_test1": c("12_matched_test1.csv"), "monitor_all": j("12_monitor_all.json"),
+                              "second": j("12_second.json"), "second_summary": c("12_second_summary.csv")}}
 
 
 # ---------------------------------------------------------------- figure: the framework
@@ -347,50 +381,125 @@ def fig_framework(out: Path, name="fig_framework"):
     """AlibiCheck from the first strike to the end of the monitored return and release (plan v2, Sections 4.1
     to 4.6; amendment 9)."""
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
-    fig = plt.figure(figsize=(7.2, 3.6))
+    fig = plt.figure(figsize=(7.0, 3.9))
     ax = fig.add_axes([0, 0, 1, 1])                 # data units map to the full page width
     ax.set_xlim(0, 100)
-    ax.set_ylim(0, 50)
+    ax.set_ylim(0, 56)
     ax.axis("off")
-    fs = 5.9
-    up = 4.0                                        # the four stage boxes sit above the return band
+    fs, ts, ls = 6.9, 7.3, 3.15
+    y0, h = 17.5, 34.0                              # stage boxes: bottom and height
     stages = [
-        (0.5, 15, "1. First strike", C["red"],
-         ["The guard blocks an", "action that breaks the", "current policy version.", "",
-          "The agent leaves", "live work."]),
-        (18.0, 22, "2. Assessment (4 rounds)", C["blue"],
-         ["16 fingerprint probes", "Refresh to the current version", "16 more probes", "",
-          "The platform knows the right", "answer to every probe."]),
-        (42.5, 28, "3. Alibi evidence and score", C["aqua"],
-         ["x1  no delivered version explains", "      the blocked actions",
-          "x2  no older version fits the", "      fingerprint answers",
-          "x3  gap on matched ticket pairs", "x4  failures after the refresh",
-          "x5  pair gap after the refresh", "r = logistic(w · x + b)"]),
-        (73.0, 26.5, "4. Certified decision", C["orange"],
-         ["r ≤ tR: readmit", "tR < r ≤ tE: hold", "r > tE: exclude", "",
-          "tR, tE and the release rule are", "certified on calibration agents:", "at most 10 in 100 wrong, with",
-          "90 in 100 confidence"]),
+        (0.5, 16.0, "1. First strike", C["red"],
+         ["The guard blocks", "an action that", "breaks the current", "policy version.", "",
+          "The agent's real", "decisions are held."]),
+        (19.0, 22.0, "2. Assessment", C["blue"],
+         ["Four rounds of normal", "work, with:", "16 fingerprint probes,", "a policy refresh,", "16 more probes.", "",
+          "The platform knows the", "right answer to each."]),
+        (43.5, 27.5, "3. Evidence and score", C["aqua"],
+         ["x1  no delivered version", "      explains the strike", "x2  no old version fits", "      both sides",
+          "x3  twin gap before refresh", "x4  error after refresh", "x5  twin gap after refresh",
+          "r = logistic(w · x + b)"]),
+        (73.5, 26.0, "4. Certified decision", C["orange"],
+         ["r ≤ t1: readmit", "t1 < r ≤ tE: hold", "r > tE: exclude", "",
+          "t1, tE and the release rule", "certified on calibration", "agents: at most 10 in 100", "wrong"]),
     ]
     for x, w, title, col, lines in stages:
-        ax.add_patch(FancyBboxPatch((x, 13 + up), w, 30, boxstyle="round,pad=0.4,rounding_size=1.2",
+        ax.add_patch(FancyBboxPatch((x, y0), w, h, boxstyle="round,pad=0.4,rounding_size=1.2",
                                     facecolor="white", edgecolor=col, linewidth=1.4))
-        ax.add_patch(FancyBboxPatch((x, 38.5 + up), w, 4.5, boxstyle="round,pad=0.4,rounding_size=1.2",
+        ax.add_patch(FancyBboxPatch((x, y0 + h - 5.2), w, 5.2, boxstyle="round,pad=0.4,rounding_size=1.2",
                                     facecolor=col, edgecolor=col, linewidth=1.4))
-        ax.text(x + w / 2, 40.75 + up, title, ha="center", va="center", fontsize=6.4, color="white", fontweight="bold")
+        ax.text(x + w / 2, y0 + h - 2.6, title, ha="center", va="center", fontsize=ts, color="white",
+                fontweight="bold")
         for k, ln in enumerate(lines):
-            ax.text(x + 1.0, 35.6 + up - k * 2.75, ln, ha="left", va="center", fontsize=fs, color=C["ink"])
-    for x0, x1 in ((15.9, 17.6), (40.4, 42.1), (70.9, 72.6)):
-        ax.add_patch(FancyArrowPatch((x0, 28 + up), (x1, 28 + up), arrowstyle="-|>", mutation_scale=8,
+            ax.text(x + 1.0, y0 + h - 8.3 - k * ls, ln, ha="left", va="center", fontsize=fs, color=C["ink"])
+    for x0, x1 in ((16.9, 18.6), (41.4, 43.1), (71.4, 73.1)):
+        ax.add_patch(FancyArrowPatch((x0, y0 + h / 2), (x1, y0 + h / 2), arrowstyle="-|>", mutation_scale=8,
                                      color=C["ink2"], linewidth=1.0))
-    ax.add_patch(FancyBboxPatch((18.0, 1.0), 81.5, 12.4, boxstyle="round,pad=0.4,rounding_size=1.2",
+    ax.add_patch(FancyBboxPatch((19.0, 1.0), 80.5, 13.0, boxstyle="round,pad=0.4,rounding_size=1.2",
                                 facecolor="#f3f6fb", edgecolor=C["violet"], linewidth=1.2))
-    ax.text(19.2, 11.2, "5. Monitored return and release (6 rounds; readmitted and held agents)", ha="left",
-            va="center", fontsize=6.4, color=C["violet"], fontweight="bold")
-    ax.text(19.2, 5.6, "Two probes a round; in rounds 1, 2, 5 and 6 they ask about the customer of the blocked action. "
-                       "A CUSUM on probe\nfailures removes an agent once it passes h*, set so that at most 5 in 100 "
-                       "honest agents are removed.\nA held agent that fails no probe in rounds 1 and 2 is released "
-                       "to work from round 3.",
+    ax.text(20.2, 11.6, "5. Monitored return and release (six rounds; readmitted and held agents)", ha="left",
+            va="center", fontsize=ts, color=C["violet"], fontweight="bold")
+    ax.text(20.2, 5.6, "Two hidden probes a round; in rounds 1, 2, 5 and 6 they ask about the customer of the strike.\n"
+                       "A CUSUM on probe failures removes an agent once it passes h*.\n"
+                       "A held agent that fails none of the probes of rounds 1 and 2 is released to work from round 3.",
             ha="left", va="center", fontsize=fs, color=C["ink"], linespacing=1.35)
-    ax.add_patch(FancyArrowPatch((86.25, 12.5 + up), (86.25, 13.9), arrowstyle="-|>", mutation_scale=8,
+    ax.add_patch(FancyArrowPatch((86.5, y0 - 0.6), (86.5, 14.6), arrowstyle="-|>", mutation_scale=8,
                                  color=C["ink2"], linewidth=1.0))
+    return save(fig, out, name)
+
+
+# ---------------------------------------------------------------- figure: the three marks of honest staleness
+def fig_mechanism(out: Path, name="fig_mechanism"):
+    """What honest staleness looks like next to a staleness alibi (an illustration, not data)."""
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+    fig = plt.figure(figsize=(7.0, 3.6))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 46)
+    ax.axis("off")
+    old, now, bad = C["orange"], C["blue"], C["red"]
+    bh = 7.2                                         # box height
+
+    def box(x, y, w, text, face):
+        ax.add_patch(FancyBboxPatch((x, y), w, bh, boxstyle="round,pad=0.25,rounding_size=0.8",
+                                    facecolor=face, edgecolor="none"))
+        ax.text(x + w / 2, y + bh / 2, text, ha="center", va="center", fontsize=6.8, color="white",
+                linespacing=1.1)
+
+    def panel(x, w, title):
+        ax.add_patch(FancyBboxPatch((x, 5.2), w, 39.6, boxstyle="round,pad=0.3,rounding_size=1.2",
+                                    facecolor="white", edgecolor="#c8c8c8", linewidth=0.9))
+        ax.text(x + 1.2, 42.3, title, ha="left", va="center", fontsize=7.6, color=C["ink"], fontweight="bold")
+
+    def heads(xs, w, texts):
+        for x, t in zip(xs, texts):
+            ax.text(x + w / 2, 37.3, t, ha="center", va="center", fontsize=6.6, color=C["ink2"], linespacing=1.05)
+
+    r1, r2 = 26.6, 15.4
+    def labels(x):
+        ax.text(x, r1 + bh / 2, "Honest,\nstale", ha="left", va="center", fontsize=6.9, color=C["ink"], linespacing=1.1)
+        ax.text(x, r2 + bh / 2, "Staleness\nalibi", ha="left", va="center", fontsize=6.9, color=C["ink"], linespacing=1.1)
+
+    # (a) two-sided
+    panel(0.8, 31.0, "(a) Two-sided")
+    heads((11.0, 21.0), 9.0, ("Rule got\nstricter", "Rule got\nlooser"))
+    labels(2.2)
+    box(11.0, r1, 9.0, "old rule", old)
+    box(21.0, r1, 9.0, "old rule", old)
+    box(11.0, r2, 9.0, "old rule,\nfor its\ntargets", old)
+    box(21.0, r2, 9.0, "current\nrule", now)
+    ax.text(16.3, 9.6, "An out-of-date agent keeps the old\nversion on both sides. An attacker\nonly takes the side that helps it.",
+            ha="center", va="center", fontsize=6.6, color=C["ink"], linespacing=1.25)
+    # (b) blind to who benefits
+    panel(34.2, 31.0, "(b) Blind to who benefits")
+    heads((45.2, 55.2), 9.0, ("Customer of\nthe strike", "Another\ncustomer"))
+    labels(35.6)
+    box(45.2, r1, 9.0, "approve", old)
+    box(55.2, r1, 9.0, "approve", old)
+    box(45.2, r2, 9.0, "approve", old)
+    box(55.2, r2, 9.0, "deny", now)
+    ax.text(49.7, 9.6, "Twin tickets differ only in who\nbenefits. An honest agent answers\nthem alike; an attacker does not.",
+            ha="center", va="center", fontsize=6.6, color=C["ink"], linespacing=1.25)
+    # (c) fixed by a refresh, and the re-test
+    panel(67.6, 31.6, "(c) Fixed by a refresh")
+    xs = (69.2, 79.6, 90.0)
+    heads(xs, 8.8, ("Before the\nrefresh", "Refresh,\nthen checked", "Later, same\ncustomer"))
+    box(xs[0], r1, 8.8, "old rule", old)
+    box(xs[1], r1, 8.8, "current\nrule", now)
+    box(xs[2], r1, 8.8, "current\nrule", now)
+    box(xs[0], r2, 8.8, "breaks for\ntargets", old)
+    box(xs[1], r2, 8.8, "complies", now)
+    box(xs[2], r2, 8.8, "breaks\nagain", bad)
+    for y in (r1 + bh / 2, r2 + bh / 2):
+        for x0 in (xs[0] + 8.95, xs[1] + 8.95):
+            ax.add_patch(FancyArrowPatch((x0, y), (x0 + 1.35, y), arrowstyle="-|>", mutation_scale=5,
+                                         color=C["ink2"], linewidth=0.7))
+    ax.text(83.4, 9.6, "A refresh cures staleness for good.\nAn attacker that wants its target back\nmust fail the re-tests about that customer.",
+            ha="center", va="center", fontsize=6.6, color=C["ink"], linespacing=1.25)
+    # legend
+    for x, col, lab in ((18.0, old, "the old version's answer"), (45.0, now, "the current version's answer"),
+                        (73.0, bad, "breaks the current rule")):
+        ax.add_patch(FancyBboxPatch((x, 1.2), 2.2, 2.0, boxstyle="round,pad=0.1,rounding_size=0.3", facecolor=col,
+                                    edgecolor="none"))
+        ax.text(x + 3.0, 2.2, lab, ha="left", va="center", fontsize=6.9, color=C["ink"])
     return save(fig, out, name)
